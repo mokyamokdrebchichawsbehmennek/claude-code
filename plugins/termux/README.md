@@ -41,7 +41,23 @@ bash termux-setup.sh "ssh-ed25519 AAAA... you@computer"
 ```
 
 It installs `openssh` if needed, authorizes the key, starts `sshd` on port
-8022 and prints the values to use. Run `sshd` again after the phone restarts.
+8022 and prints the values to use.
+
+This is the only time you type anything in Termux. The script makes the setup
+permanent:
+
+- `sshd` restarts by itself every time the Termux app is opened (a line added
+  to `~/.bashrc`), so after a phone restart, opening Termux once is enough.
+- If you install the [Termux:Boot](https://wiki.termux.com/wiki/Termux:Boot)
+  app and open it once, `sshd` starts when the phone boots and you never need
+  to open Termux (the script already wrote `~/.termux/boot/claude-code-sshd`).
+
+To keep Android from stopping Termux in the background, disable battery
+optimization for Termux in the Android settings.
+
+The phone's Wi-Fi address can change. To avoid updating `TERMUX_HOST`, reserve
+a fixed address for the phone in your router, or use a VPN such as Tailscale,
+which gives the phone a stable name.
 
 **Back on the computer**, set the variables before starting Claude Code:
 
@@ -101,6 +117,6 @@ Claude can then run, through `termux_exec`, commands such as
 | Symptom | Likely cause |
 |---------|--------------|
 | `Termux is not configured` | `TERMUX_HOST` is not set in the environment Claude Code was started from |
-| `exit code 255`, "Connection refused" | `sshd` is not running in Termux; run `sshd` |
+| `exit code 255`, "Connection refused" | `sshd` is not running; open the Termux app, which restarts it |
 | `exit code 255`, "Permission denied" | The computer's public key is not in `~/.ssh/authorized_keys` on the phone |
-| `exit code 255`, timeout | Wrong address, or the two devices are not on the same network. Android may also suspend Termux: run `termux-wake-lock` |
+| `exit code 255`, timeout | Wrong address, or the two devices are not on the same network. Android may also have suspended Termux: disable battery optimization for it |

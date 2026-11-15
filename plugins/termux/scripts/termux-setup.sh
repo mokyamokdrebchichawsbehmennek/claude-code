@@ -1,5 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
-# Run this INSIDE Termux, once, to let Claude Code connect over ssh.
+# Run this INSIDE Termux, ONCE, to let Claude Code connect over ssh. The setup
+# is permanent: sshd restarts by itself whenever Termux is opened, and at boot
+# when the Termux:Boot app is installed. Running it again is harmless.
 #
 #   bash termux-setup.sh "ssh-ed25519 AAAA... you@computer"
 #
@@ -36,7 +38,28 @@ if [ $# -ge 1 ]; then
   fi
 fi
 
-pgrep -x sshd >/dev/null 2>&1 || sshd
+# Make the setup permanent, so that nothing has to be typed in Termux again.
+start_cmd='pgrep -x sshd >/dev/null 2>&1 || sshd'
+
+# 1. Each time the Termux app is opened, start sshd if it is not running.
+marker='# claude-code termux plugin: start sshd'
+touch "$HOME/.bashrc"
+if ! grep -qF -- "$marker" "$HOME/.bashrc"; then
+  printf '\n%s\n%s\n' "$marker" "$start_cmd" >> "$HOME/.bashrc"
+  echo "sshd will now start whenever Termux is opened"
+fi
+
+# 2. With the Termux:Boot app installed, start sshd when the phone boots,
+#    without opening Termux at all.
+mkdir -p "$HOME/.termux/boot"
+cat > "$HOME/.termux/boot/claude-code-sshd" <<BOOT
+#!/data/data/com.termux/files/usr/bin/sh
+termux-wake-lock 2>/dev/null
+$start_cmd
+BOOT
+chmod +x "$HOME/.termux/boot/claude-code-sshd"
+
+eval "$start_cmd"
 
 # Keep Termux alive while the screen is off, when the helper is available.
 command -v termux-wake-lock >/dev/null 2>&1 && termux-wake-lock || true
@@ -48,3 +71,6 @@ echo "sshd is running. On the computer that runs Claude Code, set:"
 echo "  export TERMUX_HOST=${ip_addr:-<phone ip address>}"
 echo "  export TERMUX_PORT=8022"
 echo "  export TERMUX_USER=$(whoami)"
+echo
+echo "Nothing more to do in Termux. After a phone restart, opening the Termux"
+echo "app once is enough; with the Termux:Boot app installed, not even that."

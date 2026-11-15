@@ -143,9 +143,11 @@ function describe(result) {
       ? `[killed by signal ${result.signal}]`
       : `[exit code ${result.code}]`);
     if (MODE === 'ssh' && result.code === 255) {
-      parts.push('[exit code 255 usually means ssh itself failed: check that ' +
-        'sshd is running in Termux, the address and port are right, and the ' +
-        'key is authorized]');
+      parts.push('[exit code 255 means ssh itself failed. If the one-time ' +
+        'setup was done, the only action needed on the phone is to open the ' +
+        'Termux app, which restarts sshd; nothing has to be typed. ' +
+        '"Permission denied" means the key is not authorized; a timeout ' +
+        'means the address changed or the phone is on another network]');
     }
   }
   return parts.join('\n') || '[no output]';
