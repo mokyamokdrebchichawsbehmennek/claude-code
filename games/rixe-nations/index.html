@@ -259,6 +259,39 @@
   .map-card { display: grid; gap: 4px; padding: 6px; min-height: 0; text-align: left; }
   .map-card img { width: 100%; aspect-ratio: 2400 / 1296; object-fit: cover; border-radius: 4px; display: block; }
   .chip.on { border-color: var(--gold); color: var(--gold); }
+  /* Saga : dieux, dialogues, cartes de décision, monstre */
+  .lore { color: var(--mist); font-style: italic; }
+  #btnMiracle { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 156px); left: 10px; min-height: 36px; padding: 0 10px;
+    display: flex; align-items: center; gap: 6px; font-size: 13px; }
+  #btnMiracle img { width: 22px; height: 22px; }
+  #btnMiracle .fv { font-variant-numeric: tabular-nums; color: var(--mist); font-size: 12px; }
+  #btnMiracle.ready { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 10px rgba(240,199,90,.45); }
+  #saga { position: fixed; left: 50%; transform: translateX(-50%); bottom: 200px; width: min(520px, calc(100% - 32px));
+    display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+  #talk { display: flex; gap: 10px; align-items: center; padding: 8px 12px; pointer-events: auto; cursor: pointer; }
+  #talk[hidden], #boss[hidden] { display: none; }
+  #talkImg { width: 44px; height: 48px; object-fit: contain; flex: none; }
+  #talkWho { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+  #talkTxt { font-size: 14px; line-height: 1.35; }
+  #boss { padding: 6px 10px; pointer-events: auto; cursor: pointer; display: grid; gap: 4px; font-size: 13px; border-color: #7a2bd1; }
+  .boss-head { display: flex; justify-content: space-between; gap: 8px; }
+  .boss-head b { color: #d9a8ff; }
+  .boss-head span { color: var(--mist); }
+  .boss-bar { display: block; height: 8px; border-radius: 4px; background: rgba(0,0,0,.55); overflow: hidden; }
+  .boss-bar em { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #7a2bd1, #d36bff); transition: width .25s; }
+  .dec-head { display: flex; gap: 12px; align-items: center; }
+  #decImg { width: 64px; height: 72px; object-fit: contain; flex: none; }
+  #decBody p { margin: 0 0 8px; }
+  #decChoices button { display: grid; gap: 2px; text-align: left; padding: 8px 12px; min-height: 46px; font-size: 15px; }
+  #decChoices small { font-size: 12px; color: var(--mist); font-weight: 400; }
+  #decChoices button.primary small { color: var(--slate); }
+  .votes { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 3px; font-size: 14px; }
+  .gods { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 6px; }
+  .gods button { display: grid; justify-items: center; gap: 2px; padding: 6px 4px; min-height: 0; font-size: 12px; line-height: 1.2; }
+  .gods button img { width: 28px; height: 28px; }
+  .gods button span { color: var(--mist); font-size: 11px; }
+  .parley img { width: 18px; height: 20px; }
+  @media (max-width: 420px) { #btnMiracle { top: calc(env(safe-area-inset-top, 0px) + 140px); } }
   @media (max-width: 420px) {
     #mini { width: 108px; height: 72px; }
     #btnMenu { top: calc(env(safe-area-inset-top, 0px) + 96px); }
@@ -286,6 +319,7 @@
 </div>
 
 <button id="btnMenu" type="button" class="panel" aria-label="Menu et pause"><img class="ico" src="img/icones/menu.svg" alt="">Menu</button>
+<button id="btnMiracle" type="button" class="panel" aria-label="Miracle de ton dieu"></button>
 
 <div id="bar" class="panel">
   <div id="selInfo">Touche une unité ou un bâtiment</div>
@@ -322,6 +356,10 @@
 </div>
 
 <div id="toast" class="panel" hidden></div>
+<div id="saga">
+  <div id="boss" class="panel" hidden><div class="boss-head"><b id="bossName"></b><span id="bossTxt"></span></div><i class="boss-bar"><em id="bossFill"></em></i></div>
+  <div id="talk" class="panel" hidden aria-live="polite"><img id="talkImg" alt=""><div><b id="talkWho"></b><span id="talkTxt"></span></div></div>
+</div>
 <div id="objective" class="panel" aria-live="polite"></div>
 <div id="intel" class="panel" hidden></div>
 
@@ -333,6 +371,8 @@
       Au nord-est, la nation adverse produit et lance ses vagues. Dans les autres coins, des voisins défendent leur
       territoire : alliés possibles ou ennemis, à toi de voir. Exploite le bois, la pierre, le métal et
       l'eau, organise tes équipes et <strong>détruis le QG adverse</strong>.</p>
+    <p class="lore">Depuis la Fracture, des portails arrachent des peuples à leurs mondes. Sept dieux, les Sept, se disputent leur foi ;
+      et sous la terre, la Faille attend son heure.</p>
     <div class="menu-list">
       <button id="btnPlay" type="button" class="primary">Jouer</button>
       <button id="btnLoad" type="button">Charger une partie</button>
@@ -352,6 +392,9 @@
     <h3 class="sec">Nation</h3>
     <div class="tabs" id="nations" role="group" aria-label="Nation"></div>
     <p id="nationTxt"></p>
+    <h3 class="sec">Dieu protecteur</h3>
+    <div class="gods" id="dieux" role="group" aria-label="Dieu protecteur"></div>
+    <p id="dieuTxt"></p>
     <h3 class="sec">Scénario</h3>
     <div class="tabs" id="scenarios" role="group" aria-label="Scénario"></div>
     <p id="scenarioTxt"></p>
@@ -382,6 +425,7 @@
       <button type="button" role="tab" data-help="mouse">Ordinateur</button>
       <button type="button" role="tab" data-help="eco">Économie</button>
       <button type="button" role="tab" data-help="crews">Équipes</button>
+      <button type="button" role="tab" data-help="saga">Histoire</button>
     </div>
     <ul class="rules" data-helppane="touch">
       <li><b>Toucher</b><span>une de tes unités pour la sélectionner. Deux touchers rapides : toutes celles du même type à l'écran.</span></li>
@@ -413,6 +457,18 @@
       <li><b>Blessés</b><span>une unité à 0 PV tombe ; ton escouade de secours a 25 s pour la ramener au QG.</span></li>
       <li><b>Vétérans</b><span>une unité qui abat 2, 5 puis 10 ennemis monte en grade (chevrons dorés) : dégâts et PV en hausse
         à chaque grade. Un vétéran sauvé par l'escouade garde son grade : replie-le à temps.</span></li>
+    </ul>
+    <ul class="rules" data-helppane="saga" hidden>
+      <li><b>La Fracture</b><span>Des portails ont arraché des peuples à leurs mondes et à leurs époques. Sur cette terre sans maître,
+        chaque nation cherche sa place, et la faveur des Sept.</span></li>
+      <li><b>Les Sept</b><span>Avant la partie, choisis ton dieu : il donne un bonus permanent (sa voie) et un miracle. L'adversaire en prie un autre.</span></li>
+      <li><b>Ferveur</b><span>Elle monte avec le temps, chaque ennemi abattu et certains choix. À 100, le bouton du miracle (sous Menu)
+        s'allume ; les miracles de zone se lancent en touchant la carte.</span></li>
+      <li><b>Événements</b><span>Régulièrement, une carte te demande un choix : caravane, réfugiés, duel, sécheresse… Certains se jouent au d20.</span></li>
+      <li><b>Sommets</b><span>Toutes les 5 minutes, les nations votent une motion (trêve, sanctions, réarmement…). Vote, fais campagne ou abstiens-toi.</span></li>
+      <li><b>Parlementer</b><span>Onglet Monde : parle aux chefs voisins et adverses pour flatter, offrir, menacer ou négocier une trêve.</span></li>
+      <li><b>La Faille</b><span>Vers la 10e minute, le Dévoreur sort de terre et marche sur le QG le plus proche. Les peuples appellent à l'union :
+        rejoins-la et combats aux côtés de tous, ou refuse et frappe l'ennemi distrait. La relique revient à qui frappe le plus fort.</span></li>
     </ul>
     <ul class="rules" data-helppane="crews" hidden>
       <li><b>Équipe</b><span>sélectionne des unités, onglet Équipes, « Nouvelle équipe ». Touche son nom pour la
@@ -509,6 +565,14 @@
   </div>
 </div>
 
+<div id="decision" class="overlay" hidden>
+  <div class="card panel">
+    <div class="dec-head"><img id="decImg" alt="" hidden><div><div class="eyebrow" id="decEyebrow">Événement</div><h2 id="decTitle"></h2></div></div>
+    <div id="decBody"></div>
+    <div class="menu-list" id="decChoices"></div>
+  </div>
+</div>
+
 <div id="end" class="overlay" hidden>
   <div class="card panel">
     <div class="eyebrow" id="endEyebrow">Fin de partie</div>
@@ -518,6 +582,7 @@
       <div><span>Tes pertes</span><strong id="endLoss" class="blue">0</strong></div>
       <div><span>Ennemis tués</span><strong id="endKills" class="red">0</strong></div>
     </div>
+    <p id="endSaga" class="lore"></p>
     <p class="ask">Dis-moi dans la conversation ce que tu as ressenti : les équipes et les tâches sont-elles
       pratiques ? L'économie à cinq ressources est-elle claire ?</p>
     <div class="menu-list">
@@ -562,6 +627,20 @@
   // Cinq ressources (vivres, bois, pierre, métal, eau), décrites dans les données.
   const RES_KEYS = Object.keys(D.RESSOURCES);
   Object.assign(COLORS, D.COULEURS);
+  // La Faille : le Dévoreur et ses rejetons forment l'équipe « chaos », ennemie de tous (ajoutés s'ils manquent aux données).
+  if (!D.FACTIONS.chaos) D.FACTIONS.chaos = { nom: 'Chaos', couleurTir: '#d36bff', vitesseMarais: 1, regenMarais: 0, empreinte: 'griffes', poussiere: '150,90,190' };
+  const CHAOS_UNITES = {
+    'chaos-devoreur': { faction: 'chaos', nom: 'Le Dévoreur de la Faille', img: 'img/bibliotheque/nouvelles-recrues/bete-de-siege.webp', role: 'front',
+      pv: 12000, armure: 'lourd', vitesse: 34, h: 118, r: 34, tags: ['monstre'], anim: 'ecrase', marche: 'lourd',
+      attaque: { degats: 85, type: 'contondant', cadence: 2.2, portee: 24, zone: 70, contreBatiment: 2.5 },
+      resume: "Jailli de la Faille : il marche sur le QG le plus proche et engendre des rejetons. Seule l'union des peuples l'abat vite." },
+    'chaos-rejeton': { faction: 'chaos', nom: 'Rejeton de la Faille', img: 'img/bibliotheque/creatures-fantastiques/gardien-de-pierre-runique.webp',
+      role: 'front', pv: 240, armure: 'moyen', vitesse: 58, h: 48, r: 14, tags: ['monstre'], anim: 'massue', marche: 'lourd',
+      attaque: { degats: 16, type: 'contondant', cadence: 1.1, portee: 10 },
+      resume: 'Éclat de pierre animé par la Faille ; naît par trois autour du Dévoreur.' },
+  };
+  for (const [k, def] of Object.entries(CHAOS_UNITES)) if (!D.UNITES[k]) D.UNITES[k] = def;
+  if (!COLORS.chaos) COLORS.chaos = '#b44dff';
   // Position de départ du joueur : celle des données, décalable par carte (carte.joueur = QG).
   const START = { x: 1300, y: 960 };
   const ROLE_RANK = { front: 0, tir: 1, soutien: 2, artillerie: 3 };
@@ -697,7 +776,7 @@
   }
   // Vétérans : une unité qui abat des ennemis monte en grade (dégâts et PV). Réglages dans les données si présents.
   const VET = D.VETERANS || { paliers: [2, 5, 10], degats: 0.08, pv: 0.06, soin: 0.2, noms: ['Aguerri', 'Vétéran', 'Élite'] };
-  const pvMax = (o) => o.def.pv * techMul(o, 'pv') * (1 + VET.pv * (o.rank || 0));
+  const pvMax = (o) => o.def.pv * techMul(o, 'pv') * (1 + VET.pv * (o.rank || 0)) * godPv(o);
   function creditKill(att, victim) {
     if (!att || att.isBuilding || !att.alive || victim.isBuilding || hasTag(victim, 'civil') || att.team === victim.team) return;
     att.kills = (att.kills || 0) + 1;
@@ -721,7 +800,7 @@
     if (!T) return 1;
     let m = stat === 'revenu' ? D.AGES[T.age - 1].revenu || 1 : 1;
     for (const t of T.done) for (const e of D.TECHNOLOGIES[t].effets) if (e.stat === stat && !e.filtre) m *= e.mul;
-    return m;
+    return m * sagaTeamMul(team, stat);
   }
   const ageOf = (team) => tech[team] ? tech[team].age : 3;
   const allianceLevel = (faction) => { const t = territories.find((o) => o.team === faction); return t ? t.level : 0; };
@@ -828,6 +907,7 @@
     for (const u of units) if (u.team === 'blue' && u.auto && u.auto.team === t.team) u.auto = null;
     toast('Alliance avec ' + D.FACTIONS[t.team].nom + ' : vision partagée, commerce ' + priceText(t.T.commerce) + ' par seconde, appel à l\'aide');
     sound(587, 0.5, 'triangle', 0.06);
+    line(t.team, 'alliance');
   }
   function breakAlliance(t, msg) {
     if (!t.allie) return;
@@ -876,7 +956,7 @@
   const struck = new Map();
   function noteAggression(att, target) {
     const a = att.team, d = target.team;
-    if (a === d) return;
+    if (a === d || a === 'chaos' || d === 'chaos') return;
     const retaliation = time - (struck.get(d + '>' + a) ?? -99) < 15;
     struck.set(a + '>' + d, time);
     if (conflicts.has(pairKey(a, d))) return;
@@ -974,7 +1054,7 @@
     const M = ID.marche;
     if (give === get) return;
     if (res.blue[give] < M.lot) { toast('Il faut ' + M.lot + ' ' + resName(give)); return; }
-    const rate = M.taux * market[give] / market[get] * (reputation >= ID.reputation.seuilHaut ? 1 + M.bonusReputation : 1);
+    const rate = M.taux * market[give] / market[get] * (reputation >= ID.reputation.seuilHaut ? 1 + M.bonusReputation : 1) * godTrade();
     const got = Math.round(M.lot * rate);
     res.blue[give] -= M.lot;
     res.blue[get] += got;
@@ -1111,6 +1191,7 @@
 
   function newBattle() {
     applyNation();
+    resetSaga();
     units = []; projectiles = []; markers = []; corpses = []; effects = [];
     particles = []; decals = []; mines = []; buildings = []; wounded = []; nodes = [];
     points = E.points.map((p) => ({ ...p, owner: null, capture: 0, capturer: null }));
@@ -1269,14 +1350,17 @@
   // Deux camps sont ennemis sauf s'ils sont le même, ou alliés (joueur et faction territoriale alliée).
   const allyOfBlue = (team) => territories.some((t) => t.team === team && t.allie);
   // Les voisins ne se battent pas entre eux : chacun défend son territoire contre la horde et contre le joueur.
-  const isNeighbour = (t) => t !== 'blue' && t !== 'red';
-  const hostile = (t1, t2) => t1 !== t2 && time >= truceEnd && !(isNeighbour(t1) && isNeighbour(t2)) &&
-    !((t1 === 'blue' && allyOfBlue(t2)) || (t2 === 'blue' && allyOfBlue(t1)));
+  // La Bête (équipe « chaos ») est l'ennemie de tous, même pendant une trêve ; les membres d'une union ne se battent pas.
+  const isNeighbour = (t) => t !== 'blue' && t !== 'red' && t !== 'chaos';
+  let W = null;
+  const unionSet = new Set();
+  const hostile = (t1, t2) => t1 !== t2 && (t1 === 'chaos' || t2 === 'chaos' || (time >= truceEnd && !(isNeighbour(t1) && isNeighbour(t2)) &&
+    !(unionSet.has(t1) && unionSet.has(t2)) && !((t1 === 'blue' && allyOfBlue(t2)) || (t2 === 'blue' && allyOfBlue(t1)))));
   const isEnemy = (a, b) => hostile(a.team, b.team);
   // Pour le joueur, une unité adverse doit aussi être dans le champ de vision (brouillard de guerre).
   // Un adversaire qui tire sur le joueur se révèle 3 s, même hors du champ de vision.
   const visibleTo = (u, viewerTeam) => u.team === viewerTeam || (viewerTeam === 'blue' && allyOfBlue(u.team)) ||
-    (!u.hidden && (viewerTeam !== 'blue' || u.seen !== false || time < (u.revealUntil || 0)));
+    (!u.hidden && (viewerTeam !== 'blue' || u.team === 'chaos' || u.seen !== false || time < (u.revealUntil || 0)));
   const shown = (b) => b.team === 'blue' || b.discovered;
   // Production : une clé d'unité, ou « escouade:<faction> » pour l'escouade de secours (3 membres).
   const prodDef = (key) => key.startsWith('escouade:') ? D.ESCOUADES[key.slice(9)] : D.UNITES[key];
@@ -1351,10 +1435,11 @@
       }
     }
     for (const u of units) { u.mods.degats *= techMul(u, 'degats') * (1 + VET.degats * (u.rank || 0)); u.mods.vitesse *= techMul(u, 'vitesse'); }
+    for (const u of units) sagaMods(u);
   }
   function updateStealth(dt) {
     for (const u of units) {
-      const f = cap(u, 'furtif');
+      const f = cap(u, 'furtif') || (u.veilUntil > time ? VEIL : null);
       if (!f) { u.hidden = false; continue; }
       u.still = u.moving ? 0 : u.still + dt;
       const canHide = time - u.lastShot > 2.5 && (!f.immobile || u.still > 1.2);
@@ -1570,6 +1655,7 @@
     const ac = attacker && cap(attacker, 'antiCharge');
     if (ac && (hasTag(target, 'vehicule') || hasTag(target, 'monture'))) dmg *= ac.bonus;
     if (attacker && !target.isBuilding && !attacker.isBuilding) dmg *= adaptMul(attacker, target);
+    if (target.shieldUntil > time) dmg *= 0.5;
     if (dmg <= 0) return;
     // Interception : un gardien proche de la cible encaisse une part des coups (avec sa propre armure).
     if (!target.isBuilding && !o.intercepted && !cap(target, 'gardien')) {
@@ -1584,6 +1670,7 @@
     }
     if (attacker && attacker.team !== target.team) { noteAggression(attacker, target); teamAlarm[target.team] = time; }
     target.hp -= dmg;
+    if (target.team === 'chaos' && W) chaosHit(target, dmg, attacker ? attacker.team : o.by);
     target.flash = 0.12;
     target.lastHit = time;
     if (target.team === 'blue' && attacker && attacker.team !== 'blue') {
@@ -1602,7 +1689,7 @@
     if (o.ralentit && !target.isBuilding) { target.slowT = 1.6; target.slowF = Math.max(target.slowF, o.ralentit); }
     hitEffect(target, dtype);
     if (attacker && attacker.team === 'blue') relationsOnHit(target, dmg);
-    if (target.hp <= 0) { creditKill(attacker, target); onKilled(target, attacker); kill(target); }
+    if (target.hp <= 0) { creditKill(attacker, target); onKilled(target, attacker); sagaKill(target, attacker ? attacker.team : o.by); kill(target); }
   }
   // Frapper une faction territoriale la fâche (et rompt l'alliance) ; abattre des Reptiliens chez elle la rassure.
   function relationsOnHit(target, dmg) {
@@ -2442,7 +2529,7 @@
     // Production : la première unité de la file avance ; elle sort quand la population le permet.
     if (b.queue.length) {
       const q = b.queue[0], def = prodDef(q.key);
-      q.t = Math.min(def.temps, q.t + dt);
+      q.t = Math.min(def.temps, q.t + dt * prodMul(b.team));
       if (q.t >= def.temps && units.filter((u) => u.team === b.team && u.alive && !hasTag(u, 'civil')).length < popCap(b.team)) {
         b.queue.shift();
         const a = b.rally ? Math.atan2(b.rally.y - b.y, b.rally.x - b.x) : Math.PI / 2;
@@ -2959,7 +3046,7 @@
       if (counterClock <= 0) { counterClock = 20; updateCounter(blues); }
       // Raid : quelques unités rapides frappent l'économie la moins défendue, puis rentrent.
       raidClock -= 1.5;
-      if (raidClock <= 0 && home && enemyPhase !== 'assaut') {
+      if (raidClock <= 0 && home && enemyPhase !== 'assaut' && !unionSet.has('red')) {
         raidClock = AI.raid.intervalle[E.difficulte.nom] || 110;
         const fast = reds.filter((u) => AI.nations[TEAM_FACTION.red].raid.includes(u.key) && !waveIds.has(u.id) && !u.squad);
         const tgt = weakestBuilding(home, (b) => b.def.extrait || b.def.revenu && !b.def.qg);
@@ -3007,6 +3094,7 @@
         }
       }
     }
+    if (W && unionSet.has('red') && W.chaos.phase === 'actif') { unionRedAi(reds, home, dt); return; }
     if (!blues.length || !reds.length) return;
     const wt = alive(waveTarget) ? waveTarget : qg;
     const tx = wt ? wt.x : blues.reduce((s, u) => s + u.x, 0) / blues.length;
@@ -3053,6 +3141,7 @@
         declareAggression('red', wt ? wt.team : 'blue');
         waveEnd = time + 80;
         toast(foeName() + " passent à l'attaque !");
+        if (W && time - W.lastTaunt > 100) { W.lastTaunt = time; line(TEAM_FACTION.red, 'assaut'); }
         sound(220, 0.4, 'square', 0.05);
       }
       return;
@@ -3069,6 +3158,7 @@
       nextWave = time + AI.retraite.retour;
       waveIds.clear();
       toast(foeName() + ' battent en retraite !');
+      line(TEAM_FACTION.red, 'retraite');
       return;
     }
     if (wave.length < 3 || time > waveEnd) {
@@ -3173,7 +3263,7 @@
       if (t.allie && qg && tech.blue.licensed) for (const r of RES_KEYS) res.blue[r] += ID.licence.redevance * tech.blue.licensed * dt;
       // Faction hostile : un raid sur la base du joueur de temps en temps.
       const pq = qgOf('blue');
-      if (relStatus(t) === 'hostile' && pq) {
+      if (relStatus(t) === 'hostile' && pq && !(unionSet.has(t.team) && unionSet.has('blue'))) {
         t.raidCd -= dt;
         if (t.raidCd <= 0) {
           t.raidCd = DIPL.raid.intervalle;
@@ -3226,7 +3316,8 @@
     fogClock -= dt;
     if (fogClock > 0) return;
     fogClock = 0.15;
-    const eyes = units.filter((u) => u.team === 'blue' || allyOfBlue(u.team))
+    // Pendant l'union, les peuples unis partagent leur vision ; la Bête, elle, se voit de loin.
+    const eyes = units.filter((u) => u.team === 'blue' || allyOfBlue(u.team) || u.key === BEAST || (unionSet.has('blue') && unionSet.has(u.team)))
       .concat(buildings.filter((b) => (b.team === 'blue' || allyOfBlue(b.team)) && b.state === 'pret'));
     for (const o of units) {
       if (o.team === 'blue') continue;
@@ -3328,6 +3419,939 @@
       if (u.team === 'blue') toastOnce('treve', 'Trêve : frontière fermée, tes unités font demi-tour');
     }
   }
+  // ---------- Saga : dieux, ferveur, dialogues, événements, sommets, la Faille ----------
+  // Le monde : la Fracture a arraché des peuples à leurs mondes et à leurs époques. Sept dieux, les Sept, se disputent
+  // leur foi ; chacun ouvre une voie (une « classe » de nation). Sous la carte, la Faille finit par s'ouvrir et libère
+  // le Dévoreur : un ennemi de tous, contre lequel les nations peuvent s'unir.
+  const talkQ = [];
+  let talkT = 0, talkCur = null, pendingCard = null;
+  const SG = Object.assign({
+    ferveur: { max: 200, parSeconde: 0.25, parVictime: 2, cout: 100, recharge: 90 },
+    evenements: { premier: 75, intervalle: [110, 170] },
+    sommets: { premier: 170, intervalle: 300 },
+    faille: { presage: 45, apres: [240, 420], min: 540, rejetons: 22, maxRejetons: 10 },
+  }, D.SAGA || {});
+  const sigil = (svg, c) => 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' +
+    svg.replace(/§/g, c) + '</svg>');
+  const GODS = {
+    aurel: { nom: 'Aurel', titre: "le Forgeron d'Aube", couleur: '#f0c75a', voie: 'Voie des Bâtisseurs',
+      devise: 'Ce qui est bien forgé ne rompt pas.', appel: 'Bâtis, et tes murs tiendront plus longtemps que tes ennemis.',
+      passif: 'Bâtiments : +15 % de PV.',
+      miracle: { nom: "Égide d'aube", texte: 'Zone : tes unités subissent deux fois moins de dégâts pendant 12 s.', zone: 260, cible: 'allie',
+        cri: "Que l'aube vous serve de bouclier !" },
+      svg: '<circle cx="16" cy="12" r="6" fill="§"/><path d="M16 1v4M5 12h4M23 12h4M8 4l3 3M24 4l-3 3" stroke="§" stroke-width="2.4" stroke-linecap="round"/><path d="M5 22h22l-4 7H9z" fill="§"/>' },
+    brannoc: { nom: 'Brannoc', titre: 'le Poing Rouge', couleur: '#ff6a4a', voie: 'Voie des Guerriers',
+      devise: "Frappe d'abord, prie ensuite.", appel: "Mène-les au contact. Je m'occupe du reste.",
+      passif: 'Unités de front : +10 % de dégâts.',
+      miracle: { nom: 'Rage sacrée', texte: 'Toutes tes unités : +40 % de dégâts et +20 % de vitesse pendant 10 s.', cri: 'Que votre sang chante !' },
+      svg: '<path d="M16 2c3 6 10 9 10 17a10 10 0 0 1-20 0c0-5 3-8 4-12 1 3 2 5 4 6 0-4 0-8 2-11z" fill="§"/>' },
+    ilyse: { nom: 'Ilyse', titre: 'la Source Claire', couleur: '#62d6e8', voie: 'Voie des Soigneurs',
+      devise: "Nulle blessure n'est éternelle.", appel: "Ramène-moi tes blessés : l'eau fera le reste.",
+      passif: 'Soins à la base : +30 %.',
+      miracle: { nom: 'Pluie de grâce', texte: 'Soigne toutes tes unités de 40 % et guérit le poison.', cri: 'Relevez-vous, mes enfants.' },
+      svg: '<path d="M16 3C11 11 7 16 7 21a9 9 0 0 0 18 0c0-5-4-10-9-18z" fill="§"/><path d="M12 21a4 4 0 0 0 4 4" stroke="#12181d" stroke-width="2" fill="none" stroke-linecap="round"/>' },
+    vesper: { nom: 'Vesper', titre: "l'Œil des Cimes", couleur: '#a9c2ff', voie: 'Voie des Archers',
+      devise: 'Qui voit loin frappe juste.', appel: 'Garde tes tireurs en hauteur. Je guiderai leurs traits.',
+      passif: 'Tireurs et artillerie : +8 % de portée.',
+      miracle: { nom: 'Comète', texte: 'Frappe une zone : jusqu\'à 380 dégâts explosifs aux ennemis.', zone: 95, cible: 'ennemi', cri: 'Regardez le ciel… et tremblez.' },
+      svg: '<path d="M2 16c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10S6 23 2 16z" fill="none" stroke="§" stroke-width="2.4"/><circle cx="16" cy="16" r="5" fill="§"/>' },
+    mordax: { nom: 'Mordax', titre: "l'Ombre Rieuse", couleur: '#b59cf0', voie: 'Voie des Ombres',
+      devise: "On ne frappe pas ce qu'on ne voit pas.", appel: "Sois rapide. Sois ailleurs. Ris d'eux.",
+      passif: 'Toutes tes unités : +8 % de vitesse.',
+      miracle: { nom: 'Voile de nuit', texte: 'Tes unités deviennent invisibles 12 s tant qu\'elles ne tirent pas.', cri: 'Où sont-ils ? Hi hi hi…' },
+      svg: '<path d="M21 3a13 13 0 1 0 8 20A10 10 0 1 1 21 3z" fill="§"/>' },
+    orlo: { nom: 'Orlo', titre: 'le Sablier', couleur: '#e0c08a', voie: 'Voie des Horlogers',
+      devise: 'Chaque seconde est une arme.', appel: "Je t'offre du temps. N'en gaspille pas un grain.",
+      passif: 'Production : 12 % plus rapide.',
+      miracle: { nom: 'Instant figé', texte: 'Zone : les ennemis sont ralentis de 70 % pendant 8 s.', zone: 260, cible: 'ennemi', cri: 'Le temps est à moi.' },
+      svg: '<path d="M7 3h18M7 29h18" stroke="§" stroke-width="2.4" stroke-linecap="round"/><path d="M9 5h14l-7 11 7 11H9l7-11z" fill="§"/>' },
+    pile: { nom: 'Dame Pile', titre: 'la Joueuse', couleur: '#8dff9a', voie: 'Voie des Joueurs',
+      devise: 'Le sort sourit aux audacieux.', appel: 'Lance les dés, mon chou. Je les pipe un peu pour toi.',
+      passif: '+3 à tous tes jets de dés ; commerce +10 %.',
+      miracle: { nom: 'Coup du sort', texte: 'Un jet de d20 : ressources, soins… ou le gros lot.', cri: 'Faites vos jeux !' },
+      svg: '<rect x="5" y="5" width="22" height="22" rx="5" fill="§"/><circle cx="11" cy="11" r="2.3" fill="#12181d"/><circle cx="16" cy="16" r="2.3" fill="#12181d"/><circle cx="21" cy="21" r="2.3" fill="#12181d"/>' },
+  };
+  for (const G of Object.values(GODS)) G.icon = sigil(G.svg, G.couleur);
+  // Chefs de chaque peuple : ce sont eux qui parlent (portrait tiré de leurs unités).
+  const PERSOS = {
+    militaires: { nom: 'Colonelle Varenne', unite: 'mil-officier', lignes: {
+      defi: 'Périmètre établi. Vous avez une chance de vous retirer. Une seule.', assaut: 'Toutes les unités : feu à volonté !',
+      retraite: 'Ils reculent. On maintient la pression.', union: 'Trêve acceptée. Cible prioritaire : la Bête. On règle nos comptes après.',
+      apres: 'Belle coordination. Ça ne fait pas de nous des amis.', salut: 'Ici la Colonelle Varenne. Restez hors de notre périmètre et tout ira bien.',
+      alliance: 'Alliance enregistrée. Nos radios sont les vôtres.' } },
+    reptiliens: { nom: 'Sssarkh, porte-étendard', unite: 'rep-etendard', lignes: {
+      defi: 'Sssi petits… La Couvée a faim, et vos murs sssont tendres.', assaut: 'Que les marais vous engloutisssent !',
+      retraite: 'Aux roseaux ! Nous reviendrons, plus nombreux… bien plus nombreux.', union: 'Même le ssserpent s\'allie au crapaud quand vient l\'incendie. Trêve.',
+      apres: 'La Bête est morte. Ssson ventre aurait pu être le vôtre.', salut: 'Le marais vous observe, étrangers.',
+      alliance: 'Le pacte est sscellé. Ne nous trahissez pas : la morsure est longue.' } },
+    royaume: { nom: 'Sire Aldéric', unite: 'roy-commandant', lignes: {
+      defi: "Au nom de la Couronne : rendez les armes, ou rendez l'âme.", assaut: "Chevaliers, en avant ! Pour l'honneur et la bannière !",
+      retraite: "Sonnez la retraite ! Nous reviendrons à l'aube.", union: "Qu'on hisse la bannière blanche : l'ennemi de tous est là. Le Royaume répond !",
+      apres: 'Les ménestrels chanteront cette bataille. Votre nom y sera, je le promets.', salut: "Sire Aldéric vous salue. Le Royaume honore qui l'honore.",
+      alliance: 'Par ma lame et ma parole : le Royaume est à vos côtés.' } },
+    abysses: { nom: 'Ondin des Courants', unite: 'aby-courants', lignes: {
+      defi: 'La marée monte toujours. Vous ne ferez que retarder la vague.', assaut: 'Que le courant les emporte !',
+      retraite: "Le reflux… ce n'est qu'un reflux.", union: 'Les courants se rejoignent. Nous nagerons avec vous contre la Bête.',
+      apres: "L'eau a lavé la Faille. Le Peuple des abysses s'en souviendra.", salut: "Ondin des Courants vous écoute. Parlez doucement : l'eau porte loin.",
+      alliance: 'Nos courants porteront les vôtres. Alliance.' } },
+    mecanique: { nom: 'MÈRE-IA', unite: 'mec-mere', lignes: {
+      defi: 'ANALYSE : VOTRE NATION EST INEFFICACE. CORRECTION EN COURS.', assaut: "PROTOCOLE D'ASSAUT ACTIVÉ.",
+      retraite: 'REPLI TACTIQUE. RECALCUL DES PROBABILITÉS.', union: 'MENACE DE CLASSE OMÉGA. COOPÉRATION TEMPORAIRE AUTORISÉE.',
+      apres: 'MENACE ÉLIMINÉE. RETOUR AUX HOSTILITÉS PROGRAMMÉ.', salut: 'MÈRE-IA EN LIGNE. VOS INTENTIONS SONT ENREGISTRÉES.',
+      alliance: 'ALLIANCE VALIDÉE. PARTAGE DES DONNÉES AUTORISÉ.' } },
+    syndicat: { nom: 'Amirale Brück', unite: 'syn-amiral', lignes: {
+      defi: 'Tout se négocie, sauf votre reddition : elle est déjà signée.', assaut: 'Les gars, on pointe ! Torpilles, au boulot !',
+      retraite: 'Pause syndicale ! On se replie, on reviendra en heures sup.', union: "Contrat d'union signé. Clause unique : abattre la Bête.",
+      apres: "Facture réglée. Le Syndicat n'oublie jamais ses partenaires… ni ses créances.", salut: "Amirale Brück. Vous venez pour affaires, j'espère.",
+      alliance: 'Contrat signé, paraphé, tamponné. Partenaires !' } },
+    passepartout: { nom: 'Caporal Rouillard', unite: 'pas-caporal', lignes: {
+      defi: "Chouette coin ! Dommage qu'on doive le raser, hein ?", assaut: 'En voiture, tout le monde ! Euh… à l\'attaque !',
+      retraite: 'Demi-tour ! On a oublié un truc au campement !', union: "Un monstre géant ? Ça, c'est du voyage ! On en est !",
+      apres: 'Je garde une écaille en souvenir. Pas touche.', salut: 'Caporal Rouillard, Compagnie Passepartout ! On répare, on troque, on repart !',
+      alliance: "Génial ! On vous fera un prix d'ami sur la ferraille." } },
+  };
+  const NARR = { nom: 'Le Chroniqueur', img: sigil('<path d="M16 2a14 14 0 1 0 0.1 0z" fill="none" stroke="§" stroke-width="2"/><path d="M16 7c5 0 8 4 8 9s-4 8-8 8-6-3-6-6 2-5 5-5 4 2 4 4-1 3-3 3" fill="none" stroke="§" stroke-width="2.2" stroke-linecap="round"/>', '#d9a8ff'), couleur: '#d9a8ff' };
+  const BEAST = 'chaos-devoreur', SPAWNLING = 'chaos-rejeton';
+  const VEIL = { immobile: false };
+  const each = (v) => Object.fromEntries(RES_KEYS.map((k) => [k, v]));
+  const godOf = (team) => !W ? null : team === 'blue' ? W.dieu : team === 'red' ? W.dieuRed : null;
+  const godTrade = () => (godOf('blue') === 'pile' ? 1.1 : 1);
+  const factionColor = (f) => (f === TEAM_FACTION.blue ? COLORS.blue : f === TEAM_FACTION.red ? COLORS.red : COLORS[f] || '#e8e0c8');
+  const teamLabel = (t) => (t === 'blue' ? 'Toi' : t === 'red' ? D.FACTIONS[TEAM_FACTION.red].nom : D.FACTIONS[t] ? D.FACTIONS[t].nom : t);
+  let dieuKey = 'aurel';
+  try { const k = localStorage.getItem('rixe-nations-dieu'); if (k && Object.prototype.hasOwnProperty.call(GODS, k)) dieuKey = k; } catch (err) { /* stockage indisponible */ }
+  const randIn = (a, b) => a + Math.random() * (b - a);
+  function freshSaga() {
+    const others = Object.keys(GODS).filter((k) => k !== dieuKey);
+    return {
+      dieu: dieuKey, dieuRed: others[Math.floor(Math.random() * others.length)],
+      ferveur: 20, ferveurRed: 0, miracleCd: 0, miracleRedCd: 60,
+      buffs: [], used: [], relique: '', pacte: false, lastTaunt: -999, parley: {},
+      nextEvent: SG.evenements.premier, nextSummit: SG.sommets.premier, summits: [],
+      chaos: { phase: 'dormant', at: Math.max(SG.faille.min, truceLength() + randIn(SG.faille.apres[0], SG.faille.apres[1])),
+        pos: null, id: 0, union: [], answered: '', dmg: {}, last: '', enraged: false, spawnCd: 8, clock: 0, redClock: 0, known: false },
+    };
+  }
+  function resetSaga() {
+    W = freshSaga();
+    unionSet.clear();
+    pendingCard = null;
+    talkQ.length = 0; talkCur = null;
+    $('talk').hidden = true; $('boss').hidden = true;
+  }
+  function restoreSaga(sv, dieu) {
+    if (Object.prototype.hasOwnProperty.call(GODS, dieu)) dieuKey = dieu;
+    resetSaga();
+    if (sv && typeof sv === 'object') {
+      const chaos = Object.assign(W.chaos, sv.chaos || {});
+      Object.assign(W, sv, { dieu: dieuKey, chaos });
+      if (!Object.prototype.hasOwnProperty.call(GODS, W.dieuRed)) W.dieuRed = 'brannoc';
+      if (!['dormant', 'presage', 'actif', 'vaincu'].includes(chaos.phase)) chaos.phase = 'dormant';
+      if (!Array.isArray(W.buffs)) W.buffs = [];
+      W.buffs = W.buffs.filter((b) => b && typeof b.mul === 'number' && typeof b.until === 'number');
+      if (!Array.isArray(chaos.union)) chaos.union = [];
+      if (!Array.isArray(W.used)) W.used = [];
+      if (!W.parley || typeof W.parley !== 'object') W.parley = {};
+    }
+    for (const t of W.chaos.union) unionSet.add(t);
+    layoutSaga();
+  }
+
+  // ----- Dialogues : une file de répliques, avec portrait, sous la carte -----
+  function say(who, text) {
+    if (talkQ.length > 5) talkQ.shift();
+    talkQ.push({ who, text });
+    journalEvent(who.nom + ' : ' + text);
+    if (!talkCur) nextTalk();
+  }
+  function nextTalk() {
+    talkCur = talkQ.shift() || null;
+    const box = $('talk');
+    if (!talkCur) { box.hidden = true; layoutSaga(); return; }
+    talkT = Math.min(9, 2.8 + talkCur.text.length * 0.045);
+    $('talkImg').hidden = !talkCur.who.img;
+    if (talkCur.who.img) $('talkImg').src = talkCur.who.img;
+    $('talkWho').textContent = talkCur.who.nom;
+    $('talkWho').style.color = talkCur.who.couleur || '';
+    $('talkTxt').textContent = talkCur.text;
+    box.hidden = false;
+    layoutSaga();
+  }
+  function talkTick(dt) { if (talkCur && (talkT -= dt) <= 0) nextTalk(); }
+  $('talk').addEventListener('click', () => nextTalk());
+  const speaker = (f) => {
+    const P = PERSOS[f];
+    if (!P) return NARR;
+    return { nom: P.nom, img: D.UNITES[P.unite] ? D.UNITES[P.unite].img : '', couleur: factionColor(f) };
+  };
+  const line = (f, kind) => { const P = PERSOS[f]; if (P && P.lignes[kind]) say(speaker(f), P.lignes[kind]); };
+  const godSay = (k, text) => { const G = GODS[k]; say({ nom: G.nom + ', ' + G.titre, img: G.icon, couleur: G.couleur }, text); };
+  // Dialogue et jauge du monstre : empilés au-dessus du panneau ; les messages passent au-dessus.
+  function layoutSaga() {
+    const st = $('saga'), vis = !$('talk').hidden || !$('boss').hidden;
+    st.style.bottom = (barPx + 8) + 'px';
+    $('toast').style.bottom = vis ? (barPx + st.offsetHeight + 16) + 'px' : '';
+  }
+
+  // ----- Cartes de décision : la partie est en pause tant qu'on n'a pas choisi -----
+  const para = (t) => '<p>' + esc(t) + '</p>';
+  const outcome = (titre, texte, img) => ({ titre, html: para(texte), img });
+  function openCard(card) {
+    pendingCard = card;
+    paused = true;
+    picking = null;
+    $('decEyebrow').textContent = card.eyebrow || 'Événement';
+    $('decTitle').textContent = card.titre;
+    $('decImg').hidden = !card.img;
+    if (card.img) $('decImg').src = card.img;
+    $('decBody').innerHTML = card.html || '';
+    $('decChoices').innerHTML = card.choix.map((c, i) => '<button type="button" data-choice="' + i + '"' + (i === 0 ? ' class="primary"' : '') +
+      (c.off ? ' disabled' : '') + '>' + esc(c.label) + (c.sub ? '<small>' + esc(c.sub) + '</small>' : '') + '</button>').join('');
+    showOverlay('decision');
+    sound(523, 0.25, 'triangle', 0.05);
+    setTimeout(() => { const b = $('decChoices').querySelector('button:not([disabled])'); if (b) b.focus(); }, 30);
+  }
+  $('decChoices').addEventListener('click', (e) => {
+    const el = e.target.closest('[data-choice]');
+    if (!el || el.disabled || !pendingCard) return;
+    const c = pendingCard.choix[+el.dataset.choice];
+    pendingCard = null;
+    showOverlay(null);
+    paused = false;
+    const out = c.fn ? c.fn() : null;
+    if (out && out.titre) openCard({ eyebrow: 'Résultat', titre: out.titre, html: out.html, img: out.img, choix: [{ label: 'Continuer' }] });
+    lastDiploSig = '';
+    updateHud();
+  });
+  function roll(bonus) {
+    const d = 1 + Math.floor(Math.random() * 20), b = (bonus || 0) + (godOf('blue') === 'pile' ? 3 : 0);
+    return { d, total: d + b, txt: '🎲 ' + d + (b ? ' + ' + b : '') + ' = ' + (d + b) };
+  }
+
+  // ----- Ferveur, bénédictions et effets temporaires -----
+  function addBuff(team, stat, mul, dur, src) { W.buffs.push({ team, stat, mul, until: time + dur, src }); }
+  function buffMul(team, stat) {
+    let m = 1;
+    for (const b of W.buffs) if ((b.team === team || b.team === 'tous') && b.stat === stat && b.until > time) m *= b.mul;
+    return m;
+  }
+  function sagaTeamMul(team, stat) {
+    if (!W) return 1;
+    let m = buffMul(team, stat);
+    if (stat === 'soin' && godOf(team) === 'ilyse') m *= 1.3;
+    return m;
+  }
+  const godPv = (o) => (o.isBuilding && godOf(o.team) === 'aurel' ? 1.15 : 1);
+  const prodMul = (team) => (!W ? 1 : (godOf(team) === 'orlo' ? 1.12 : 1) * buffMul(team, 'production'));
+  function sagaMods(u) {
+    if (!W || u.team === 'chaos') return;
+    const g = godOf(u.team);
+    if (g === 'brannoc' && u.def.role === 'front') u.mods.degats *= 1.1;
+    if (g === 'vesper' && (u.def.role === 'tir' || u.def.role === 'artillerie')) u.mods.portee *= 1.08;
+    if (g === 'mordax') u.mods.vitesse *= 1.08;
+    if (u.rageUntil > time) { u.mods.degats *= 1.4; u.mods.vitesse *= 1.2; }
+    if (W.relique && W.relique === u.team) u.mods.degats *= 1.1;
+    for (const b of W.buffs) {
+      if ((b.team === u.team || b.team === 'tous') && b.until > time && (b.stat === 'degats' || b.stat === 'vitesse')) u.mods[b.stat] *= b.mul;
+    }
+  }
+  function gainFerveur(team, v) {
+    if (!W) return;
+    if (team === 'blue') W.ferveur = Math.max(0, Math.min(SG.ferveur.max, W.ferveur + v));
+    else if (team === 'red') W.ferveurRed = Math.max(0, Math.min(SG.ferveur.max, W.ferveurRed + v));
+  }
+  const BUFF_NOMS = { fete: 'Fête des moissons', secheresse: 'Sécheresse', duel: 'Duel des champions', fievre: 'Fièvre des marais',
+    sanctions: 'Sanctions', echange: 'Libre-échange', armement: 'Réarmement général', provocation: 'Provocation' };
+  const STAT_NOMS = { revenu: 'revenus', degats: 'dégâts', vitesse: 'vitesse', soin: 'soins', production: 'production' };
+  const pct = (m) => (m >= 1 ? '+' : '−') + Math.round(Math.abs(m - 1) * 100) + ' %';
+
+  // ----- Miracles -----
+  function castMiracle(team, x, y) {
+    const key = godOf(team), G = GODS[key];
+    if (!G) return;
+    if (team === 'blue') { W.ferveur -= SG.ferveur.cout; W.miracleCd = SG.ferveur.recharge; } else { W.ferveurRed -= SG.ferveur.cout; W.miracleRedCd = SG.ferveur.recharge * 1.5; }
+    const mine = units.filter((u) => u.alive && u.team === team);
+    const R = G.miracle.zone || 0;
+    const ring = (rx, ry, r, life) => particles.push({ kind: 'anneau', x: rx, y: ry, t: 0, life: life || 0.9, r, color: G.couleur });
+    const foeOk = (o) => o.alive && hostile(team, o.team) && (o.team === 'chaos' || o.team === (team === 'blue' ? 'red' : 'blue'));
+    let note = '';
+    if (key === 'aurel') {
+      for (const u of mine) if (Math.hypot(u.x - x, u.y - y) < R) { u.shieldUntil = time + 12; ring(u.x, u.y + u.def.r * 0.5, 6, 0.6); }
+      ring(x, y, R / 3.5, 1.1);
+    } else if (key === 'brannoc') {
+      for (const u of mine) { u.rageUntil = time + 10; ring(u.x, u.y + u.def.r * 0.5, 5, 0.5); }
+    } else if (key === 'ilyse') {
+      for (const u of mine) { heal(u, pvMax(u) * 0.4); u.poison = null; u.healFx = 0.6; }
+    } else if (key === 'vesper') {
+      for (const o of targetsOf()) {
+        if (!foeOk(o)) continue;
+        const d = Math.hypot(o.x - x, o.y - y);
+        if (d <= R + o.def.r) damage(o, 380 * (1 - 0.5 * Math.min(1, d / R)), 'explosif', null, { knock: 8, by: team });
+        if (d < 300) o.revealUntil = time + 6;
+      }
+      particles.push({ kind: 'flash', x, y, t: 0, life: 0.5, r: 40, color: G.couleur });
+      shockwave(x, y, R);
+      ring(x, y, R / 3.5, 0.8);
+    } else if (key === 'mordax') {
+      for (const u of mine) u.veilUntil = time + 12;
+    } else if (key === 'orlo') {
+      for (const u of units) if (foeOk(u) && Math.hypot(u.x - x, u.y - y) < R) { u.slowT = 8; u.slowF = Math.max(u.slowF, 0.7); }
+      ring(x, y, R / 3.5, 1.2);
+    } else if (key === 'pile') {
+      if (team === 'blue') {
+        const r = roll();
+        if (r.total >= 20) { refund('blue', each(400)); for (const u of mine) u.rageUntil = time + 8; note = r.txt + ' : le gros lot ! +400 de chaque ressource et rage 8 s'; }
+        else if (r.total >= 11) { refund('blue', each(150)); for (const u of mine) heal(u, pvMax(u) * 0.3); note = r.txt + ' : +150 de chaque ressource et soins'; }
+        else if (r.total >= 5) { refund('blue', { metal: 120, vivres: 120 }); note = r.txt + ' : +120 métal et vivres'; }
+        else { gainFerveur('blue', 40); note = r.txt + ' : Dame Pile rit et te rend 40 de ferveur'; }
+      } else refund('red', each(250));
+    }
+    sound(team === 'blue' ? 660 : 200, 0.5, 'triangle', 0.06);
+    if (team === 'blue') {
+      toast(G.miracle.nom + ' !' + (note ? ' ' + note : ''));
+      godSay(key, G.miracle.cri);
+    } else {
+      toast(foeName() + ' invoquent ' + G.miracle.nom + ' (' + G.nom + ') !');
+      if (R) { alert = { x, y, t: time }; $('btnAlert').hidden = false; }
+    }
+  }
+  $('btnMiracle').addEventListener('click', () => {
+    if (!running || paused || !W) return;
+    const G = GODS[W.dieu];
+    if (picking && picking.type === 'miracle') { picking = null; lastSelSig = ''; updateHud(); return; }
+    if (W.miracleCd > 0) { toast(G.miracle.nom + ' : encore ' + Math.ceil(W.miracleCd) + ' s'); return; }
+    if (W.ferveur < SG.ferveur.cout) {
+      toast('Ferveur ' + Math.floor(W.ferveur) + ' / ' + SG.ferveur.cout + ' : elle monte avec le temps, les victoires et certains choix');
+      return;
+    }
+    if (G.miracle.zone) {
+      picking = { type: 'miracle' };
+      lastSelSig = '';
+      updateHud();
+      toast('Touche la carte où invoquer ' + G.miracle.nom);
+      return;
+    }
+    castMiracle('blue', 0, 0);
+    updateHud();
+  });
+  function miracleHud() {
+    const btn = $('btnMiracle');
+    if (!W) return;
+    const G = GODS[W.dieu], ready = W.ferveur >= SG.ferveur.cout && W.miracleCd <= 0;
+    const txt = W.miracleCd > 0 ? Math.ceil(W.miracleCd) + ' s' : Math.floor(W.ferveur) + '/' + SG.ferveur.cout;
+    const sig = W.dieu + txt + ready;
+    if (btn.dataset.sig !== sig) {
+      btn.dataset.sig = sig;
+      btn.innerHTML = '<img src="' + G.icon + '" alt="">' + esc(G.miracle.nom) + ' <span class="fv">' + txt + '</span>';
+      btn.title = G.nom + ', ' + G.titre + ' · ' + G.miracle.texte + ' Coût : ' + SG.ferveur.cout + ' de ferveur.';
+      btn.classList.toggle('ready', ready);
+    }
+  }
+
+  // ----- Événements aléatoires -----
+  const blueQg = () => qgOf('blue');
+  function nearQg(r0, r1) {
+    const q = blueQg();
+    for (let i = 0; i < 40 && q; i++) {
+      const a = Math.random() * TAU, r = randIn(r0, r1);
+      const x = q.x + Math.cos(a) * r, y = q.y + Math.sin(a) * r * 0.75;
+      if (x < 60 || y < 80 || x > WORLD_W - 60 || y > WORLD_H - 60) continue;
+      if (obstacles.some((o) => Math.hypot(o.x - x, o.y - y) < o.r + 40) || buildings.some((b) => b.alive && Math.hypot(b.x - x, b.y - y) < b.def.r + 50)) continue;
+      return { x, y };
+    }
+    return q ? { x: q.x, y: q.y + q.def.r + 40 } : { x: START.x, y: START.y };
+  }
+  function combatKeys(team) {
+    const src = team === 'blue' ? Object.keys(ARMY('blue').unites || {}) : Object.keys(ARMY('red').production || {});
+    return src.filter((k) => { const d = D.UNITES[k]; return d && d.attaque && (d.role === 'front' || d.role === 'tir') && (d.age || 1) === 1 &&
+      !(d.capacites && (d.capacites.construction || d.capacites.secours)); });
+  }
+  function enlist(keys, n) {
+    const out = [];
+    for (let i = 0; i < n && keys.length; i++) {
+      const p = nearQg(80, 160), u = spawn('blue', keys[i % keys.length], p.x, p.y);
+      particles.push({ kind: 'anneau', x: u.x, y: u.y, t: 0, life: 0.8, r: 8, color: COLORS.gold });
+      out.push(u);
+    }
+    return out;
+  }
+  const foeLes = () => 'les ' + D.FACTIONS[TEAM_FACTION.red].nom;
+  const EVENTS = {
+    etoiles: () => ({ titre: "Pluie d'étoiles filantes",
+      html: para('Des éclats de la Fracture tombent dans les plaines, encore brûlants. Les anciens disent qu\'ils portent la volonté des Sept.'),
+      choix: [
+        { label: 'Envoyer des génies les ramasser', sub: 'Jet de d20 ≥ 8 : métal et pierre', fn: () => {
+          const r = roll();
+          if (r.total >= 8) { refund('blue', { metal: 180, pierre: 80 }); return outcome('Récolte céleste', r.txt + ' : réussite. +180 métal, +80 pierre.'); }
+          return outcome('Éclats instables', r.txt + ' : les éclats se brisent au contact. Rien à récupérer.');
+        } },
+        { label: 'Laisser les prêtres les bénir', sub: '+40 de ferveur', fn: () => { gainFerveur('blue', 40); godSay(W.dieu, 'Ces étoiles sont un signe. Je suis là.'); } },
+      ] }),
+    caravane: () => ({ titre: 'Une caravane venue d\'ailleurs',
+      html: para('Des marchands sortis d\'un portail traversent tes terres, chargés d\'épices et de ferraille d\'un autre monde.'),
+      choix: [
+        { label: 'Commercer', sub: '−80 métal → +260 vivres', off: res.blue.metal < 80, fn: () => { pay('blue', { metal: 80 }); refund('blue', { vivres: 260 }); toast('Échange avec la caravane : +260 vivres'); } },
+        { label: 'Taxer la caravane', sub: '+120 de chaque ressource · réputation −5', fn: () => { refund('blue', each(120)); changeReputation(-5); toast('Caravane taxée : +120 de chaque ressource, réputation −5'); } },
+        { label: "Lui offrir l'escorte", sub: 'Réputation +4 · relations +5 avec les voisins', fn: () => {
+          changeReputation(4); for (const t of territories) if (!t.fallen) changeRelation(t, 5); toast('La caravane répand ta réputation : +4'); } },
+      ] }),
+    refugies: () => ({ titre: 'Réfugiés de la Fracture',
+      html: para('Des familles arrachées à leur monde campent à ta frontière, hagardes. Elles demandent asile ; quelques-uns savent se battre.'),
+      choix: [
+        { label: 'Les accueillir', sub: '−100 vivres · réputation +6 · 3 volontaires', off: res.blue.vivres < 100, fn: () => {
+          pay('blue', { vivres: 100 }); changeReputation(6);
+          const got = enlist(combatKeys('blue'), 3);
+          return outcome('Asile accordé', 'Réputation +6. ' + (got.length ? got.length + ' volontaires rejoignent ton armée près du QG.' : 'Ils s\'installent et travaillent.'));
+        } },
+        { label: 'Les refouler', sub: 'Réputation −5', fn: () => { changeReputation(-5); toast('Les réfugiés repartent vers les portails · réputation −5'); } },
+      ] }),
+    deserteurs: () => ({ titre: 'Déserteurs ennemis',
+      html: para('Une poignée de ' + D.FACTIONS[TEAM_FACTION.red].nom + ', lassés de la guerre, se présente désarmée à ton camp.'),
+      choix: [
+        { label: 'Les engager', sub: '−150 métal · 3 combattants passent sous tes ordres', off: res.blue.metal < 150, fn: () => {
+          pay('blue', { metal: 150 });
+          const keys = combatKeys('red').sort(() => Math.random() - 0.5);
+          const got = enlist(keys, 3);
+          return outcome('Nouvelles recrues', got.length ? got.map((u) => u.def.nom).join(', ') + ' combattent désormais pour toi.' : 'Ils ont filé avec l\'avance.');
+        } },
+        { label: 'Les interroger', sub: 'Jet de d20 ≥ 10 : connaissance de deux de leurs unités', fn: () => {
+          const r = roll();
+          if (r.total < 10) return outcome('Muets comme des tombes', r.txt + ' : ils ne disent rien d\'utile.');
+          const keys = combatKeys('red').sort(() => Math.random() - 0.5).slice(0, 2);
+          for (const k of keys) ideals.blue.adapt[k] = Math.max(ideals.blue.adapt[k] || 0, 1);
+          return outcome('Ils parlent', r.txt + ' : tu connais les faiblesses de ' + keys.map((k) => D.UNITES[k].nom).join(' et ') + ' (+dégâts contre eux).');
+        } },
+        { label: 'Les renvoyer chez eux', sub: 'Réputation +3', fn: () => { changeReputation(3); } },
+      ] }),
+    fete: () => ({ titre: 'Fête des moissons',
+      html: para('Les greniers débordent. Le peuple réclame une fête en l\'honneur de ' + GODS[W.dieu].nom + '.'),
+      choix: [
+        { label: 'Grande fête', sub: '−120 vivres · revenus +25 % pendant 90 s · +30 ferveur', off: res.blue.vivres < 120, fn: () => {
+          pay('blue', { vivres: 120 }); addBuff('blue', 'revenu', 1.25, 90, 'fete'); gainFerveur('blue', 30); godSay(W.dieu, 'Voilà un peuple qui sait remercier.'); } },
+        { label: 'Fête modeste', sub: 'Revenus +10 % pendant 60 s', fn: () => { addBuff('blue', 'revenu', 1.1, 60, 'fete'); } },
+      ] }),
+    prophete: () => ({ titre: 'Le prophète de la Faille', img: NARR.img,
+      html: para('Un ermite aux yeux violets prêche sur la place : « La Faille s\'éveille. Le Dévoreur viendra, et seuls ceux qui s\'uniront verront l\'aube. »'),
+      cond: () => W.chaos.phase === 'dormant',
+      choix: [
+        { label: "L'écouter", sub: '+50 de ferveur · tu sauras quand la Bête viendra', fn: () => {
+          gainFerveur('blue', 50); W.chaos.known = true;
+          return outcome('Une date gravée dans le sable', 'Selon l\'ermite, le Dévoreur sortira de la Faille dans ' + fmtTime(Math.max(0, W.chaos.at - time)) +
+            ' environ. Prépare tes troupes… et tes alliances.', NARR.img);
+        } },
+        { label: 'Le chasser', sub: 'Réputation −2', fn: () => { changeReputation(-2); } },
+      ] }),
+    filon: () => ({ titre: 'Un filon mis à nu',
+      html: para('Un séisme a ouvert le flanc d\'une colline près de ta base : du métal affleure.'),
+      choix: [
+        { label: 'Envoyer des prospecteurs', sub: 'Un nouveau gisement de métal près de ta base', fn: () => {
+          const p = nearQg(260, 420); addNode('metal', p.x, p.y, 'blue');
+          alert = { x: p.x, y: p.y, t: time }; $('btnAlert').hidden = false;
+          toast('Nouveau filon de métal : bâtis une mine à côté (bouton « Voir »)');
+        } },
+        { label: 'Le vendre aux marchands', sub: '+200 métal tout de suite', fn: () => { refund('blue', { metal: 200 }); } },
+      ] }),
+    secheresse: () => ({ titre: 'Sécheresse',
+      html: para('Le soleil de deux mondes brûle la plaine. Les puits baissent partout.'),
+      choix: [
+        { label: 'Payer des puisatiers', sub: '−120 bois · seuls tes ennemis en souffrent (revenus −20 % 70 s)', off: res.blue.bois < 120, fn: () => {
+          pay('blue', { bois: 120 }); addBuff('red', 'revenu', 0.8, 70, 'secheresse'); } },
+        { label: 'Rationner', sub: 'Revenus −20 % pendant 70 s, pour toi comme pour eux', fn: () => {
+          addBuff('blue', 'revenu', 0.8, 70, 'secheresse'); addBuff('red', 'revenu', 0.8, 70, 'secheresse'); } },
+      ] }),
+    duel: () => ({ titre: 'Le défi du champion', img: speaker(TEAM_FACTION.red).img,
+      html: para('Un champion des ' + D.FACTIONS[TEAM_FACTION.red].nom + ' se dresse au milieu de la plaine et défie ton meilleur guerrier en combat singulier.'),
+      choix: [
+        { label: 'Relever le défi', sub: 'Jet de d20 + 2 par grade de ton meilleur vétéran ≥ 11', fn: () => {
+          const best = units.filter((u) => u.alive && u.team === 'blue').reduce((m, u) => Math.max(m, u.rank || 0), 0), r = roll(best * 2);
+          if (r.total >= 11) {
+            gainFerveur('blue', 40); changeReputation(5); addBuff('red', 'degats', 0.9, 60, 'duel');
+            return outcome('Victoire au duel', r.txt + ' : leur champion mord la poussière. Réputation +5, +40 ferveur, leurs dégâts −10 % pendant 60 s.');
+          }
+          addBuff('blue', 'degats', 0.9, 60, 'duel');
+          return outcome('Défaite au duel', r.txt + ' : ton champion est humilié. Tes dégâts −10 % pendant 60 s.');
+        } },
+        { label: 'Refuser', sub: 'Réputation −1', fn: () => { changeReputation(-1); } },
+      ] }),
+    fievre: () => ({ titre: 'Fièvre des marais',
+      html: para('Une fièvre court dans les camps. Les soldats toussent et traînent les pieds.'),
+      choix: [
+        { label: 'Isoler les malades', sub: '−80 eau', off: res.blue.eau < 80, fn: () => { pay('blue', { eau: 80 }); } },
+        { label: 'Laisser faire', sub: 'Tes unités : −15 % de vitesse pendant 60 s', fn: () => { addBuff('blue', 'vitesse', 0.85, 60, 'fievre'); } },
+      ] }),
+    sanctuaire: () => ({ titre: 'Un sanctuaire oublié', img: GODS[W.dieu].icon,
+      html: para('Des pèlerins découvrent les ruines d\'un sanctuaire de ' + GODS[W.dieu].nom + ', ' + GODS[W.dieu].titre + '.'),
+      choix: [
+        { label: 'Le restaurer', sub: '−100 pierre · +70 de ferveur', off: res.blue.pierre < 100, fn: () => {
+          pay('blue', { pierre: 100 }); gainFerveur('blue', 70); godSay(W.dieu, GODS[W.dieu].devise); } },
+        { label: 'Le piller', sub: '+150 pierre et +100 métal · ferveur −40', fn: () => { refund('blue', { pierre: 150, metal: 100 }); gainFerveur('blue', -40); } },
+      ] }),
+  };
+  function openEvent(key) {
+    let k = key;
+    if (!k) {
+      const keys = Object.keys(EVENTS);
+      let free = keys.filter((e) => !W.used.includes(e));
+      if (!free.length) { W.used = []; free = keys; }
+      free = free.filter((e) => { const c = EVENTS[e](); return !c.cond || c.cond(); });
+      if (!free.length) return;
+      k = free[Math.floor(Math.random() * free.length)];
+    }
+    W.used.push(k);
+    const card = EVENTS[k]();
+    card.eyebrow = 'Événement · ' + fmtTime(time);
+    openCard(card);
+  }
+
+  // ----- Sommets : les nations votent une motion -----
+  function aggressorTeam() {
+    let b = 0, r = 0;
+    for (const c of conflicts.values()) { if (c.aggressor === 'blue') b++; if (c.aggressor === 'red') r++; }
+    return b > r ? 'blue' : 'red';
+  }
+  const MOTIONS = {
+    treve: { nom: 'Trêve sacrée', texte: 'Soixante secondes sans aucun combat entre les nations, pour enterrer les morts.',
+      cond: () => !inTruce(), biais: (t) => (t === 'red' ? -0.25 : 0.25),
+      apply: () => { truceEnd = Math.max(truceEnd, time + 60); nextWave = Math.max(nextWave, truceEnd + 20); if (enemyPhase !== 'attente') { enemyPhase = 'attente'; waveIds.clear(); } return '60 s de trêve.'; } },
+    sanctions: { nom: "Sanctions contre l'agresseur", texte: 'Le camp qui a déclenché le plus de conflits perd 25 % de ses revenus pendant 3 min.',
+      biais: (t, cible) => (t === cible ? -0.9 : t === 'red' ? 0.3 : cible === 'blue' ? 0.15 : 0.25),
+      apply: (cible) => { addBuff(cible, 'revenu', 0.75, 180, 'sanctions'); if (cible === 'blue') changeReputation(-4); return (cible === 'blue' ? 'Tu es' : teamLabel(cible) + ' sont') + ' sanctionné' + (cible === 'blue' ? '' : 's') + ' : revenus −25 % pendant 3 min.'; } },
+    echange: { nom: 'Libre-échange', texte: 'Les routes s\'ouvrent : revenus +10 % pour tous pendant 3 min.', biais: () => 0.1,
+      apply: () => { addBuff('tous', 'revenu', 1.1, 180, 'echange'); return 'Revenus +10 % pour tous pendant 3 min.'; } },
+    armement: { nom: 'Réarmement général', texte: 'Chacun s\'arme : dégâts +10 % pour toutes les nations pendant 3 min.',
+      biais: (t) => (t === 'red' ? 0.3 : -0.2),
+      apply: () => { addBuff('tous', 'degats', 1.1, 180, 'armement'); return 'Dégâts +10 % pour tous pendant 3 min.'; } },
+    pacte: { nom: 'Pacte contre la Faille', texte: 'Si la Bête s\'éveille, les peuples signataires lui enverront toutes leurs forces, et l\'union sera mieux récompensée.',
+      cond: () => W.chaos.phase === 'dormant' || W.chaos.phase === 'presage', biais: (t) => (t === 'red' ? 0 : 0.3),
+      apply: () => { W.pacte = true; return 'Le pacte est scellé : contre la Bête, les voisins enverront toutes leurs forces.'; } },
+  };
+  function openSummit(key) {
+    const keys = Object.keys(MOTIONS).filter((k) => (!MOTIONS[k].cond || MOTIONS[k].cond()) && !W.summits.slice(-2).includes(k));
+    const k = key || keys[Math.floor(Math.random() * keys.length)];
+    if (!k) return;
+    W.summits.push(k);
+    const M = MOTIONS[k], cible = k === 'sanctions' ? aggressorTeam() : null;
+    const host = territories.filter((t) => !t.fallen).sort((a, b) => b.rel - a.rel)[0];
+    const hostF = host ? host.team : TEAM_FACTION.red;
+    const metal = res.blue.metal >= 120;
+    const vote = (stance, campaign) => () => {
+      if (campaign) pay('blue', { metal: 120 });
+      return runSummit(k, cible, stance, campaign);
+    };
+    say(speaker(hostF), 'Le sommet est ouvert. Motion : ' + M.nom + (cible ? ' (' + teamLabel(cible) + ')' : '') + '.');
+    openCard({ eyebrow: 'Sommet des nations · ' + fmtTime(time), titre: M.nom + (cible ? ' : ' + teamLabel(cible) : ''), img: speaker(hostF).img,
+      html: para('Les émissaires se réunissent sous la tente de ' + (PERSOS[hostF] ? PERSOS[hostF].nom : teamLabel(hostF)) + '.') + para(M.texte) +
+        '<p class="ask">Chaque peuple vote. Tes relations pèsent sur leur choix ; faire campagne leur pèse encore plus.</p>',
+      choix: [
+        { label: 'Voter pour', fn: vote('pour', false) },
+        { label: 'Voter contre', fn: vote('contre', false) },
+        { label: 'Faire campagne pour', sub: '−120 métal · bien plus de voix favorables', off: !metal, fn: vote('pour', true) },
+        { label: 'Faire campagne contre', sub: '−120 métal · bien plus de voix contre', off: !metal, fn: vote('contre', true) },
+        { label: "S'abstenir", fn: vote(null, false) },
+      ] });
+  }
+  function runSummit(k, cible, stance, campaign) {
+    const M = MOTIONS[k], sign = stance === 'pour' ? 1 : stance === 'contre' ? -1 : 0;
+    const voters = territories.filter((t) => !t.fallen).map((t) => ({ team: t.team, t,
+      p: 0.5 + M.biais(t.team, cible) + sign * (t.rel / 250 + (campaign ? 0.3 : 0)) }));
+    if (qgOf('red')) voters.push({ team: 'red', p: 0.5 + M.biais('red', cible) });
+    let pour = sign > 0 ? 1 : 0, contre = sign < 0 ? 1 : 0;
+    const rows = [];
+    if (stance) rows.push('<li><b style="color:' + COLORS.blue + '">Toi</b> · ' + stance + '</li>');
+    for (const v of voters) {
+      const yes = Math.random() < Math.max(0.05, Math.min(0.95, v.p));
+      if (yes) pour++; else contre++;
+      if (v.t && sign) changeRelation(v.t, (yes === (sign > 0)) ? 4 : -3);
+      rows.push('<li><b style="color:' + (v.team === 'red' ? COLORS.red : COLORS[v.team] || '#ccc') + '">' + esc(teamLabel(v.team)) + '</b> · ' + (yes ? 'pour' : 'contre') + '</li>');
+    }
+    const adopted = pour > contre;
+    const effect = adopted ? M.apply(cible) : 'Rien ne change.';
+    say(NARR, 'Le sommet a tranché : « ' + M.nom + ' » est ' + (adopted ? 'adoptée' : 'rejetée') + ' (' + pour + ' contre ' + contre + ').');
+    if (adopted && stance === 'pour') changeReputation(2);
+    return { titre: adopted ? 'Motion adoptée' : 'Motion rejetée',
+      html: '<ul class="votes">' + rows.join('') + '</ul>' + para(pour + ' pour, ' + contre + ' contre. ' + effect) };
+  }
+
+  // ----- Parlementer : discuter avec un chef (onglet Monde) -----
+  function parley(team) {
+    const isFoe = team === 'red', f = isFoe ? TEAM_FACTION.red : team, t = territories.find((o) => o.team === team);
+    if (!isFoe && (!t || t.fallen)) return;
+    if ((W.parley[team] || 0) > time) { toast(teamLabel(team) + ' ne veut plus te parler pour l\'instant (' + Math.ceil(W.parley[team] - time) + ' s)'); return; }
+    const P = PERSOS[f], S = speaker(f), reply = (txt) => say(S, txt);
+    const done = () => { W.parley[team] = time + 45; };
+    const intro = P ? '« ' + P.lignes[isFoe ? 'defi' : 'salut'] + ' »' : '';
+    const choix = isFoe ? [
+      { label: 'Proposer une trêve', sub: '−200 vivres · jet de d20 ≥ 13 : 45 s de trêve', off: res.blue.vivres < 200 || inTruce(), fn: () => {
+        done(); pay('blue', { vivres: 200 }); const r = roll();
+        if (r.total >= 13) { truceEnd = Math.max(truceEnd, time + 45); nextWave = Math.max(nextWave, truceEnd + 20); if (enemyPhase !== 'attente') { enemyPhase = 'attente'; waveIds.clear(); }
+          reply('Sss… soit. Profitez de ce répit, il sera court.'); return outcome('Trêve acceptée', r.txt + ' : 45 s de trêve.', S.img); }
+        reply('Vos vivres sont bons. Votre trêve, non.'); return outcome('Trêve refusée', r.txt + ' : ils gardent les vivres et la guerre continue.', S.img);
+      } },
+      { label: 'Les provoquer', sub: 'Jet de d20 ≥ 10 : ils perdent leur sang-froid (−10 % de dégâts 60 s) ; sinon l\'inverse', fn: () => {
+        done(); const r = roll();
+        if (r.total >= 10) { addBuff('red', 'degats', 0.9, 60, 'provocation'); reply('Vous… vous allez payer cette insolence !'); return outcome('Piqués au vif', r.txt + ' : leurs dégâts −10 % pendant 60 s.', S.img); }
+        addBuff('red', 'degats', 1.1, 60, 'provocation'); reply('Ha ! C\'est tout ce que vous avez ?'); return outcome('Ça les amuse', r.txt + ' : leurs dégâts +10 % pendant 60 s.', S.img);
+      } },
+      { label: 'Tâter le terrain', sub: 'Jet de d20 ≥ 8 : tu apprends quand part leur prochaine vague', fn: () => {
+        done(); const r = roll();
+        if (r.total < 8) return outcome('Rien à tirer', r.txt + ' : ils restent de marbre.', S.img);
+        const when = enemyPhase === 'attente' ? 'leur prochaine vague partira dans ' + fmtTime(Math.max(0, nextWave - time)) : 'une vague est déjà en route';
+        return outcome('Une langue trop pendue', r.txt + ' : ' + when + '. Ils prient ' + GODS[W.dieuRed].nom + ', ' + GODS[W.dieuRed].titre + '.', S.img);
+      } },
+      { label: 'Partir' },
+    ] : [
+      { label: 'Flatter', sub: 'Jet de d20 + réputation/10 ≥ 12 : relation +10', fn: () => {
+        done(); const r = roll(Math.floor(reputation / 10));
+        if (r.total >= 12) { changeRelation(t, 10); reply('Vos mots sont doux. Nous nous en souviendrons.'); return outcome('Ils sont flattés', r.txt + ' : relation +10.', S.img); }
+        changeRelation(t, -2); reply('Gardez vos flatteries.'); return outcome('Peine perdue', r.txt + ' : relation −2.', S.img);
+      } },
+      { label: 'Offrir un présent', sub: '−100 vivres · relation +12, confiance +5', off: res.blue.vivres < 100, fn: () => {
+        done(); pay('blue', { vivres: 100 }); changeRelation(t, 12); changeTrust(t, 5); reply('Un présent ? Voilà qui ouvre les portes.'); } },
+      { label: 'Menacer', sub: 'Jet de d20 ≥ 14 : tribut de 150 métal ; sinon relation −15', fn: () => {
+        done(); const r = roll();
+        if (r.total >= 14) { refund('blue', { metal: 150 }); changeRelation(t, -5); reply('Prenez ce métal… et partez.'); return outcome('Ils plient', r.txt + ' : tribut de 150 métal, relation −5.', S.img); }
+        changeRelation(t, -15); reply('Des menaces ? Chez nous ? Sortez.'); return outcome('Ils se braquent', r.txt + ' : relation −15.', S.img);
+      } },
+      { label: 'Partir' },
+    ];
+    openCard({ eyebrow: 'Parlementer', titre: (P ? P.nom : teamLabel(team)) + ' · ' + D.FACTIONS[f].nom, img: S.img, html: intro ? para(intro) : '', choix });
+  }
+
+  // ----- La Faille et le Dévoreur -----
+  function riftSpot() {
+    const qgs = buildings.filter((b) => b.alive && b.def.qg);
+    let best = null, bs = -1;
+    for (let x = 220; x <= WORLD_W - 220; x += 80) {
+      for (let y = 240; y <= WORLD_H - 200; y += 80) {
+        if (obstacles.some((o) => Math.hypot(o.x - x, o.y - y) < o.r + 70)) continue;
+        if (buildings.some((b) => b.alive && Math.hypot(b.x - x, b.y - y) < b.def.r + 90)) continue;
+        const s = qgs.length ? Math.min(...qgs.map((q) => Math.hypot(q.x - x, q.y - y))) : 0;
+        if (s > bs) { bs = s; best = { x, y }; }
+      }
+    }
+    return best || { x: WORLD_W / 2, y: WORLD_H / 2 };
+  }
+  const beast = () => units.find((u) => u.alive && u.id === W.chaos.id && u.team === 'chaos') || null;
+  function spawnling(x, y) {
+    const a = Math.random() * TAU, r = randIn(40, 80);
+    const u = spawn('chaos', SPAWNLING, x + Math.cos(a) * r, y + Math.sin(a) * r * 0.6);
+    particles.push({ kind: 'anneau', x: u.x, y: u.y, t: 0, life: 0.6, r: 6, color: COLORS.chaos });
+    return u;
+  }
+  function chaosHit(target, dmg, by) {
+    const C = W.chaos;
+    if (!by || by === 'chaos') return;
+    C.dmg[by] = (C.dmg[by] || 0) + Math.min(dmg, Math.max(0, target.hp + dmg));
+    if (target.id === C.id) C.last = by;
+  }
+  function sagaKill(victim, by) {
+    if (!W || victim.isBuilding || hasTag(victim, 'civil')) return;
+    if (by === 'blue' || by === 'red') gainFerveur(by, victim.team === 'chaos' ? 5 : SG.ferveur.parVictime);
+    if (victim.id === W.chaos.id && victim.team === 'chaos') chaosDefeated(by);
+  }
+  function awakenBeast() {
+    const C = W.chaos;
+    if (!C.pos) C.pos = riftSpot();
+    const p = C.pos, b = spawn('chaos', BEAST, p.x, p.y);
+    C.id = b.id; C.phase = 'actif'; C.spawnCd = 10; C.clock = 0; C.dmg = {}; C.enraged = false;
+    for (let i = 0; i < 3; i++) spawnling(p.x, p.y);
+    shockwave(p.x, p.y, 140);
+    particles.push({ kind: 'flash', x: p.x, y: p.y - 30, t: 0, life: 0.7, r: 60, color: COLORS.chaos });
+    sound(90, 1.4, 'sawtooth', 0.07);
+    alert = { x: p.x, y: p.y, t: time }; $('btnAlert').hidden = false;
+    say(NARR, 'La Faille se déchire. Le Dévoreur en sort, affamé de tout ce qui a été bâti.');
+    callUnion();
+  }
+  function callUnion() {
+    const C = W.chaos;
+    C.answered = '';
+    const host = territories.filter((t) => !t.fallen).sort((a, b) => b.rel - a.rel)[0];
+    const hostF = host ? host.team : null, S = hostF ? speaker(hostF) : NARR;
+    openCard({ eyebrow: 'La Faille est ouverte', titre: "L'appel à l'union", img: D.UNITES[BEAST].img,
+      html: para('Le Dévoreur marche sur le QG le plus proche et la Faille vomit ses rejetons. Seul, aucun peuple ne l\'arrêtera.') +
+        para((hostF ? PERSOS[hostF].nom : 'Le Chroniqueur') + ' appelle toutes les nations, ' + foeLes() + ' compris, à une union sacrée : plus aucun combat entre elles tant que la Bête vit.') +
+        '<p class="ask">Répondre, c\'est combattre aux côtés de ton ennemi. Refuser, c\'est frapper un ennemi distrait… et perdre la confiance des peuples.</p>',
+      choix: [
+        { label: "Répondre à l'appel", sub: 'Paix avec tous jusqu\'à la mort de la Bête · réputation +8, relations +8', fn: () => joinUnion(true) },
+        { label: "Refuser et frapper l'ennemi distrait", sub: 'Les autres s\'unissent sans toi · réputation −12, relations −15', fn: () => joinUnion(false) },
+      ] });
+    if (hostF) say(S, 'Peuples de la Fracture ! La Bête est sortie. Unissons-nous, ou périssons un par un.');
+  }
+  function joinUnion(yes) {
+    const C = W.chaos;
+    C.answered = yes ? 'oui' : 'non';
+    const teams = ['red'].concat(territories.filter((t) => !t.fallen).map((t) => t.team));
+    if (yes) teams.push('blue');
+    C.union = teams;
+    unionSet.clear(); for (const t of teams) unionSet.add(t);
+    // Plus de cible entre membres de l'union.
+    for (const u of units) {
+      if (!unionSet.has(u.team)) continue;
+      if (u.auto && unionSet.has(u.auto.team)) u.auto = null;
+      if (u.order && u.order.target && unionSet.has(u.order.target.team)) u.order = null;
+    }
+    enemyPhase = 'attente'; waveIds.clear(); raidIds.clear(); nextWave = Math.max(nextWave, time + 60);
+    const k = W.pacte ? 2 : 1;
+    if (yes) {
+      changeReputation(8);
+      for (const t of territories) if (!t.fallen) { changeRelation(t, 8); changeTrust(t, 5); }
+      line(TEAM_FACTION.blue, 'union');
+      line(TEAM_FACTION.red, 'union');
+      toast('Union sacrée : plus de combat entre nations tant que le Dévoreur vit');
+    } else {
+      changeReputation(-12 * k);
+      for (const t of territories) if (!t.fallen) changeRelation(t, -15 * k);
+      line(TEAM_FACTION.red, 'union');
+      say(NARR, 'Les peuples s\'unissent sans toi. On s\'en souviendra.');
+      toast('Tu refuses l\'union : ' + foeName() + ' combattent la Bête, frappe-les pendant qu\'ils sont occupés');
+    }
+  }
+  // Pendant l'union, l'armée adverse marche sur la Bête au lieu de lancer ses vagues.
+  function unionRedAi(reds, home, dt) {
+    const C = W.chaos;
+    enemyPhase = 'attente'; waveIds.clear(); nextWave = Math.max(nextWave, time + 60);
+    C.redClock -= dt;
+    if (C.redClock > 0) return;
+    C.redClock = 2;
+    const b = beast();
+    if (!b) return;
+    const list = reds.filter((u) => !u.squad && u.def.attaque && !isWorker(u));
+    if (home) list.sort((a, c) => dist(a, home) - dist(c, home));
+    for (const u of list.slice(home ? 3 : 0)) {
+      if (!u.order || u.order.type !== 'amove' || Math.hypot(u.order.x - b.x, u.order.y - b.y) > 140) u.order = { type: 'amove', x: b.x, y: b.y };
+    }
+  }
+  function chaosTick(dt) {
+    const C = W.chaos;
+    if (C.phase === 'dormant' && time >= C.at - SG.faille.presage) {
+      C.phase = 'presage';
+      C.pos = riftSpot();
+      alert = { x: C.pos.x, y: C.pos.y, t: time }; $('btnAlert').hidden = false;
+      say(NARR, 'La terre tremble. Une lueur violette perce le sol : la Faille s\'ouvre. Quelque chose remonte.');
+      toast('La Faille s\'ouvre : le Dévoreur sortira dans ' + SG.faille.presage + ' s');
+      sound(70, 1.5, 'sawtooth', 0.05);
+    }
+    if (C.phase === 'presage' && time >= C.at) awakenBeast();
+    if (C.phase !== 'actif') return;
+    if (!C.answered && !pendingCard) callUnion();
+    C.clock -= dt;
+    if (C.clock > 0) return;
+    C.clock = 1;
+    const b = beast();
+    if (!b) { chaosDefeated(C.last); return; }
+    // La Bête marche sur le QG le plus proche (de n'importe quel camp).
+    const qgs = buildings.filter((o) => o.alive && o.def.qg);
+    const q = qgs.length ? qgs.reduce((a, o) => (dist(b, o) < dist(b, a) ? o : a)) : null;
+    if (q && (!b.order || b.order.q !== q.id)) b.order = { type: 'amove', x: q.x, y: q.y + q.def.r * 0.5, q: q.id };
+    const brood = units.filter((u) => u.alive && u.team === 'chaos' && u !== b);
+    for (const u of brood) if (!u.order) u.order = { type: 'amove', x: b.order ? b.order.x : b.x, y: b.order ? b.order.y : b.y };
+    C.spawnCd -= 1;
+    if (C.spawnCd <= 0 && brood.length < SG.faille.maxRejetons) {
+      C.spawnCd = SG.faille.rejetons;
+      for (let i = 0; i < 3; i++) spawnling(b.x, b.y);
+    }
+    if (!C.enraged && b.hp < pvMax(b) * 0.5) {
+      C.enraged = true;
+      b.rageUntil = time + 9999;
+      for (let i = 0; i < 4; i++) spawnling(b.x, b.y);
+      say(NARR, 'Blessé, le Dévoreur hurle. La Faille crache de nouveaux rejetons !');
+      sound(80, 1, 'sawtooth', 0.06);
+    }
+    // Les voisins de l'union envoient leurs troupes (toutes avec le pacte).
+    for (const t of territories) {
+      if (t.fallen || !unionSet.has(t.team)) continue;
+      const g = units.filter((u) => u.alive && u.team === t.team).sort((a, c) => dist(a, b) - dist(c, b));
+      for (const u of g.slice(0, Math.ceil(g.length * (W.pacte ? 1 : 0.6)))) {
+        u.helpUntil = time + 3;
+        if (!u.order || u.order.type !== 'amove' || Math.hypot(u.order.x - b.x, u.order.y - b.y) > 140) u.order = { type: 'amove', x: b.x, y: b.y };
+      }
+    }
+  }
+  function chaosDefeated(by) {
+    const C = W.chaos;
+    if (C.phase !== 'actif') return;
+    C.phase = 'vaincu';
+    for (const u of units) if (u.alive && u.team === 'chaos' && u.id !== C.id) { particles.push({ kind: 'anneau', x: u.x, y: u.y, t: 0, life: 0.6, r: 6, color: COLORS.chaos }); kill(u); }
+    const wasIn = unionSet.has('blue');
+    unionSet.clear(); C.union = [];
+    if (wasIn) { truceEnd = Math.max(truceEnd, time + 30); nextWave = Math.max(nextWave, time + 90); }
+    const tot = Object.values(C.dmg).reduce((a, v) => a + v, 0) || 1;
+    const share = (C.dmg.blue || 0) / tot, redShare = (C.dmg.red || 0) / tot;
+    W.relique = share >= redShare ? 'blue' : 'red';
+    const k = W.pacte ? 1.5 : 1;
+    const gain = Math.round((120 + 480 * share) * k);
+    refund('blue', each(gain));
+    gainFerveur('blue', Math.round(40 + 120 * share));
+    changeReputation(wasIn ? Math.round(6 + 10 * share) : 2);
+    if (wasIn) for (const t of territories) if (!t.fallen) { changeRelation(t, 12); changeTrust(t, 8); }
+    sound(392, 0.8, 'triangle', 0.07);
+    const host = territories.find((t) => !t.fallen);
+    if (host) line(host.team, 'apres');
+    line(TEAM_FACTION.red, 'apres');
+    const rows = Object.entries(C.dmg).sort((a, b) => b[1] - a[1]).map(([t, v]) => '<li><b style="color:' +
+      (t === 'blue' ? COLORS.blue : t === 'red' ? COLORS.red : COLORS[t] || '#ccc') + '">' + esc(teamLabel(t)) + '</b> · ' + Math.round(v / tot * 100) + ' % des dégâts</li>').join('');
+    openCard({ eyebrow: 'La Faille se referme', titre: 'Le Dévoreur est tombé', img: D.UNITES[BEAST].img,
+      html: '<ul class="votes">' + rows + '</ul>' + para('Ta part : ' + Math.round(share * 100) + ' %. Butin : +' + gain + ' de chaque ressource, ferveur et réputation.') +
+        para(W.relique === 'blue' ? 'Relique de la Faille : ton armée gagne +10 % de dégâts pour le reste de la partie.'
+          : 'La Relique de la Faille revient à ' + foeLes() + ' : leurs dégâts +10 % pour le reste de la partie.') +
+        (wasIn ? para('Trêve d\'honneur : 30 s pour que chacun rentre chez soi.') : ''),
+      choix: [{ label: 'Continuer' }] });
+    $('boss').hidden = true;
+    layoutSaga();
+  }
+  function bossHud() {
+    const C = W && W.chaos, box = $('boss');
+    const show = C && (C.phase === 'actif' || C.phase === 'presage');
+    if (!show) { if (!box.hidden) { box.hidden = true; layoutSaga(); } return; }
+    if (box.hidden) { box.hidden = false; layoutSaga(); }
+    if (C.phase === 'presage') {
+      $('bossName').textContent = 'La Faille s\'ouvre';
+      $('bossTxt').textContent = fmtTime(Math.max(0, C.at - time));
+      $('bossFill').style.width = '0%';
+      return;
+    }
+    const b = beast();
+    $('bossName').textContent = D.UNITES[BEAST].nom;
+    $('bossTxt').textContent = unionSet.has('blue') ? 'Union : ' + unionSet.size + ' peuples' : unionSet.size ? 'Union sans toi' : '';
+    $('bossFill').style.width = (b ? Math.max(0, b.hp / pvMax(b) * 100) : 0).toFixed(1) + '%';
+  }
+  $('boss').addEventListener('click', () => {
+    const b = W && beast();
+    if (b) centerOn(b.x, b.y); else if (W && W.chaos.pos) centerOn(W.chaos.pos.x, W.chaos.pos.y);
+  });
+  // La Faille : un vortex violet dessiné au sol (présage, puis tant que la Bête vit).
+  function drawRift() {
+    const C = W && W.chaos;
+    if (!C || !C.pos || (C.phase !== 'presage' && C.phase !== 'actif')) return;
+    const { x, y } = C.pos, pulse = 0.5 + 0.5 * Math.sin(time * 3), R = C.phase === 'presage' ? 60 + 30 * Math.min(1, 1 - (C.at - time) / SG.faille.presage) : 95;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, R * 1.4);
+    g.addColorStop(0, 'rgba(20,0,30,0.85)'); g.addColorStop(0.45, 'rgba(150,60,230,' + (0.45 + 0.2 * pulse) + ')'); g.addColorStop(1, 'rgba(150,60,230,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.ellipse(x, y, R * 1.4, R * 0.6, 0, 0, TAU); ctx.fill();
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 3; i++) {
+      const a0 = time * (1.2 + i * 0.4) + i * 2.1;
+      ctx.strokeStyle = 'rgba(217,168,255,' + (0.7 - i * 0.18) + ')';
+      ctx.beginPath(); ctx.ellipse(x, y, R * (0.5 + i * 0.25), R * (0.2 + i * 0.1), 0, a0, a0 + 2.2); ctx.stroke();
+    }
+    if (Math.random() < 0.3 && particles.length < 300) {
+      particles.push({ kind: 'aura', x: x + randIn(-R, R), y: y + randIn(-R, R) * 0.4, vx: 0, vy: -20, t: 0, life: 0.9, r: 2, color: '#d9a8ff' });
+    }
+  }
+
+  // ----- Le fil du temps : appelé à chaque pas de simulation -----
+  function sagaTick(dt) {
+    if (!W) return;
+    gainFerveur('blue', SG.ferveur.parSeconde * dt);
+    gainFerveur('red', SG.ferveur.parSeconde * dt);
+    W.miracleCd = Math.max(0, W.miracleCd - dt);
+    W.miracleRedCd = Math.max(0, W.miracleRedCd - dt);
+    if (W.buffs.length && W.buffs.some((b) => b.until <= time)) W.buffs = W.buffs.filter((b) => b.until > time);
+    chaosTick(dt);
+    // L'IA invoque son dieu au plus fort de l'assaut (ou contre la Bête pendant l'union).
+    if (W.dieuRed && W.ferveurRed >= SG.ferveur.cout && W.miracleRedCd <= 0) {
+      const RG = GODS[W.dieuRed].miracle, b = W.chaos.phase === 'actif' && unionSet.has('red') ? beast() : null;
+      const crew = units.filter((u) => u.alive && u.team === 'red' && (b ? dist(u, b) < 400 : waveIds.has(u.id)));
+      if ((enemyPhase === 'assaut' || b) && crew.length >= 4) {
+        const cx = crew.reduce((a, u) => a + u.x, 0) / crew.length, cy = crew.reduce((a, u) => a + u.y, 0) / crew.length;
+        let tx = cx, ty = cy;
+        if (RG.cible === 'ennemi') {
+          const foes = b ? [b] : units.filter((u) => u.alive && u.team === 'blue' && Math.hypot(u.x - cx, u.y - cy) < 420);
+          if (foes.length) { tx = foes.reduce((a, u) => a + u.x, 0) / foes.length; ty = foes.reduce((a, u) => a + u.y, 0) / foes.length; } else tx = null;
+        }
+        if (tx !== null) castMiracle('red', tx, ty);
+      }
+    }
+    if (pendingCard || W.chaos.phase === 'actif') {
+      W.nextEvent = Math.max(W.nextEvent, time + 20);
+      W.nextSummit = Math.max(W.nextSummit, time + 40);
+      return;
+    }
+    // Les cartes attendent un moment calme : pas pendant un assaut, ni juste après un coup reçu (sauf retard de 45 s).
+    const due = Math.min(W.nextSummit, W.nextEvent);
+    const calm = enemyPhase !== 'assaut' && (time - (teamAlarm.blue || -99) > 10 || time - due > 45);
+    if (!calm) return;
+    if (time >= W.nextSummit) {
+      W.nextSummit = time + SG.sommets.intervalle;
+      W.nextEvent = Math.max(W.nextEvent, time + 45);
+      openSummit();
+    } else if (time >= W.nextEvent) {
+      W.nextEvent = time + randIn(SG.evenements.intervalle[0], SG.evenements.intervalle[1]);
+      openEvent();
+    }
+  }
+  function sagaIntro() {
+    const G = GODS[W.dieu];
+    say(NARR, 'Depuis la Fracture, les portails arrachent des peuples à leurs mondes. Ici, des nations venues de partout se disputent une terre qui n\'appartient à personne.');
+    godSay(W.dieu, G.devise + ' ' + G.appel);
+    line(TEAM_FACTION.red, 'defi');
+    const t = territories.find((o) => !o.fallen);
+    if (t) line(t.team, 'salut');
+  }
+  function sagaHtml() {
+    if (!W) return '';
+    const G = GODS[W.dieu], RG = GODS[W.dieuRed], C = W.chaos;
+    let h = '<span class="diplo"><span class="diplo-head"><img class="ico" src="' + G.icon + '" alt=""><b style="color:' + G.couleur + '">' +
+      esc(G.nom) + '</b> · ' + esc(G.voie) + '</span>';
+    h += '<span class="diplo-mis">' + esc(G.passif) + ' Ferveur ' + Math.floor(W.ferveur) + ' / ' + SG.ferveur.max + '.</span>';
+    h += '<span class="diplo-mis">' + esc(teamLabel('red')) + ' prient ' + esc(RG.nom + ', ' + RG.titre) + '.</span>';
+    const fx = W.buffs.filter((b) => b.until > time && (b.team === 'blue' || b.team === 'red' || b.team === 'tous'));
+    for (const b of fx) {
+      h += '<span class="diplo-mis">' + esc(BUFF_NOMS[b.src] || 'Effet') + ' : ' + (b.team === 'tous' ? 'tous' : b.team === 'blue' ? 'toi' : esc(teamLabel('red'))) +
+        ', ' + STAT_NOMS[b.stat] + ' ' + pct(b.mul) + ' (' + fmtTime(b.until - time) + ')</span>';
+    }
+    if (W.relique) h += '<span class="diplo-mis">Relique de la Faille : ' + (W.relique === 'blue' ? 'à toi' : 'à ' + esc(foeLes())) + ' (+10 % de dégâts)</span>';
+    if (W.pacte) h += '<span class="diplo-mis">Pacte contre la Faille signé.</span>';
+    const faille = C.phase === 'actif' ? 'le Dévoreur rôde !' : C.phase === 'presage' ? 'la Faille s\'ouvre…' : C.phase === 'vaincu' ? 'refermée.'
+      : C.known ? 'la Bête sortira dans ' + fmtTime(Math.max(0, C.at - time)) + '.' : 'quelque chose remue sous la terre.';
+    h += '<span class="diplo-mis">Prochain sommet : ' + fmtTime(Math.max(0, W.nextSummit - time)) + ' · Faille : ' + faille + '</span>';
+    h += '<span class="diplo-btns parley">';
+    for (const t of ['red'].concat(territories.filter((o) => !o.fallen).map((o) => o.team))) {
+      const f = t === 'red' ? TEAM_FACTION.red : t, S = speaker(f), cd = (W.parley[t] || 0) > time;
+      h += '<button type="button" data-parley="' + esc(t) + '"' + (cd ? ' disabled' : '') + ' title="Parlementer avec ' + esc(S.nom) + '">' +
+        (S.img ? '<img src="' + esc(S.img) + '" alt="">' : '') + esc(teamLabel(t)) + '</button>';
+    }
+    return h + '</span></span>';
+  }
+  const sagaSig = () => (!W ? '' : Math.floor(W.ferveur / 10) + '|' + W.buffs.length + '|' + Math.ceil((W.nextSummit - time) / 10) + '|' + W.chaos.phase +
+    W.relique + W.pacte + Object.values(W.parley).filter((v) => v > time).length + (W.chaos.known ? Math.ceil((W.chaos.at - time) / 10) : ''));
+  $('pane-diplo').addEventListener('click', (e) => {
+    const el = e.target.closest('[data-parley]');
+    if (el && running && !paused) parley(el.dataset.parley);
+  });
+  function sagaEpilogue(won) {
+    const G = GODS[W.dieu], C = W.chaos, me = D.FACTIONS[TEAM_FACTION.blue].nom;
+    let t = won ? 'Sous le regard de ' + G.nom + ', ' + G.titre + ', les ' + me + ' ont brisé ' + foeLes() + '.'
+      : foeLes().charAt(0).toUpperCase() + foeLes().slice(1) + ' ont gagné cette guerre. ' + G.nom + ' détourne les yeux… pour cette fois.';
+    if (C.phase === 'vaincu') t += C.answered === 'oui' ? ' Les chroniqueurs retiendront surtout le jour où tous les peuples ont abattu ensemble le Dévoreur.'
+      : ' On murmure encore que tu as tourné le dos à l\'appel de l\'union.';
+    else if (C.phase === 'actif') t += ' Et pendant ce temps, le Dévoreur rôde toujours.';
+    else t += ' Sous la terre, la Faille attend son heure.';
+    return t;
+  }
+
+  // Préparation : choix du dieu protecteur (retenu dans ce navigateur).
+  {
+    const box = $('dieux');
+    box.innerHTML = Object.entries(GODS).map(([k, G]) => '<button type="button" data-dieu="' + k + '"' + (k === dieuKey ? ' class="on"' : '') +
+      '><img src="' + G.icon + '" alt=""><b>' + esc(G.nom) + '</b><span>' + esc(G.voie.replace('Voie des ', '')) + '</span></button>').join('');
+    const sayG = () => {
+      const G = GODS[dieuKey];
+      $('dieuTxt').innerHTML = '<b style="color:' + G.couleur + '">' + esc(G.nom + ', ' + G.titre) + '</b> · « ' + esc(G.devise) + ' » ' +
+        esc(G.passif) + ' Miracle : <b>' + esc(G.miracle.nom) + '</b>, ' + esc(G.miracle.texte);
+    };
+    sayG();
+    box.addEventListener('click', (e) => {
+      const el = e.target.closest('[data-dieu]');
+      if (!el) return;
+      for (const b of box.children) b.classList.toggle('on', b === el);
+      dieuKey = el.dataset.dieu;
+      try { localStorage.setItem('rixe-nations-dieu', dieuKey); } catch (err) { /* stockage indisponible */ }
+      sayG();
+      newBattle();
+    });
+  }
+
   function update(dt) {
     time += dt;
     autoBuilders(dt);
@@ -3343,6 +4367,7 @@
     updateStealth(dt);
     updateEconomy(dt);
     enemyAi(dt);
+    sagaTick(dt);
     updateTasks(dt);
     updateCopies();
     for (const k of RES_KEYS) market[k] += (1 - market[k]) * ID.marche.retour * dt * 10;
@@ -3507,6 +4532,13 @@
   let lastTap = { id: 0, t: 0 };
   function tap(sx, sy, opts) {
     const w = toWorld(sx, sy);
+    if (picking && picking.type === 'miracle') {
+      picking = null;
+      castMiracle('blue', w.x, w.y);
+      lastSelSig = '';
+      updateHud();
+      return;
+    }
     if (picking) {
       if (picking.type === 'ralliement') {
         picking = null;
@@ -4040,7 +5072,7 @@
       '</button></span></span>';
   }
   function diploHtml() {
-    return idealsHtml() + territories.map((t) => {
+    return sagaHtml() + idealsHtml() + territories.map((t) => {
       const st = relStatus(t), F = D.FACTIONS[t.team], col = COLORS[t.team];
       let h = '<span class="diplo"><span class="diplo-head"><b style="color:' + col + '">' + esc(F.nom) + '</b> · ' + st +
         (t.fallen ? '' : ' · ' + Math.round(t.rel)) + '</span>';
@@ -4105,7 +5137,7 @@
   let lastDiploSig = '';
   // ---------- Menus ----------
   let gameSpeed = 1, muted = false, backTo = 'intro';
-  const OVERLAYS = ['intro', 'setup', 'help', 'rosterScreen', 'menu', 'end', 'saves', 'journal'];
+  const OVERLAYS = ['intro', 'setup', 'help', 'rosterScreen', 'menu', 'end', 'saves', 'journal', 'decision'];
   function showOverlay(id) { for (const o of OVERLAYS) $(o).hidden = o !== id; }
   function openMenu() {
     if (!running) return;
@@ -4113,7 +5145,8 @@
     showOverlay('menu');
     setTimeout(() => $('btnResume').focus(), 30);
   }
-  function closeMenu() { showOverlay(null); paused = false; }
+  // Une carte de décision en attente reprend sa place à la fermeture du menu (la partie reste en pause).
+  function closeMenu() { if (pendingCard) { showOverlay('decision'); return; } showOverlay(null); paused = false; }
   function togglePause() { if (!running) return; if ($('menu').hidden) openMenu(); else closeMenu(); }
   function startGame() {
     unlockAudio();
@@ -4122,6 +5155,7 @@
     paused = false;
     running = true;
     journalStart(false);
+    sagaIntro();
   }
   function toHome() {
     running = false; paused = false;
@@ -4351,7 +5385,7 @@
     if (paneTab === 'diplo') {
       const ds = territories.map((t) => relStatus(t) + Math.round(t.rel) + Math.ceil(t.callCd) + t.level + Math.floor(t.trust) + t.mprog +
         t.mdone + (t.distress ? Math.ceil(t.distress.until - time) : '') + Math.ceil(t.jcd)).join('|') + Math.round(reputation) + researchMode +
-        conflicts.size + ideals.blue.salvage + ideals.blue.transfers + Object.keys(ideals.blue.adapt).length;
+        conflicts.size + ideals.blue.salvage + ideals.blue.transfers + Object.keys(ideals.blue.adapt).length + sagaSig();
       if (ds !== lastDiploSig) { lastDiploSig = ds; $('pane-diplo').innerHTML = diploHtml(); }
     }
     if (paneTab === 'batir') {
@@ -4380,11 +5414,17 @@
     }
     refreshPanel(box);
     measureHud();
+    miracleHud();
+    bossHud();
+    layoutSaga();
   }
   function objectiveHtml() {
     const w = enemyPhase === 'regroupement' ? ' · <span class="red">⚠ vague en préparation</span>'
       : enemyPhase === 'assaut' ? ' · <span class="red">⚠ assaut en cours</span>' : '';
-    return objectiveText() + w;
+    const C = W && W.chaos;
+    const c = C && C.phase === 'actif' ? ' · <span style="color:#d9a8ff">☠ ' + (unionSet.has('blue') ? 'Union contre le Dévoreur' : 'le Dévoreur rôde') + '</span>'
+      : C && C.phase === 'presage' ? ' · <span style="color:#d9a8ff">la Faille s\'ouvre</span>' : '';
+    return objectiveText() + w + c;
   }
   function objectiveText() {
     const S = SCN();
@@ -4483,6 +5523,10 @@
   function panelHtml() {
     if (picking && picking.type === 'ralliement') {
       return '<div class="detail ask"><b>Point de ralliement</b> · touche le sol où iront les nouvelles unités</div>' +
+        '<div class="row"><button type="button" class="prod" data-act="annulerChoix">Annuler</button></div>';
+    }
+    if (picking && picking.type === 'miracle') {
+      return '<div class="detail ask"><b>' + esc(GODS[W.dieu].miracle.nom) + '</b> · touche la carte où l\'invoquer</div>' +
         '<div class="row"><button type="button" class="prod" data-act="annulerChoix">Annuler</button></div>';
     }
     if (picking) {
@@ -4637,7 +5681,7 @@
     }
     for (const el of box.querySelectorAll('[data-rate]')) {
       const k = el.dataset.rate, M = ID.marche;
-      el.textContent = Math.round(M.lot * M.taux * market[tradeGive] / market[k] * (reputation >= ID.reputation.seuilHaut ? 1 + M.bonusReputation : 1));
+      el.textContent = Math.round(M.lot * M.taux * market[tradeGive] / market[k] * (reputation >= ID.reputation.seuilHaut ? 1 + M.bonusReputation : 1) * godTrade());
     }
     const rch = box.querySelector('#rch');
     if (rch && selBuilding && selBuilding.research) rch.style.transform = 'scaleX(' + selBuilding.research.t / selBuilding.research.temps + ')';
@@ -4722,6 +5766,7 @@
     $('endEyebrow').textContent = reason || (won ? 'Escarmouche gagnée' : 'Escarmouche perdue');
     $('endTitle').textContent = won ? 'Victoire' : 'Défaite';
     $('endTime').textContent = fmtTime(time);
+    $('endSaga').textContent = W ? sagaEpilogue(won) : '';
     $('endLoss').textContent = stats.lost;
     $('endKills').textContent = stats.killed;
     showOverlay('end');
@@ -4980,6 +6025,23 @@
     ctx.globalAlpha = 1;
   }
   const whiteCache = new Map();
+  // Version violette d'une image (créatures de la Faille) : teinte par fusion « color », calculée une fois.
+  const chaosCache = new Map();
+  function chaosOf(img) {
+    let c = chaosCache.get(img);
+    if (c) return c;
+    c = document.createElement('canvas');
+    c.width = img.naturalWidth; c.height = img.naturalHeight;
+    const g = c.getContext('2d');
+    g.drawImage(img, 0, 0);
+    g.globalCompositeOperation = 'color';
+    g.fillStyle = '#9b3fe0';
+    g.fillRect(0, 0, c.width, c.height);
+    g.globalCompositeOperation = 'destination-in';
+    g.drawImage(img, 0, 0);
+    chaosCache.set(img, c);
+    return c;
+  }
   function whiteOf(img) {
     let c = whiteCache.get(img);
     if (c) return c;
@@ -5068,7 +6130,8 @@
       ctx.translate(x, foot + box.h * 0.07 + bob + (pose.lift || 0));
       ctx.rotate((sway + tilt + lean) * flip);
       ctx.scale(flip * turn * sx, sy);
-      ctx.drawImage(img, -box.w / 2, -box.h, box.w, box.h);
+      // Créatures de la Faille : teinte violette.
+      ctx.drawImage(u.team === 'chaos' ? chaosOf(img) : img, -box.w / 2, -box.h, box.w, box.h);
       if (u.flash > 0) {
         ctx.globalAlpha = Math.min(1, u.flash / 0.12) * 0.75;
         ctx.drawImage(whiteOf(img), -box.w / 2, -box.h, box.w, box.h);
@@ -5102,6 +6165,18 @@
       ctx.strokeStyle = 'rgba(192,139,255,0.8)';
       ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.arc(x, top - 4, 4, time * 6, time * 6 + 4.5); ctx.stroke();
+    }
+    // Miracles : égide (halo doré), rage (braises) ; les créatures de la Faille fument violet.
+    if (u.shieldUntil > time) {
+      ctx.strokeStyle = 'rgba(240,199,90,' + (0.45 + 0.25 * Math.sin(time * 8)) + ')';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.ellipse(x, foot - box.h * 0.45, box.w * 0.5, box.h * 0.6, 0, 0, TAU); ctx.stroke();
+    }
+    if (u.rageUntil > time && Math.random() < 0.2 && particles.length < 300) {
+      particles.push({ kind: 'braise', x: x + (Math.random() - 0.5) * box.w * 0.6, y: foot - box.h * 0.5, vx: 0, vy: -24, t: 0, life: 0.5, r: 2 });
+    }
+    if (u.team === 'chaos' && Math.random() < (u.key === BEAST ? 0.5 : 0.12) && particles.length < 300) {
+      particles.push({ kind: 'aura', x: x + (Math.random() - 0.5) * box.w * 0.7, y: foot - Math.random() * box.h * 0.8, vx: 0, vy: -18, t: 0, life: 0.8, r: 2.2, color: '#c77dff' });
     }
     if (u.healFx > 0) {
       ctx.fillStyle = 'rgba(141,255,154,' + u.healFx / 0.3 + ')';
@@ -5272,6 +6347,7 @@
     drawTaskZones();
     drawThreats();
     drawPlacementZone();
+    drawRift();
     const scene = units.map((u) => ({ y: u.y, u }));
     for (const b of buildings) scene.push({ y: b.y + b.def.r * 0.4, b });
     for (const o of obstacles) if (o.h) scene.push({ y: o.y + o.r * 0.3, o });
@@ -5746,7 +6822,7 @@
     return {
       v: SAVE_VERSION, date: Date.now(),
       meta: { carte: D.CARTES.indexOf(carte), difficulte: E.difficulte.nom, scenario: scenarioKey, depart: departKey,
-        voisins: voisinsKey, nation: nationKey, treve: treveKey, truceEnd },
+        voisins: voisinsKey, nation: nationKey, treve: treveKey, truceEnd, dieu: W.dieu },
       units: units.map(E0), wounded: wounded.map(E0), buildings: buildings.map(E0), nodes: nodes.map(E0), points: points.map(E0),
       tasks: tasks.map(E0), mines: mines.map(E0),
       territories: territories.map((t) => Object.assign(E0(t), { equipe: t.T.equipe })),
@@ -5754,7 +6830,7 @@
       tech: Object.fromEntries(Object.entries(tech).map(([k, t]) => [k, { age: t.age, done: [...t.done], licensed: t.licensed || 0 }])),
       g: E0({ time, nextId, formation, enemyPhase, rallyClock, nextWave, aiClock, waveEnd, waveIds: [...waveIds], raidIds: [...raidIds],
         raidClock, raidEnd, raidTarget, waveTarget, waveSize, counterClock, prodBoost, assaultClock, domScore, reputation, researchMode,
-        market, ideals, conflicts: [...conflicts.entries()], struck: [...struck.entries()], pendingCopies, stats, alertClock }),
+        market, ideals, conflicts: [...conflicts.entries()], struck: [...struck.entries()], pendingCopies, stats, alertClock, saga: W }),
       explored: explored.toDataURL('image/png'), seenAt: Array.from(seenAt),
     };
   }
@@ -5768,6 +6844,7 @@
     if (S.meta.depart !== undefined && !has(D.DEPARTS, S.meta.depart)) return false;
     if (S.meta.voisins !== undefined && !has(D.VOISINS, S.meta.voisins)) return false;
     if (S.meta.nation !== undefined && (S.meta.nation === '_note' || !has(D.NATIONS, S.meta.nation))) return false;
+    if (S.meta.dieu !== undefined && !has(GODS, S.meta.dieu)) return false;
     for (const k of ['units', 'wounded', 'buildings', 'nodes', 'points', 'tasks', 'mines', 'territories', 'crews']) {
       if (!list(S[k])) return false;
     }
@@ -5835,6 +6912,7 @@
     for (const t of Object.keys(res)) Object.assign(res[t], S.res[t]);
     ({ time, nextId, formation, enemyPhase, rallyClock, nextWave, aiClock, waveEnd, raidClock, raidEnd, raidTarget, waveTarget, waveSize,
       counterClock, prodBoost, assaultClock, reputation, researchMode, alertClock } = g);
+    restoreSaga(g.saga, m.dieu);
     waveIds.clear(); for (const id of g.waveIds) waveIds.add(id);
     raidIds.clear(); for (const id of g.raidIds) raidIds.add(id);
     Object.assign(domScore, g.domScore); Object.assign(market, g.market); Object.assign(stats, g.stats);
@@ -6109,10 +7187,11 @@
     if (running && !paused) {
       // Vitesse du jeu : en accéléré, deux pas de simulation par image.
       const steps = gameSpeed > 1 ? 2 : 1;
-      for (let i = 0; i < steps && running; i++) update(dt * gameSpeed / steps);
+      for (let i = 0; i < steps && running && !paused; i++) update(dt * gameSpeed / steps);
       autoSaveClock -= dt * gameSpeed;
       if (autoSaveClock <= 0) { autoSaveClock = 60; saveTo('auto', true); journalSave(); }
       hudClock -= dt;
+      talkTick(dt);
       if (hudClock <= 0) { hudClock = 0.25; updateHud(); }
     }
     draw();
@@ -6131,7 +7210,10 @@
     get conflicts() { return [...conflicts.values()]; }, get territories() { return territories; }, get tech() { return tech; },
     get crews() { return crews; }, get journal() { return journal; }, journalSave, get ambient() { return ambient; }, teamAlarm,
     get threats() { return threatList; }, coverBorder, spawn, select(ids) { selectOnly(units.filter((u) => ids.includes(u.id))); },
-    selectBuilding(id) { selectBuilding(buildings.find((b) => b.id === id)); } };
+    selectBuilding(id) { selectBuilding(buildings.find((b) => b.id === id)); },
+    saga: { get W() { return W; }, get card() { return pendingCard; }, event: openEvent, summit: openSummit, parley, cast: castMiracle,
+      awaken() { W.chaos.at = time + 1; W.chaos.phase = 'presage'; W.chaos.pos = riftSpot(); },
+      choose(i) { const b = $('decChoices').querySelectorAll('button')[i]; if (b) b.click(); } } };
 })();
 </script>
 
