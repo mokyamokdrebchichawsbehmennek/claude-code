@@ -7,7 +7,19 @@ Jeu de stratégie en temps réel jouable dans le navigateur (téléphone et ordi
 - Les images (`img/…`) ne sont pas dans ce dépôt : elles sont publiées avec l'artefact
   « Escarmouche », qui est la version jouable.
 
+- `UNIVERS.md` : la bible de l'univers (thèse, lois de l'Escale, chronologie, peuples, panthéon,
+  direction artistique).
+- `ETUDE-SUCCES.md` : pourquoi les grands jeux de stratégie marchent, critères par génération
+  et facteurs de succès prévus pour 2026–2040.
+
 ## Derniers changements
+
+### Chroniques de l'Escale
+
+- **Codex** (bouton « Chroniques de l'Escale » à l'accueil et dans le menu) : 28 pages en cinq onglets
+  (monde, peuples, dieux, lieux, bestiaire), débloquées en jouant et gardées d'une partie à l'autre.
+- **Un secret** : la dernière page ne s'ouvre qu'après avoir vaincu le Dévoreur.
+- **Couleurs** : le violet est réservé à la Faille ; Mordax passe à l'argent et le Royaume au rose.
 
 ### Histoire et identité (inspiré des jeux à classes et à dieux, tout est original)
 

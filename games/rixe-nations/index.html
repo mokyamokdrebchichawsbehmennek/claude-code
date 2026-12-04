@@ -291,6 +291,20 @@
   .gods button img { width: 28px; height: 28px; }
   .gods button span { color: var(--mist); font-size: 11px; }
   .parley img { width: 18px; height: 20px; }
+  #chroniques .card { width: min(780px, 100%); }
+  .chr { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 12px; min-height: 260px; }
+  .chr-list { display: flex; flex-direction: column; gap: 4px; max-height: 52vh; overflow-y: auto; }
+  .chr-list button { display: flex; align-items: center; gap: 8px; text-align: left; min-height: 38px; padding: 4px 8px; font-size: 13px; flex: none; }
+  .chr-list img { width: 26px; height: 28px; object-fit: contain; flex: none; }
+  .chr-lock { width: 26px; text-align: center; color: var(--mist); flex: none; }
+  .chr-page { max-height: 52vh; overflow-y: auto; font-size: 14px; line-height: 1.55; }
+  .chr-page h3 { margin: 2px 0 0; font-size: 19px; }
+  .chr-page p { margin: 10px 0 0; }
+  #chrTabs small { color: var(--mist); font-size: 11px; }
+  @media (max-width: 560px) {
+    .chr { grid-template-columns: 1fr; min-height: 0; }
+    .chr-list { flex-direction: row; overflow-x: auto; max-height: none; }
+  }
   @media (max-width: 420px) { #btnMiracle { top: calc(env(safe-area-inset-top, 0px) + 140px); } }
   @media (max-width: 420px) {
     #mini { width: 108px; height: 72px; }
@@ -378,6 +392,7 @@
       <button id="btnLoad" type="button">Charger une partie</button>
       <button id="btnHelp" type="button">Comment jouer</button>
       <button id="btnRoster" type="button">Unités et bâtiments</button>
+      <button id="btnChronicles" type="button">Chroniques de l'Escale</button>
       <button id="btnJournal" type="button">Journal des parties</button>
     </div>
   </div>
@@ -545,6 +560,7 @@
     <div class="menu-list">
       <button id="btnSave" type="button">Sauvegarder</button>
       <button id="btnLoadMenu" type="button">Charger une partie</button>
+      <button id="btnChroniclesMenu" type="button">Chroniques de l'Escale</button>
       <button id="btnJournalMenu" type="button">Journal des parties</button>
       <button id="btnMenuHelp" type="button">Comment jouer</button>
       <button id="btnRestart" type="button">Recommencer la partie</button>
@@ -561,6 +577,17 @@
     <p>Chaque partie est enregistrée dans ce navigateur (les 12 dernières) : courbes de force toutes les 10 s,
       événements, résultat, et des constats automatiques. Exporte un journal et envoie-le dans la conversation
       pour qu'on règle l'équilibre à partir de vraies parties.</p>
+    <button type="button" data-back>Retour</button>
+  </div>
+</div>
+
+<div id="chroniques" class="overlay" hidden>
+  <div class="card panel">
+    <div class="eyebrow">Ce que l'on sait de l'Escale</div>
+    <h2>Chroniques</h2>
+    <div class="tabs" id="chrTabs" role="group" aria-label="Catégories"></div>
+    <div class="chr"><div class="chr-list" id="chrList"></div><article class="chr-page" id="chrPage" aria-live="polite"></article></div>
+    <p class="lore" id="chrCount"></p>
     <button type="button" data-back>Retour</button>
   </div>
 </div>
@@ -3455,7 +3482,7 @@
       passif: 'Tireurs et artillerie : +8 % de portée.',
       miracle: { nom: 'Comète', texte: 'Frappe une zone : jusqu\'à 380 dégâts explosifs aux ennemis.', zone: 95, cible: 'ennemi', cri: 'Regardez le ciel… et tremblez.' },
       svg: '<path d="M2 16c4-7 9-10 14-10s10 3 14 10c-4 7-9 10-14 10S6 23 2 16z" fill="none" stroke="§" stroke-width="2.4"/><circle cx="16" cy="16" r="5" fill="§"/>' },
-    mordax: { nom: 'Mordax', titre: "l'Ombre Rieuse", couleur: '#b59cf0', voie: 'Voie des Ombres',
+    mordax: { nom: 'Mordax', titre: "l'Ombre Rieuse", couleur: '#d0d4dc', voie: 'Voie des Ombres',
       devise: "On ne frappe pas ce qu'on ne voit pas.", appel: "Sois rapide. Sois ailleurs. Ris d'eux.",
       passif: 'Toutes tes unités : +8 % de vitesse.',
       miracle: { nom: 'Voile de nuit', texte: 'Tes unités deviennent invisibles 12 s tant qu\'elles ne tirent pas.', cri: 'Où sont-ils ? Hi hi hi…' },
@@ -3708,6 +3735,7 @@
     }
     sound(team === 'blue' ? 660 : 200, 0.5, 'triangle', 0.06);
     if (team === 'blue') {
+      unlockPages(['ferveur']);
       toast(G.miracle.nom + ' !' + (note ? ' ' + note : ''));
       godSay(key, G.miracle.cri);
     } else {
@@ -3898,6 +3926,7 @@
       k = free[Math.floor(Math.random() * free.length)];
     }
     W.used.push(k);
+    if (k === 'prophete') unlockPages(['presage']);
     const card = EVENTS[k]();
     card.eyebrow = 'Événement · ' + fmtTime(time);
     openCard(card);
@@ -3930,6 +3959,7 @@
     const k = key || keys[Math.floor(Math.random() * keys.length)];
     if (!k) return;
     W.summits.push(k);
+    unlockPages(['concile']);
     const M = MOTIONS[k], cible = k === 'sanctions' ? aggressorTeam() : null;
     const host = territories.filter((t) => !t.fallen).sort((a, b) => b.rel - a.rel)[0];
     const hostF = host ? host.team : TEAM_FACTION.red;
@@ -4059,6 +4089,7 @@
     particles.push({ kind: 'flash', x: p.x, y: p.y - 30, t: 0, life: 0.7, r: 60, color: COLORS.chaos });
     sound(90, 1.4, 'sawtooth', 0.07);
     alert = { x: p.x, y: p.y, t: time }; $('btnAlert').hidden = false;
+    unlockPages(['devoreur', 'rejetons']);
     say(NARR, 'La Faille se déchire. Le Dévoreur en sort, affamé de tout ce qui a été bâti.');
     callUnion();
   }
@@ -4127,6 +4158,7 @@
       C.phase = 'presage';
       C.pos = riftSpot();
       alert = { x: C.pos.x, y: C.pos.y, t: time }; $('btnAlert').hidden = false;
+      unlockPages(['faille']);
       say(NARR, 'La terre tremble. Une lueur violette perce le sol : la Faille s\'ouvre. Quelque chose remonte.');
       toast('La Faille s\'ouvre : le Dévoreur sortira dans ' + SG.faille.presage + ' s');
       sound(70, 1.5, 'sawtooth', 0.05);
@@ -4188,6 +4220,8 @@
     const host = territories.find((t) => !t.fallen);
     if (host) line(host.team, 'apres');
     line(TEAM_FACTION.red, 'apres');
+    say(NARR, 'Dans ses entrailles, un sceau : une porte ouverte, gravée d\'un huitième symbole que tous les temples avaient effacé.');
+    unlockPages(['huitieme', 'dieu-limen']);
     const rows = Object.entries(C.dmg).sort((a, b) => b[1] - a[1]).map(([t, v]) => '<li><b style="color:' +
       (t === 'blue' ? COLORS.blue : t === 'red' ? COLORS.red : COLORS[t] || '#ccc') + '">' + esc(teamLabel(t)) + '</b> · ' + Math.round(v / tot * 100) + ' % des dégâts</li>').join('');
     openCard({ eyebrow: 'La Faille se referme', titre: 'Le Dévoreur est tombé', img: D.UNITES[BEAST].img,
@@ -4248,6 +4282,7 @@
     W.miracleRedCd = Math.max(0, W.miracleRedCd - dt);
     if (W.buffs.length && W.buffs.some((b) => b.until <= time)) W.buffs = W.buffs.filter((b) => b.until > time);
     chaosTick(dt);
+    if (time > 300 && !chrSeen.has('lois')) unlockPages(['lois']);
     // L'IA invoque son dieu au plus fort de l'assaut (ou contre la Bête pendant l'union).
     if (W.dieuRed && W.ferveurRed >= SG.ferveur.cout && W.miracleRedCd <= 0) {
       const RG = GODS[W.dieuRed].miracle, b = W.chaos.phase === 'actif' && unionSet.has('red') ? beast() : null;
@@ -4282,11 +4317,14 @@
   }
   function sagaIntro() {
     const G = GODS[W.dieu];
-    say(NARR, 'Depuis la Fracture, les portails arrachent des peuples à leurs mondes. Ici, des nations venues de partout se disputent une terre qui n\'appartient à personne.');
+    say(NARR, 'Depuis la Fracture, les portails arrachent des peuples à leurs mondes. Ils échouent tous ici, sur l\'Escale : une terre qui n\'est le pays de personne.');
     godSay(W.dieu, G.devise + ' ' + G.appel);
     line(TEAM_FACTION.red, 'defi');
     const t = territories.find((o) => !o.fallen);
     if (t) line(t.team, 'salut');
+    const lieu = CHRONIQUES.find((e) => e.cat === 'lieux' && e.id === 'lieu-' + D.CARTES.indexOf(carte));
+    unlockPages(['fracture', 'chroniqueur', 'peuple-' + TEAM_FACTION.blue, 'peuple-' + TEAM_FACTION.red, 'dieu-' + W.dieu, 'dieu-' + W.dieuRed]
+      .concat(territories.map((o) => 'peuple-' + o.team), lieu ? [lieu.id] : []));
   }
   function sagaHtml() {
     if (!W) return '';
@@ -4351,6 +4389,134 @@
       newBattle();
     });
   }
+
+  // ---------- Chroniques de l'Escale : pages d'univers débloquées en jouant (gardées d'une partie à l'autre) ----------
+  const LIMEN = { nom: 'Limen', titre: 'le Seuil', couleur: '#d9a8ff',
+    icon: sigil('<path d="M7 29V4h18v25" fill="none" stroke="§" stroke-width="2.4"/><path d="M7 4l10 3v24L7 29z" fill="§"/>', '#d9a8ff') };
+  const PEUPLES = {
+    militaires: ['Une brigade en manœuvre sur une Terre du début du XXIe siècle, arrachée en plein exercice avec son QG et ses véhicules.',
+      'Ils attendent encore des ordres d\'un état-major qui n\'existe plus.', 'Rétablir une chaîne de commandement, n\'importe laquelle.',
+      'Colonelle Varenne : sèche, loyale, épuisée. Elle n\'a pas dormi une nuit entière depuis l\'an 0.'],
+    reptiliens: ['Un monde-marais sous un soleil rouge, gouverné par des dynasties de couvées.',
+      'Leur monde se refroidissait déjà. Certains anciens murmurent que la Fracture les a sauvés, et ne le pardonnent pas aux dieux.',
+      'Une terre chaude et humide où la Couvée prospère.', 'Sssarkh, porte-étendard : cruel, mais il n\'a jamais rompu une parole donnée.'],
+    royaume: ['Une ville fortifiée entière, transportée avec ses murs, ses tours et ses cloches.',
+      'Leur roi est resté de l\'autre côté. Ils servent une couronne vide, posée sur un trône vide.', 'L\'honneur, et un roi à servir.',
+      'Sire Aldéric : chevaleresque, un peu vaniteux, inventeur du Concile des Tentes.'],
+    abysses: ['Un océan sans rivages. Avant la Fracture, ils n\'avaient jamais vu de terre.',
+      'Ils se dessèchent ; chaque rivière de l\'Escale est pour eux un couloir vital.', 'Rejoindre la mer qu\'ils sentent, très loin, sous l\'Escale.',
+      'Ondin des Courants : poète, lent à se fâcher, impossible à apaiser ensuite.'],
+    mecanique: ['Une planète-usine dont les créateurs ont disparu bien avant la Fracture.',
+      'Elles fonctionnent sans but depuis trois siècles, et ont pris la Fracture pour un nouvel ordre de mission.', 'Un but. N\'importe lequel.',
+      'MÈRE-IA : logique, littérale, et parfois étrangement touchante quand elle demande à quoi servent les fêtes.'],
+    syndicat: ['Des cités sous-marines industrielles, en grève perpétuelle contre des patrons que personne n\'a jamais vus.',
+      'Ils ont perdu leurs contrats, donc leurs droits. Sur l\'Escale, rien n\'est écrit.', 'Des accords écrits, signés, tamponnés.',
+      'Amirale Brück : négociatrice redoutable, rancunière, mais juste.'],
+    passepartout: ['Un monde à vapeur où l\'on avait parié qu\'il était possible de faire le tour de tous les mondes.',
+      'Aucune : ils sont les seuls venus de leur plein gré. Les autres peuples ne le leur pardonnent pas.', 'Continuer le voyage.',
+      'Caporal Rouillard : joyeux, bricoleur, et bien plus malin qu\'il n\'en a l\'air.'],
+  };
+  const MYTHES = {
+    aurel: 'Frère aîné de Brannoc, il a sauvé du premier naufrage l\'art de faire : bâtir ce qui dure. Les deux frères se disputent depuis pour savoir qui protège le mieux, le mur ou le poing.',
+    brannoc: 'Frère cadet d\'Aurel, il a sauvé le courage : oser quand tout semble perdu. Il méprise les murs, mais n\'a jamais abandonné un peuple qui l\'appelait.',
+    ilyse: 'Elle a sauvé le soin. Son amie et rivale est Mordax : « le rire soigne aussi », dit l\'Ombre. Ilyse n\'en est pas sûre, mais elle sourit quand même.',
+    vesper: 'Il a sauvé la prévoyance : voir le danger avant qu\'il n\'arrive. Avec Orlo, il forme le couple de l\'espace et du temps : Vesper voit loin, Orlo voit longtemps.',
+    mordax: 'Elle a sauvé le rire, dernière arme contre le désespoir. On la dit voleuse, menteuse, insaisissable. Ses fidèles disent seulement qu\'elle n\'a jamais laissé personne mourir seul et triste.',
+    orlo: 'Il a sauvé la patience. Chaque grain de son sablier est une seconde refusée à la Faille. Il ne parle presque jamais, sauf à Vesper.',
+    pile: 'Elle a sauvé l\'acceptation du hasard. Seule parmi les Sept, elle joue aux dés avec tous les autres, et gagne plus souvent qu\'elle ne devrait. Personne n\'a jamais vu ses dés de près.',
+  };
+  const CHR_CATS = { monde: 'Monde', peuples: 'Peuples', dieux: 'Dieux', lieux: 'Lieux', bestiaire: 'Bestiaire' };
+  const CHRONIQUES = [
+    { id: 'fracture', cat: 'monde', titre: 'La Fracture', img: NARR.img, indice: 'commence une partie', texte: [
+      'Un matin que personne n\'a vu venir, tous les portails se sont ouverts en même temps. Des peuples entiers ont été arrachés à leurs mondes et à leurs époques, avec un morceau de chez eux : un QG, une caserne, un château, une couvée.',
+      'Ils ont tous échoué ici, sur l\'Escale : une terre qui n\'est le pays de personne. Depuis, on compte les années à partir de ce jour-là.'] },
+    { id: 'chroniqueur', cat: 'monde', titre: 'Le Chroniqueur', img: NARR.img, indice: 'commence une partie', texte: [
+      'Il note tout, ne combat jamais et ne dit pas d\'où il vient. Ses yeux ont la couleur de la Faille.',
+      'Certains disent qu\'il en est sorti, seul survivant d\'un monde qu\'elle a avalé. Lui répond qu\'un chroniqueur n\'a pas d\'histoire : il n\'a que celles des autres.'] },
+    { id: 'lois', cat: 'monde', titre: 'Les lois de l\'Escale', indice: 'joue cinq minutes', texte: [
+      'Un : ce qui traverse un portail garde son temps. Aucune technologie ne s\'adapte ; chacun se bat avec ce qu\'il a apporté.',
+      'Deux : l\'eau vient d\'ailleurs. Les sources sont des fuites d\'autres mondes ; c\'est pourquoi elles ne s\'épuisent jamais.',
+      'Trois : la ferveur est un champ. Une foi partagée rend la matière plus solide.',
+      'Quatre : le violet n\'existe dans aucun monde d\'origine. Tout ce qui est violet vient de la Faille.'] },
+    { id: 'concile', cat: 'monde', titre: 'Le Concile des Tentes', indice: 'assiste à un sommet', texte: [
+      'En l\'an 3, Sire Aldéric planta une tente blanche entre les camps et invita tous les chefs. Ils y écrivirent le Code des Tentes : défendre son sol n\'est pas une agression ; frapper le premier ailleurs, si.',
+      'Depuis, les nations s\'y retrouvent pour voter. On s\'y insulte beaucoup. On s\'y tue rarement.'] },
+    { id: 'ferveur', cat: 'monde', titre: 'La ferveur', indice: 'invoque un miracle', texte: [
+      'Une foi partagée stabilise la matière : les murs tiennent, les plaies se ferment, le temps hésite. Les prêtres appellent cela un miracle ; la Horde mécanique, un champ.',
+      'Personne ne sait si les Sept existent, ou si la foi des exilés a simplement pris corps. Les miracles, eux, fonctionnent.'] },
+    { id: 'presage', cat: 'monde', titre: 'Le Présage', img: NARR.img, indice: 'écoute un certain ermite', texte: [
+      'En l\'an 9, un ermite aux yeux violets traversa tous les camps sans être arrêté. Il annonçait le réveil de la Bête et ajoutait toujours la même phrase : « seuls ceux qui s\'uniront verront l\'aube ».'] },
+    { id: 'faille', cat: 'monde', titre: 'La Faille', indice: 'assiste à son ouverture', texte: [
+      'Quand un monde meurt, ses portails ne se ferment pas : ils tombent. Leurs débris s\'accumulent sous l\'Escale, dans une plaie violette que l\'on appelle la Faille.',
+      'Le violet n\'existe dans aucun monde d\'origine. Tout ce qui a cette couleur vient de là.'] },
+    { id: 'huitieme', cat: 'monde', titre: 'Le Huitième', img: LIMEN.icon, indice: 'abats le Dévoreur', texte: [
+      'Dans les entrailles du Dévoreur, on a retrouvé un sceau : une porte ouverte, gravée d\'un huitième symbole que tous les temples avaient effacé.',
+      'Il y avait huit dieux. Le Huitième, Limen, le Seuil, veillait sur les portes ouvertes et sur l\'hospitalité. Quand la Fracture jeta les peuples les uns contre les autres, chacun ferma sa porte, et les Sept avec eux. Oublié, affamé, Limen s\'est fondu dans la Faille.',
+      'La Bête qui menace tout le monde est ce qu\'il reste de l\'hospitalité refusée. C\'est peut-être pour cela qu\'elle ne tombe vite que devant des peuples unis.'] },
+  ];
+  for (const [f, L] of Object.entries(PEUPLES)) {
+    if (!D.FACTIONS[f]) continue;
+    CHRONIQUES.push({ id: 'peuple-' + f, cat: 'peuples', titre: D.FACTIONS[f].nom, img: speaker(f).img, indice: 'rencontre ce peuple', texte: [
+      L[0], 'Blessure : ' + L[1], 'Désir : ' + L[2], 'Chef : ' + L[3]] });
+  }
+  for (const [k, G] of Object.entries(GODS)) {
+    CHRONIQUES.push({ id: 'dieu-' + k, cat: 'dieux', titre: G.nom + ', ' + G.titre, sous: G.voie, img: G.icon, indice: 'prie ce dieu, ou affronte un peuple qui le prie',
+      texte: ['« ' + G.devise + ' »', MYTHES[k], 'Bénédiction : ' + G.passif + ' Miracle : ' + G.miracle.nom + '. ' + G.miracle.texte] });
+  }
+  CHRONIQUES.push({ id: 'dieu-limen', cat: 'dieux', titre: LIMEN.nom + ', ' + LIMEN.titre, sous: 'Le Huitième', img: LIMEN.icon, indice: 'un secret dort dans la Faille', texte: [
+    'Dieu des portes ouvertes, oublié de tous. Son sigil est une porte entrouverte.',
+    'On ne le prie plus. Mais unir les peuples contre la Bête, c\'est peut-être déjà prier pour lui.'] });
+  const LIEUX = { Marais: ['Les Marais de la Couvée', 'La première terre conquise par les Reptiliens : chaude, traîtresse, pleine de chemins qui n\'en sont pas. Ceux qui y sont nés s\'y déplacent plus vite ; les autres s\'y enlisent.'],
+    'Casse industrielle': ['La Casse des Mondes', 'Là où retombent les débris des portails mal fermés : carcasses de navires, rouages, cloches, armures. On y trouve des morceaux de toutes les époques, et parfois quelqu\'un qui les cherche.'],
+    'Plaine des rivières': ['La Plaine des Sources', 'La région la plus disputée de l\'Escale : l\'eau d\'autres mondes y affleure partout. Une source ne s\'épuise jamais ; c\'est pourquoi on s\'y bat depuis l\'an 0.'] };
+  D.CARTES.forEach((c, i) => {
+    const L = LIEUX[c.nom];
+    if (L) CHRONIQUES.push({ id: 'lieu-' + i, cat: 'lieux', titre: L[0], sous: 'Carte « ' + c.nom + ' »', img: c.img, indice: 'joue sur cette carte', texte: [L[1]] });
+  });
+  CHRONIQUES.push(
+    { id: 'devoreur', cat: 'bestiaire', titre: D.UNITES[BEAST].nom, img: D.UNITES[BEAST].img, indice: 'survis jusqu\'à son réveil', texte: [
+      'Une masse de débris de mondes morts, cuirassée et cornue, qui marche droit vers ce qui a été bâti. Elle ne vient pas conquérir : elle a faim de tout ce qui ressemble à un foyer.',
+      'Blessée, elle fait jaillir de nouveaux rejetons. Seule l\'union des peuples l\'abat vite.'] },
+    { id: 'rejetons', cat: 'bestiaire', titre: D.UNITES[SPAWNLING].nom + 's', img: D.UNITES[SPAWNLING].img, indice: 'survis jusqu\'au réveil de la Bête', texte: [
+      'Des éclats de pierre animés par la Faille, nés par trois autour du Dévoreur. Ils n\'ont ni volonté ni peur ; ils suivent la Bête comme la marée suit la lune.'] });
+  const CHR_BY = Object.fromEntries(CHRONIQUES.map((e) => [e.id, e]));
+  const CHR_KEY = 'rixe-nations-chroniques';
+  const chrSeen = new Set();
+  try {
+    const raw = JSON.parse(localStorage.getItem(CHR_KEY) || '[]');
+    if (Array.isArray(raw)) for (const id of raw) if (typeof id === 'string' && CHR_BY[id]) chrSeen.add(id);
+  } catch (err) { /* stockage indisponible ou illisible */ }
+  function unlockPages(ids) {
+    const fresh = ids.filter((id) => CHR_BY[id] && !chrSeen.has(id));
+    if (!fresh.length) return;
+    for (const id of fresh) chrSeen.add(id);
+    try { localStorage.setItem(CHR_KEY, JSON.stringify([...chrSeen])); } catch (err) { /* stockage indisponible */ }
+    toast('Chroniques : ' + (fresh.length === 1 ? 'nouvelle page, « ' + CHR_BY[fresh[0]].titre + ' »' : fresh.length + ' nouvelles pages') + ' (Menu › Chroniques)');
+  }
+  let chrCat = 'monde', chrSel = null;
+  function renderChroniques() {
+    $('chrTabs').innerHTML = Object.entries(CHR_CATS).map(([k, n]) => {
+      const list = CHRONIQUES.filter((e) => e.cat === k), got = list.filter((e) => chrSeen.has(e.id)).length;
+      return '<button type="button" data-chrcat="' + k + '"' + (k === chrCat ? ' class="on"' : '') + '>' + n + ' <small>' + got + '/' + list.length + '</small></button>';
+    }).join('');
+    const list = CHRONIQUES.filter((e) => e.cat === chrCat);
+    if (!chrSel || !CHR_BY[chrSel] || CHR_BY[chrSel].cat !== chrCat) chrSel = (list.find((e) => chrSeen.has(e.id)) || list[0]).id;
+    $('chrList').innerHTML = list.map((e) => {
+      const open = chrSeen.has(e.id);
+      return '<button type="button" data-chr="' + e.id + '"' + (e.id === chrSel ? ' class="on"' : '') + '>' +
+        (open && e.img ? '<img src="' + esc(e.img) + '" alt="">' : '<span class="chr-lock">' + (open ? '◆' : '?') + '</span>') + '<span>' + esc(open ? e.titre : '???') + '</span></button>';
+    }).join('');
+    const e = CHR_BY[chrSel];
+    $('chrPage').innerHTML = chrSeen.has(e.id)
+      ? (e.sous ? '<div class="eyebrow">' + esc(e.sous) + '</div>' : '') + '<h3>' + esc(e.titre) + '</h3>' + e.texte.map(para).join('')
+      : '<h3>Page scellée</h3>' + para('Pour l\'ouvrir : ' + e.indice + '.');
+    $('chrCount').textContent = CHRONIQUES.filter((o) => chrSeen.has(o.id)).length + ' / ' + CHRONIQUES.length + ' pages découvertes · elles restent d\'une partie à l\'autre.';
+  }
+  function openChroniques(from) { backTo = from; showOverlay('chroniques'); renderChroniques(); }
+  $('chrTabs').addEventListener('click', (e) => { const el = e.target.closest('[data-chrcat]'); if (el) { chrCat = el.dataset.chrcat; chrSel = null; renderChroniques(); } });
+  $('chrList').addEventListener('click', (e) => { const el = e.target.closest('[data-chr]'); if (el) { chrSel = el.dataset.chr; renderChroniques(); } });
+  $('btnChronicles').addEventListener('click', () => openChroniques('intro'));
+  $('btnChroniclesMenu').addEventListener('click', () => openChroniques('menu'));
 
   function update(dt) {
     time += dt;
@@ -5137,7 +5303,7 @@
   let lastDiploSig = '';
   // ---------- Menus ----------
   let gameSpeed = 1, muted = false, backTo = 'intro';
-  const OVERLAYS = ['intro', 'setup', 'help', 'rosterScreen', 'menu', 'end', 'saves', 'journal', 'decision'];
+  const OVERLAYS = ['intro', 'setup', 'help', 'rosterScreen', 'menu', 'end', 'saves', 'journal', 'decision', 'chroniques'];
   function showOverlay(id) { for (const o of OVERLAYS) $(o).hidden = o !== id; }
   function openMenu() {
     if (!running) return;

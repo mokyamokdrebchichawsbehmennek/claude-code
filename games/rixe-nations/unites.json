@@ -5169,7 +5169,7 @@
   "TERRITOIRES": [
     {
       "equipe": "royaume",
-      "couleur": "#b58cff",
+      "couleur": "#ec8fb4",
       "base": [
         {"batiment": "roy-chateau", "x": 250, "y": 200},
         {"batiment": "roy-tour", "x": 430, "y": 340},
@@ -5341,7 +5341,7 @@
   "COULEURS": {
     "blue": "#4a9de0",
     "red": "#e0603f",
-    "royaume": "#b58cff",
+    "royaume": "#ec8fb4",
     "abysses": "#3fc1c9",
     "mecanique": "#c8ced6",
     "syndicat": "#5fb86a",
