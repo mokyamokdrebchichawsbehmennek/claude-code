@@ -4,15 +4,51 @@ Jeu de stratégie en temps réel jouable dans le navigateur (téléphone et ordi
 
 - `index.html` : tout le code du jeu.
 - `unites.json` : les données (unités, bâtiments, économie, IA, cartes).
-- Les images (`img/…`) ne sont pas dans ce dépôt : elles sont publiées avec l'artefact
-  « Escarmouche », qui est la version jouable.
+- Les images (`img/…`) sont publiées avec l'artefact « Escarmouche », qui est la version jouable ;
+  seules les images reprises de banques libres sont aussi dans ce dépôt (voir `CREDITS.md`).
 
 - `UNIVERS.md` : la bible de l'univers (thèse, lois de l'Escale, chronologie, peuples, panthéon,
   direction artistique).
 - `ETUDE-SUCCES.md` : pourquoi les grands jeux de stratégie marchent, critères par génération
   et facteurs de succès prévus pour 2026–2040.
+- `GRAPHISMES-ET-CARTES.md` : la méthode pour les images (design system, formats, filières, sources libres)
+  et pour les cartes (Atelier, règles d'équité, couche peinte).
+- `CREDITS.md` : les images reprises de banques libres et leur licence.
 
 ## Derniers changements
+
+### Les six priorités de l'étude, jouables
+
+- **Apprendre à jouer** (accueil, environ 5 minutes) : une vraie partie guidée par le Chroniqueur, en huit étapes.
+  On y apprend à regarder, choisir, ordonner, trouver un génie, bâtir, recruter, ouvrir le Monde et repousser
+  trois rejetons de la Faille. Pendant l'apprentissage : ni vagues, ni événements, ni Bête.
+  À la fin, on continue la partie ou on revient à l'accueil.
+- **Coop à deux en ligne** (accueil, version publiée) : deux chefs commandent la même nation contre l'IA,
+  les voisins et la Bête.
+  - L'hôte fait foi ; l'invité envoie ses ordres : déplacer, attaquer, bâtir, recruter.
+  - L'état réel revient trois fois par seconde, compressé.
+  - Cadre de vue de l'allié sur la minicarte ; salle ouverte par un code à cinq signes.
+- **Palabre libre** (choix « Parler librement » en parlementant) : on écrit ce qu'on veut au chef, joué par
+  Claude dans sa voix.
+  - Ses humeurs pèsent sur la relation, dans des bornes fixées par le jeu : au plus +12 ou −20 par audience,
+    une seule trêve arrachée par la parole, un présent ou un renseignement.
+  - Cinq répliques par audience.
+- **Atelier des cartes** (accueil) : générer une carte par graine, la retoucher au pinceau (eau, rochers, ruines,
+  bosquets, gisements, base), lire le rapport d'équité (chemins ouverts, ressources justes), jouer.
+  - Partage par code `RIXE1.…` ou par la galerie des joueurs.
+  - Export d'un calque à repeindre et import d'un fond peint.
+  - Quatre sols : prairie, steppe, neige, cendres.
+- **Confort de jeu** (accueil et préparation) : texte plus grand, couleurs pour daltoniens (palette Okabe-Ito,
+  socles en pointillés pour les autres camps), animations calmes, vitesse « Lente ».
+- **Carte de fin à partager** : une image 1200 × 630, avec carte, nations, dieu, chiffres, courbe de force et épilogue.
+
+### Graphismes
+
+- Effets d'après le design system : balles traçantes, flèches empennées, dards de venin, obus fumants,
+  étincelles sur les armures, éclats sur les bâtiments, apparition des unités, reflets sur l'eau,
+  ombres de nuages, vignette. Tout respecte « animations calmes ».
+- Deux bâtiments d'économie repeints à partir d'un pack libre (CC0), harmonisés à l'encre du jeu :
+  Habitations des Militaires et Mare à larves des Reptiliens.
 
 ### Chroniques de l'Escale
 

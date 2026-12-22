@@ -4085,7 +4085,7 @@
     "mil-habitat": {
       "faction": "militaires",
       "nom": "Habitations",
-      "img": "img/batiments/mil-habitat.svg",
+      "img": "img/batiments/mil-habitat.webp",
       "pv": 500,
       "h": 86,
       "r": 34,
@@ -4099,7 +4099,7 @@
     "rep-ferme": {
       "faction": "reptiliens",
       "nom": "Mare à larves",
-      "img": "img/batiments/rep-ferme.svg",
+      "img": "img/batiments/rep-ferme.webp",
       "pv": 420,
       "h": 84,
       "r": 38,
