@@ -3693,7 +3693,7 @@
         "mil-volant"
       ],
       "resume": "Cœur de la base. S'il tombe, la partie est perdue. Forme le génie, le soutien et l'escouade de secours ; soigne les blessés évacués.",
-      "logement": 40,
+      "logement": 60,
       "categorie": "centre"
     },
     "mil-caserne": {
@@ -3762,7 +3762,7 @@
         "escouade:reptiliens"
       ],
       "resume": "Cœur de la horde. Le détruire gagne la partie.",
-      "logement": 40,
+      "logement": 60,
       "categorie": "centre"
     },
     "rep-fosse": {
@@ -3936,7 +3936,7 @@
       "territoire": 420,
       "produit": ["roy-macon", "roy-gardien", "roy-guerisseur", "roy-etendard", "roy-commandant"],
       "resume": "Cœur de la nation : s'il tombe, la partie est perdue. Forme les ouvriers et le soutien.",
-      "logement": 40,
+      "logement": 60,
       "categorie": "centre"
     },
     "roy-tour": {
@@ -3966,7 +3966,7 @@
       "territoire": 420,
       "produit": ["aby-sirene", "aby-gardien", "aby-shaman", "aby-courants"],
       "resume": "Cœur de la nation : s'il tombe, la partie est perdue. Forme les ouvriers et le soutien.",
-      "logement": 40,
+      "logement": 60,
       "categorie": "centre"
     },
     "aby-ecloserie": {
@@ -3995,7 +3995,7 @@
       "territoire": 420,
       "produit": ["mec-ingenieur", "mec-titan", "mec-mere", "mec-forgeron"],
       "resume": "Cœur de la nation : s'il tombe, la partie est perdue. Forme les ouvriers et le soutien.",
-      "logement": 40,
+      "logement": 60,
       "categorie": "centre"
     },
     "mec-usine": {
@@ -4023,7 +4023,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Produit des vivres, partout dans ton territoire.",
-      "revenu": {"vivres": 2.2},
+      "revenu": {"vivres": 3},
       "categorie": "economie"
     },
     "mil-scierie": {
@@ -4037,7 +4037,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Exploite une forêt voisine : du bois tant qu'il reste des arbres.",
-      "extrait": {"gisement": "bois", "parSeconde": 3},
+      "extrait": {"gisement": "bois", "parSeconde": 4},
       "categorie": "economie"
     },
     "mil-carriere": {
@@ -4051,7 +4051,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Taille des rochers voisins : de la pierre tant qu'il en reste.",
-      "extrait": {"gisement": "pierre", "parSeconde": 2.5},
+      "extrait": {"gisement": "pierre", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "mil-mine": {
@@ -4065,7 +4065,7 @@
       "temps": 20,
       "territoire": 160,
       "resume": "Creuse un filon voisin : du métal tant qu'il en reste.",
-      "extrait": {"gisement": "metal", "parSeconde": 2.5},
+      "extrait": {"gisement": "metal", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "mil-pompe": {
@@ -4079,7 +4079,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Pompe une source voisine : de l'eau sans fin. L'eau sert aux soins.",
-      "extrait": {"gisement": "eau", "parSeconde": 3},
+      "extrait": {"gisement": "eau", "parSeconde": 4},
       "categorie": "economie"
     },
     "mil-habitat": {
@@ -4092,8 +4092,8 @@
       "prix": {"bois": 70, "pierre": 40},
       "temps": 20,
       "territoire": 160,
-      "resume": "Loge 10 unités de plus (population).",
-      "logement": 10,
+      "resume": "Loge 15 unités de plus (population).",
+      "logement": 15,
       "categorie": "economie"
     },
     "rep-ferme": {
@@ -4107,7 +4107,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Produit des vivres, partout dans ton territoire.",
-      "revenu": {"vivres": 2.2},
+      "revenu": {"vivres": 3},
       "categorie": "economie"
     },
     "rep-scierie": {
@@ -4121,7 +4121,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Exploite une forêt voisine : du bois tant qu'il reste des arbres.",
-      "extrait": {"gisement": "bois", "parSeconde": 3},
+      "extrait": {"gisement": "bois", "parSeconde": 4},
       "categorie": "economie"
     },
     "rep-carriere": {
@@ -4135,7 +4135,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Taille des rochers voisins : de la pierre tant qu'il en reste.",
-      "extrait": {"gisement": "pierre", "parSeconde": 2.5},
+      "extrait": {"gisement": "pierre", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "rep-mine": {
@@ -4149,7 +4149,7 @@
       "temps": 20,
       "territoire": 160,
       "resume": "Creuse un filon voisin : du métal tant qu'il en reste.",
-      "extrait": {"gisement": "metal", "parSeconde": 2.5},
+      "extrait": {"gisement": "metal", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "rep-pompe": {
@@ -4163,7 +4163,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Pompe une source voisine : de l'eau sans fin. L'eau sert aux soins.",
-      "extrait": {"gisement": "eau", "parSeconde": 3},
+      "extrait": {"gisement": "eau", "parSeconde": 4},
       "categorie": "economie"
     },
     "rep-habitat": {
@@ -4176,8 +4176,8 @@
       "prix": {"bois": 70, "pierre": 40},
       "temps": 20,
       "territoire": 160,
-      "resume": "Loge 10 unités de plus (population).",
-      "logement": 10,
+      "resume": "Loge 15 unités de plus (population).",
+      "logement": 15,
       "categorie": "economie"
     },
     "roy-caserne": {
@@ -4246,7 +4246,7 @@
       "territoire": 420,
       "produit": ["syn-ingenieur", "syn-gardien", "syn-commandant", "syn-barge", "syn-oracle", "syn-corail"],
       "resume": "Cœur de la nation : s'il tombe, la partie est perdue. Forme les ouvriers et le soutien.",
-      "logement": 40,
+      "logement": 60,
       "categorie": "centre"
     },
     "syn-dome": {
@@ -4285,7 +4285,7 @@
       "territoire": 420,
       "produit": ["pas-bricoleur", "pas-gardien", "pas-caporal"],
       "resume": "Cœur de la nation : s'il tombe, la partie est perdue. Forme les ouvriers et le soutien.",
-      "logement": 40,
+      "logement": 60,
       "categorie": "centre"
     },
     "pas-ruines": {
@@ -4335,7 +4335,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Produit des vivres, partout dans ton territoire.",
-      "revenu": {"vivres": 2.2},
+      "revenu": {"vivres": 3},
       "categorie": "economie"
     },
     "roy-scierie": {
@@ -4349,7 +4349,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Exploite une forêt voisine : du bois tant qu'il reste des arbres.",
-      "extrait": {"gisement": "bois", "parSeconde": 3},
+      "extrait": {"gisement": "bois", "parSeconde": 4},
       "categorie": "economie"
     },
     "roy-carriere": {
@@ -4363,7 +4363,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Taille des rochers voisins : de la pierre tant qu'il en reste.",
-      "extrait": {"gisement": "pierre", "parSeconde": 2.5},
+      "extrait": {"gisement": "pierre", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "roy-mine": {
@@ -4377,7 +4377,7 @@
       "temps": 20,
       "territoire": 160,
       "resume": "Creuse un filon voisin : du métal tant qu'il en reste.",
-      "extrait": {"gisement": "metal", "parSeconde": 2.5},
+      "extrait": {"gisement": "metal", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "roy-pompe": {
@@ -4391,7 +4391,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Pompe une source voisine : de l'eau sans fin. L'eau sert aux soins.",
-      "extrait": {"gisement": "eau", "parSeconde": 3},
+      "extrait": {"gisement": "eau", "parSeconde": 4},
       "categorie": "economie"
     },
     "roy-habitat": {
@@ -4404,8 +4404,8 @@
       "prix": {"bois": 70, "pierre": 40},
       "temps": 20,
       "territoire": 160,
-      "resume": "Loge 10 unités de plus (population).",
-      "logement": 10,
+      "resume": "Loge 15 unités de plus (population).",
+      "logement": 15,
       "categorie": "economie"
     },
     "aby-grotte": {
@@ -4448,7 +4448,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Produit des vivres, partout dans ton territoire.",
-      "revenu": {"vivres": 2.2},
+      "revenu": {"vivres": 3},
       "categorie": "economie"
     },
     "aby-scierie": {
@@ -4462,7 +4462,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Exploite une forêt voisine : du bois tant qu'il reste des arbres.",
-      "extrait": {"gisement": "bois", "parSeconde": 3},
+      "extrait": {"gisement": "bois", "parSeconde": 4},
       "categorie": "economie"
     },
     "aby-carriere": {
@@ -4476,7 +4476,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Taille des rochers voisins : de la pierre tant qu'il en reste.",
-      "extrait": {"gisement": "pierre", "parSeconde": 2.5},
+      "extrait": {"gisement": "pierre", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "aby-mine": {
@@ -4490,7 +4490,7 @@
       "temps": 20,
       "territoire": 160,
       "resume": "Creuse un filon voisin : du métal tant qu'il en reste.",
-      "extrait": {"gisement": "metal", "parSeconde": 2.5},
+      "extrait": {"gisement": "metal", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "aby-pompe": {
@@ -4504,7 +4504,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Pompe une source voisine : de l'eau sans fin. L'eau sert aux soins.",
-      "extrait": {"gisement": "eau", "parSeconde": 3},
+      "extrait": {"gisement": "eau", "parSeconde": 4},
       "categorie": "economie"
     },
     "aby-habitat": {
@@ -4517,8 +4517,8 @@
       "prix": {"bois": 70, "pierre": 40},
       "temps": 20,
       "territoire": 160,
-      "resume": "Loge 10 unités de plus (population).",
-      "logement": 10,
+      "resume": "Loge 15 unités de plus (population).",
+      "logement": 15,
       "categorie": "economie"
     },
     "aby-mur": {
@@ -4587,7 +4587,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Produit des vivres, partout dans ton territoire.",
-      "revenu": {"vivres": 2.2},
+      "revenu": {"vivres": 3},
       "categorie": "economie"
     },
     "mec-scierie": {
@@ -4601,7 +4601,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Exploite une forêt voisine : du bois tant qu'il reste des arbres.",
-      "extrait": {"gisement": "bois", "parSeconde": 3},
+      "extrait": {"gisement": "bois", "parSeconde": 4},
       "categorie": "economie"
     },
     "mec-carriere": {
@@ -4615,7 +4615,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Taille des rochers voisins : de la pierre tant qu'il en reste.",
-      "extrait": {"gisement": "pierre", "parSeconde": 2.5},
+      "extrait": {"gisement": "pierre", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "mec-mine": {
@@ -4629,7 +4629,7 @@
       "temps": 20,
       "territoire": 160,
       "resume": "Creuse un filon voisin : du métal tant qu'il en reste.",
-      "extrait": {"gisement": "metal", "parSeconde": 2.5},
+      "extrait": {"gisement": "metal", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "mec-pompe": {
@@ -4643,7 +4643,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Pompe une source voisine : de l'eau sans fin. L'eau sert aux soins.",
-      "extrait": {"gisement": "eau", "parSeconde": 3},
+      "extrait": {"gisement": "eau", "parSeconde": 4},
       "categorie": "economie"
     },
     "mec-habitat": {
@@ -4656,8 +4656,8 @@
       "prix": {"bois": 70, "pierre": 40},
       "temps": 20,
       "territoire": 160,
-      "resume": "Loge 10 unités de plus (population).",
-      "logement": 10,
+      "resume": "Loge 15 unités de plus (population).",
+      "logement": 15,
       "categorie": "economie"
     },
     "syn-cale": {
@@ -4711,7 +4711,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Produit des vivres, partout dans ton territoire.",
-      "revenu": {"vivres": 2.2},
+      "revenu": {"vivres": 3},
       "categorie": "economie"
     },
     "syn-scierie": {
@@ -4725,7 +4725,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Exploite une forêt voisine : du bois tant qu'il reste des arbres.",
-      "extrait": {"gisement": "bois", "parSeconde": 3},
+      "extrait": {"gisement": "bois", "parSeconde": 4},
       "categorie": "economie"
     },
     "syn-carriere": {
@@ -4739,7 +4739,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Taille des rochers voisins : de la pierre tant qu'il en reste.",
-      "extrait": {"gisement": "pierre", "parSeconde": 2.5},
+      "extrait": {"gisement": "pierre", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "syn-mine": {
@@ -4753,7 +4753,7 @@
       "temps": 20,
       "territoire": 160,
       "resume": "Creuse un filon voisin : du métal tant qu'il en reste.",
-      "extrait": {"gisement": "metal", "parSeconde": 2.5},
+      "extrait": {"gisement": "metal", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "syn-pompe": {
@@ -4767,7 +4767,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Pompe une source voisine : de l'eau sans fin. L'eau sert aux soins.",
-      "extrait": {"gisement": "eau", "parSeconde": 3},
+      "extrait": {"gisement": "eau", "parSeconde": 4},
       "categorie": "economie"
     },
     "syn-habitat": {
@@ -4780,8 +4780,8 @@
       "prix": {"bois": 70, "pierre": 40},
       "temps": 20,
       "territoire": 160,
-      "resume": "Loge 10 unités de plus (population).",
-      "logement": 10,
+      "resume": "Loge 15 unités de plus (population).",
+      "logement": 15,
       "categorie": "economie"
     },
     "syn-mur": {
@@ -4871,7 +4871,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Produit des vivres, partout dans ton territoire.",
-      "revenu": {"vivres": 2.2},
+      "revenu": {"vivres": 3},
       "categorie": "economie"
     },
     "pas-scierie": {
@@ -4885,7 +4885,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Exploite une forêt voisine : du bois tant qu'il reste des arbres.",
-      "extrait": {"gisement": "bois", "parSeconde": 3},
+      "extrait": {"gisement": "bois", "parSeconde": 4},
       "categorie": "economie"
     },
     "pas-carriere": {
@@ -4899,7 +4899,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Taille des rochers voisins : de la pierre tant qu'il en reste.",
-      "extrait": {"gisement": "pierre", "parSeconde": 2.5},
+      "extrait": {"gisement": "pierre", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "pas-mine": {
@@ -4913,7 +4913,7 @@
       "temps": 20,
       "territoire": 160,
       "resume": "Creuse un filon voisin : du métal tant qu'il en reste.",
-      "extrait": {"gisement": "metal", "parSeconde": 2.5},
+      "extrait": {"gisement": "metal", "parSeconde": 3.3},
       "categorie": "economie"
     },
     "pas-pompe": {
@@ -4927,7 +4927,7 @@
       "temps": 16,
       "territoire": 160,
       "resume": "Pompe une source voisine : de l'eau sans fin. L'eau sert aux soins.",
-      "extrait": {"gisement": "eau", "parSeconde": 3},
+      "extrait": {"gisement": "eau", "parSeconde": 4},
       "categorie": "economie"
     },
     "pas-habitat": {
@@ -4940,8 +4940,8 @@
       "prix": {"bois": 70, "pierre": 40},
       "temps": 20,
       "territoire": 160,
-      "resume": "Loge 10 unités de plus (population).",
-      "logement": 10,
+      "resume": "Loge 15 unités de plus (population).",
+      "logement": 15,
       "categorie": "economie"
     },
     "pas-mur": {
@@ -5118,7 +5118,7 @@
     }
   },
   "ECONOMIE": {
-    "depart": {"vivres": 300, "bois": 250, "pierre": 150, "metal": 150, "eau": 150},
+    "depart": {"vivres": 450, "bois": 400, "pierre": 250, "metal": 250, "eau": 200},
     "points": [
       {"x": 1000, "y": 1150, "type": "metal", "revenu": 2.5},
       {"x": 1640, "y": 1120, "type": "vivres", "revenu": 3},
@@ -5135,10 +5135,10 @@
       {"nom": "Normale", "revenuIA": 1.5, "premiereVague": 180},
       {"nom": "Difficile", "revenuIA": 2.1, "premiereVague": 140}
     ],
-    "populationMax": 120,
+    "populationMax": 200,
     "eauParPV": 0.1,
     "porteeExtraction": 110,
-    "ageIA": {"Facile": [420, 900], "Normale": [300, 660], "Difficile": [220, 480]}
+    "ageIA": {"Facile": [390, 840], "Normale": [240, 520], "Difficile": [170, 390]}
   },
   "ESCOUADES": {
     "militaires": {
@@ -5349,140 +5349,169 @@
   },
   "CARTES": [
     {
+      "id": "sources",
+      "nom": "Plaine des sources",
+      "style": "prairie",
+      "seed": 41,
+      "monde": [3600, 1944],
+      "lieu": 2,
+      "recette": {
+        "rivieres": [{"p": [[2340, -20], [2300, 240], [2420, 520], [2360, 760], [2600, 900], [2950, 960], [3250, 900], [3640, 980]], "l": 40, "gues": [0.24, 0.52, 0.8]}, {"p": [[-20, 900], [260, 860], [520, 960], [820, 900], [1050, 1020], [1120, 1300], [1020, 1560], [1080, 1970]], "l": 36, "gues": [0.2, 0.47, 0.8]}],
+        "lacs": [[2620, 1560, 90], [1180, 330, 72], [760, 1330, 60]],
+        "forets": [{"p": [[620, 560], [820, 640], [960, 560]], "r": 62}, {"p": [[1500, 560], [1700, 480], [1900, 520]], "r": 58, "cols": [0.5], "col": 150}, {"p": [[2680, 1180], [2860, 1290], [3080, 1260]], "r": 62, "cols": [0.55], "col": 130}, {"p": [[1420, 1700], [1700, 1790], [1980, 1740], [2220, 1810]], "r": 54, "cols": [0.45], "col": 150}, {"p": [[40, 520], [60, 700]], "r": 64}, {"p": [[3560, 1180], [3540, 1380]], "r": 62}, {"p": [[860, 80], [1020, 130]], "r": 56}, {"p": [[560, 1500], [700, 1640]], "r": 50}],
+        "falaises": [{"p": [[720, 240], [900, 300], [1010, 420]], "r": 46, "h": 66}, {"p": [[2060, 700], [2150, 860], [2130, 1000]], "r": 42, "h": 60, "cols": [0.5], "col": 160}, {"p": [[2300, 1330], [2440, 1240], [2560, 1300]], "r": 48, "h": 70}, {"p": [[1380, 860], [1330, 1010]], "r": 40, "h": 56}],
+        "rochers": [[1650, 840, 28], [2200, 1580, 30], [860, 1130, 26], [3180, 1450, 28], [540, 760, 24], [1880, 860, 22]],
+        "lieux": [["hameau", 860, 1720, 72], ["moissons", 1650, 1530, 66], ["grotte", 2160, 240, 66], ["port", 2900, 860, 60], ["sanctuaire", 560, 1170, 62], ["avant-poste", 2880, 1520, 58]]
+      },
+      "points": [{"x": 1450, "y": 1560, "type": "vivres", "revenu": 3}, {"x": 2700, "y": 740, "type": "eau", "revenu": 3}, {"x": 1980, "y": 620, "type": "eau", "revenu": 3}, {"x": 740, "y": 1080, "type": "bois", "revenu": 3}, {"x": 3300, "y": 1130, "type": "metal", "revenu": 3}, {"x": 1300, "y": 700, "type": "vivres", "revenu": 3}, {"x": 2450, "y": 1690, "type": "metal", "revenu": 2.5}, {"x": 640, "y": 400, "type": "pierre", "revenu": 2.5}],
+      "gisements": [{"type": "bois", "x": 1130, "y": 820}, {"type": "bois", "x": 2660, "y": 1430}, {"type": "bois", "x": 3380, "y": 1400}, {"type": "bois", "x": 600, "y": 900}, {"type": "bois", "x": 1560, "y": 130}, {"type": "pierre", "x": 2480, "y": 1060}, {"type": "pierre", "x": 1180, "y": 1180}, {"type": "pierre", "x": 1840, "y": 260}, {"type": "pierre", "x": 3080, "y": 1560}, {"type": "pierre", "x": 2820, "y": 420}, {"type": "metal", "x": 880, "y": 460}, {"type": "metal", "x": 2780, "y": 1060}, {"type": "metal", "x": 2860, "y": 240}, {"type": "metal", "x": 1240, "y": 1560}, {"type": "metal", "x": 2080, "y": 1600}, {"type": "eau", "x": 1300, "y": 460}, {"type": "eau", "x": 3440, "y": 1060}],
+      "recit": "La région la plus disputée de l'Escale : ici, l'eau d'autres mondes affleure partout."
+    },
+    {
+      "id": "couvee",
+      "nom": "Marais de la Couvée",
+      "style": "marais",
+      "seed": 77,
+      "monde": [3600, 1944],
+      "lieu": 0,
+      "recette": {
+        "rivieres": [{"p": [[-20, 720], [320, 760], [640, 620], [980, 700], [1240, 560], [1560, 640], [1840, 500], [2200, 560], [2480, 420], [2500, -20]], "l": 44, "gues": [0.18, 0.42, 0.62, 0.85]}, {"p": [[1540, 1970], [1480, 1700], [1220, 1560], [900, 1500], [700, 1320], [380, 1360], [-20, 1300]], "l": 38, "gues": [0.3, 0.6]}, {"p": [[3620, 1180], [3280, 1140], [3000, 1240], [2700, 1180], [2500, 1360], [2520, 1640], [2700, 1970]], "l": 40, "gues": [0.28, 0.6]}],
+        "lacs": [[1080, 1040, 96], [2860, 860, 88], [1960, 1760, 84], [840, 330, 70], [2220, 900, 56], [3400, 1480, 60], [1440, 300, 58]],
+        "forets": [{"p": [[560, 900], [720, 1040], [640, 1180]], "r": 58}, {"p": [[1420, 860], [1400, 1060]], "r": 54}, {"p": [[2380, 700], [2560, 760], [2640, 900]], "r": 56, "cols": [0.5], "col": 130}, {"p": [[1700, 240], [1960, 300], [2160, 220]], "r": 58, "cols": [0.5], "col": 150}, {"p": [[2180, 1660], [2340, 1780]], "r": 54}, {"p": [[3180, 860], [3420, 960]], "r": 60}, {"p": [[620, 1560], [760, 1720], [960, 1740]], "r": 56}, {"p": [[3020, 1500], [3040, 1640]], "r": 50}, {"p": [[620, 480], [640, 340]], "r": 46}],
+        "falaises": [{"p": [[1080, 300], [1180, 420]], "r": 44, "h": 52}, {"p": [[2720, 1420], [2860, 1500]], "r": 46, "h": 54}, {"p": [[1180, 1300], [1300, 1380]], "r": 40, "h": 48}],
+        "rochers": [[1660, 900, 26], [2300, 1180, 28], [900, 860, 26], [1720, 1660, 24], [3320, 1300, 26]],
+        "lieux": [["sanctuaire", 1000, 1310, 68], ["grotte", 2080, 700, 62], ["tour", 3040, 1050, 62], ["clairiere", 400, 1010, 64], ["avant-poste", 1260, 1760, 58], ["mine", 2620, 560, 60]]
+      },
+      "points": [{"x": 1300, "y": 1180, "type": "eau", "revenu": 3}, {"x": 2760, "y": 1020, "type": "bois", "revenu": 3}, {"x": 1700, "y": 460, "type": "vivres", "revenu": 3}, {"x": 840, "y": 560, "type": "metal", "revenu": 3}, {"x": 2360, "y": 1560, "type": "vivres", "revenu": 3}, {"x": 3380, "y": 1060, "type": "eau", "revenu": 3}, {"x": 1100, "y": 1660, "type": "bois", "revenu": 2.5}, {"x": 2320, "y": 300, "type": "metal", "revenu": 2.5}],
+      "gisements": [{"type": "bois", "x": 1520, "y": 1000}, {"type": "bois", "x": 2480, "y": 1000}, {"type": "bois", "x": 520, "y": 1100}, {"type": "bois", "x": 3200, "y": 1000}, {"type": "bois", "x": 1300, "y": 760}, {"type": "pierre", "x": 1180, "y": 900}, {"type": "pierre", "x": 2660, "y": 680}, {"type": "pierre", "x": 1980, "y": 140}, {"type": "pierre", "x": 3160, "y": 1420}, {"type": "metal", "x": 780, "y": 820}, {"type": "metal", "x": 2900, "y": 680}, {"type": "metal", "x": 1700, "y": 1780}, {"type": "metal", "x": 2540, "y": 1240}, {"type": "eau", "x": 960, "y": 900}, {"type": "eau", "x": 2160, "y": 1060}, {"type": "eau", "x": 2820, "y": 300}],
+      "recit": "La première terre conquise par les Reptiliens : chaude, traîtresse, pleine de chemins qui n'en sont pas."
+    },
+    {
+      "id": "casse-des-mondes",
+      "nom": "Casse des mondes",
+      "style": "casse",
+      "seed": 19,
+      "monde": [3600, 1944],
+      "lieu": 1,
+      "recette": {
+        "rivieres": [{"p": [[2620, 1970], [2560, 1700], [2640, 1480], [2520, 1260], [2560, 1010], [2440, 780], [2540, 560], [2440, 300], [2500, -20]], "l": 32, "gues": [0.2, 0.45, 0.7]}],
+        "lacs": [[900, 1180, 84], [1300, 360, 66], [3140, 1240, 70], [620, 700, 50]],
+        "forets": [{"p": [[540, 520], [680, 540]], "r": 44}, {"p": [[3380, 960], [3420, 1120]], "r": 46}, {"p": [[1240, 1820], [1420, 1780]], "r": 44}],
+        "falaises": [{"p": [[820, 480], [980, 640], [1180, 680], [1340, 620]], "r": 52, "h": 84, "cols": [0.5], "col": 170}, {"p": [[2720, 820], [2900, 880], [3080, 820]], "r": 50, "h": 80, "cols": [0.5], "col": 170}, {"p": [[2080, 520], [2240, 440]], "r": 48, "h": 86}, {"p": [[1160, 1400], [1300, 1520], [1480, 1560]], "r": 46, "h": 72}, {"p": [[2760, 1500], [2900, 1400]], "r": 48, "h": 76}, {"p": [[480, 1240], [620, 1300]], "r": 46, "h": 70}, {"p": [[2060, 1660], [2260, 1700]], "r": 44, "h": 64}],
+        "rochers": [[1500, 900, 28], [1780, 620, 26], [2340, 1060, 30], [1080, 980, 24], [3280, 1420, 28], [760, 1560, 26], [1640, 1740, 22], [1900, 340, 24]],
+        "lieux": [["fonderie", 1200, 980, 74], ["tour", 760, 920, 70], ["citadelle", 2960, 1080, 76], ["atelier", 1660, 420, 66], ["mine", 2340, 1420, 66], ["tour", 980, 1640, 62], ["fonderie", 2240, 180, 66]]
+      },
+      "points": [{"x": 1420, "y": 1360, "type": "metal", "revenu": 3.5}, {"x": 2700, "y": 680, "type": "metal", "revenu": 3.5}, {"x": 1700, "y": 760, "type": "pierre", "revenu": 3}, {"x": 1000, "y": 820, "type": "metal", "revenu": 3}, {"x": 2820, "y": 1240, "type": "pierre", "revenu": 3}, {"x": 2100, "y": 1800, "type": "vivres", "revenu": 3}, {"x": 560, "y": 880, "type": "vivres", "revenu": 3}, {"x": 1960, "y": 180, "type": "eau", "revenu": 2.5}],
+      "gisements": [{"type": "bois", "x": 1200, "y": 1160}, {"type": "bois", "x": 2700, "y": 960}, {"type": "bois", "x": 560, "y": 1080}, {"type": "bois", "x": 3340, "y": 1240}, {"type": "pierre", "x": 1540, "y": 1060}, {"type": "pierre", "x": 2420, "y": 640}, {"type": "pierre", "x": 880, "y": 300}, {"type": "pierre", "x": 3060, "y": 1540}, {"type": "pierre", "x": 2820, "y": 260}, {"type": "metal", "x": 1080, "y": 1140}, {"type": "metal", "x": 2840, "y": 440}, {"type": "metal", "x": 2820, "y": 980}, {"type": "metal", "x": 1500, "y": 220}, {"type": "metal", "x": 2200, "y": 1240}, {"type": "metal", "x": 1820, "y": 1660}, {"type": "metal", "x": 700, "y": 1100}, {"type": "eau", "x": 1060, "y": 1340}, {"type": "eau", "x": 2620, "y": 820}],
+      "recit": "Là où retombent les débris des portails mal fermés : carcasses, rouages, cloches et armures de toutes les époques."
+    },
+    {
+      "id": "col-de-givre",
+      "nom": "Col de Givre",
+      "style": "neige",
+      "seed": 53,
+      "monde": [3600, 1944],
+      "vignette": "pine-winter",
+      "legende": ["Le Col de Givre", "Le seul passage entre les hautes terres et la mer. Un hiver venu d'un autre monde y est resté coincé ; on dit qu'il attend qu'on lui ouvre une porte."],
+      "recette": {
+        "rivieres": [{"p": [[1180, -20], [1240, 260], [1160, 520], [1300, 780], [1220, 1040], [1340, 1300], [1240, 1600], [1300, 1970]], "l": 32, "gues": [0.22, 0.5, 0.78]}],
+        "lacs": [[2700, 1100, 110], [700, 1000, 84], [2060, 340, 70]],
+        "forets": [{"p": [[560, 560], [760, 660], [940, 620]], "r": 62}, {"p": [[1560, 460], [1740, 400]], "r": 56}, {"p": [[2900, 900], [3140, 980], [3380, 920]], "r": 62, "cols": [0.5], "col": 130}, {"p": [[1560, 1720], [1800, 1800], [2060, 1760]], "r": 58, "cols": [0.5], "col": 130}, {"p": [[480, 1340], [640, 1420], [820, 1380]], "r": 56}, {"p": [[2960, 1420], [3040, 1560]], "r": 54}, {"p": [[860, 130], [1000, 80]], "r": 56}, {"p": [[2380, 1580], [2520, 1700]], "r": 54}, {"p": [[3520, 1220], [3500, 1400]], "r": 54}],
+        "falaises": [{"p": [[2340, 200], [2420, 440], [2360, 660], [2520, 840]], "r": 54, "h": 100, "cols": [0.34, 0.72], "col": 130}, {"p": [[960, 380], [900, 520]], "r": 50, "h": 90}, {"p": [[1480, 760], [1500, 900]], "r": 44, "h": 80}, {"p": [[2420, 1260], [2560, 1380], [2760, 1420]], "r": 50, "h": 92, "cols": [0.55], "col": 150}, {"p": [[960, 1180], [1020, 1320]], "r": 48, "h": 84}, {"p": [[720, 1620], [900, 1720]], "r": 48, "h": 84}],
+        "rochers": [[1760, 720, 28], [2160, 620, 26], [1000, 840, 26], [3200, 1240, 28], [560, 820, 24], [2200, 1660, 26]],
+        "lieux": [["grotte", 800, 840, 70], ["citadelle", 3140, 1180, 72], ["avant-poste", 1720, 170, 60], ["mine", 2260, 1010, 64], ["hameau", 1060, 1560, 66], ["tour", 2720, 700, 62]]
+      },
+      "points": [{"x": 1560, "y": 1120, "type": "pierre", "revenu": 3}, {"x": 2560, "y": 1000, "type": "eau", "revenu": 3}, {"x": 1960, "y": 560, "type": "bois", "revenu": 3}, {"x": 1060, "y": 980, "type": "metal", "revenu": 3}, {"x": 2860, "y": 1240, "type": "metal", "revenu": 3}, {"x": 1400, "y": 320, "type": "vivres", "revenu": 3}, {"x": 1980, "y": 1660, "type": "vivres", "revenu": 3}, {"x": 560, "y": 1160, "type": "bois", "revenu": 2.5}],
+      "gisements": [{"type": "bois", "x": 1400, "y": 620}, {"type": "bois", "x": 2740, "y": 900}, {"type": "bois", "x": 420, "y": 1000}, {"type": "bois", "x": 3300, "y": 1120}, {"type": "bois", "x": 1720, "y": 1600}, {"type": "bois", "x": 2840, "y": 480}, {"type": "pierre", "x": 1080, "y": 700}, {"type": "pierre", "x": 2620, "y": 560}, {"type": "pierre", "x": 2300, "y": 1400}, {"type": "pierre", "x": 620, "y": 400}, {"type": "pierre", "x": 2820, "y": 240}, {"type": "metal", "x": 1420, "y": 960}, {"type": "metal", "x": 2240, "y": 800}, {"type": "metal", "x": 3200, "y": 820}, {"type": "metal", "x": 880, "y": 1240}, {"type": "metal", "x": 3240, "y": 1480}, {"type": "eau", "x": 1700, "y": 260}, {"type": "eau", "x": 2560, "y": 1540}, {"type": "eau", "x": 3440, "y": 760}],
+      "recit": "Le vent porte des voix que personne ici ne parle plus. Couvre tes hommes, et compte tes pas."
+    },
+    {
+      "id": "val-roux",
+      "nom": "Val Roux",
+      "style": "automne",
+      "seed": 88,
+      "monde": [4800, 2592],
+      "vignette": "maple-autumn",
+      "legende": ["Le Val Roux", "Une vallée où l'automne ne finit pas. Les arbres viennent d'un monde qui n'existe plus : chaque feuille qui tombe est, dit-on, un jour de là-bas."],
+      "recette": {
+        "rivieres": [{"p": [[3140, -20], [3060, 320], [3180, 640], [2980, 940], [3240, 1240], [3600, 1360], [4020, 1280], [4400, 1380], [4820, 1300]], "l": 44, "gues": [0.16, 0.4, 0.66, 0.86]}, {"p": [[-20, 1200], [360, 1140], [720, 1300], [1140, 1200], [1480, 1360], [1560, 1720], [1420, 2080], [1500, 2620]], "l": 42, "gues": [0.2, 0.44, 0.72]}],
+        "lacs": [[1700, 520, 110], [3560, 2060, 120], [940, 1840, 90], [2300, 520, 70], [4300, 1720, 80], [640, 820, 70]],
+        "forets": [{"p": [[760, 520], [1000, 640], [1240, 560]], "r": 66}, {"p": [[1980, 760], [2240, 680], [2480, 760]], "r": 62, "cols": [0.5], "col": 120}, {"p": [[3420, 820], [3620, 980], [3860, 960]], "r": 66, "cols": [0.5], "col": 120}, {"p": [[1840, 2280], [2160, 2380], [2500, 2300], [2840, 2400]], "r": 62, "cols": [0.35, 0.7], "col": 90}, {"p": [[420, 1500], [620, 1620], [860, 1560]], "r": 62}, {"p": [[3980, 1520], [4140, 1620]], "r": 58}, {"p": [[1180, 1480], [1240, 1640]], "r": 56}, {"p": [[60, 700], [80, 900]], "r": 64}, {"p": [[4740, 1540], [4720, 1760]], "r": 62}, {"p": [[1300, 120], [1520, 180], [1780, 120]], "r": 58}, {"p": [[3300, 2300], [3480, 2420]], "r": 58}, {"p": [[1960, 1140], [1880, 1300]], "r": 52}],
+        "falaises": [{"p": [[980, 300], [1180, 360], [1360, 480]], "r": 54, "h": 84}, {"p": [[2720, 820], [2780, 1040], [2700, 1240]], "r": 50, "h": 80, "cols": [0.5], "col": 160}, {"p": [[3180, 1640], [3380, 1560], [3560, 1640]], "r": 52, "h": 82, "cols": [0.5], "col": 150}, {"p": [[1660, 1000], [1600, 1180]], "r": 48, "h": 74}, {"p": [[2060, 2080], [2260, 2000]], "r": 50, "h": 78}, {"p": [[620, 1980], [780, 2100]], "r": 48, "h": 74}, {"p": [[2600, 300], [2760, 420]], "r": 50, "h": 80}],
+        "rochers": [[2340, 1020, 30], [2960, 1880, 30], [1100, 960, 28], [4160, 1100, 28], [1760, 1860, 28], [900, 1420, 26], [3720, 1760, 28], [2060, 340, 26], [2980, 2180, 26]],
+        "lieux": [["hameau", 1240, 2300, 78], ["moissons", 2300, 1980, 70], ["grotte", 2940, 260, 70], ["sanctuaire", 820, 1040, 68], ["citadelle", 3900, 1880, 78], ["port", 3880, 1180, 62], ["clairiere", 1460, 820, 70], ["avant-poste", 3240, 2060, 62], ["mine", 2120, 420, 66], ["tour", 420, 1360, 64]]
+      },
+      "points": [{"x": 1960, "y": 2160, "type": "vivres", "revenu": 3}, {"x": 3380, "y": 1120, "type": "eau", "revenu": 3}, {"x": 2560, "y": 560, "type": "bois", "revenu": 3}, {"x": 980, "y": 1420, "type": "bois", "revenu": 3}, {"x": 4240, "y": 1520, "type": "metal", "revenu": 3}, {"x": 1700, "y": 760, "type": "vivres", "revenu": 3}, {"x": 3160, "y": 2240, "type": "metal", "revenu": 3}, {"x": 1040, "y": 820, "type": "pierre", "revenu": 3}, {"x": 3440, "y": 1820, "type": "pierre", "revenu": 3}, {"x": 1240, "y": 1980, "type": "eau", "revenu": 3}],
+      "gisements": [{"type": "bois", "x": 1500, "y": 1000}, {"type": "bois", "x": 3520, "y": 1240}, {"type": "bois", "x": 800, "y": 1480}, {"type": "bois", "x": 4520, "y": 1660}, {"type": "bois", "x": 2120, "y": 260}, {"type": "bois", "x": 2700, "y": 2180}, {"type": "pierre", "x": 3000, "y": 1480}, {"type": "pierre", "x": 1640, "y": 1540}, {"type": "pierre", "x": 2440, "y": 340}, {"type": "pierre", "x": 4080, "y": 2000}, {"type": "pierre", "x": 1180, "y": 760}, {"type": "metal", "x": 1300, "y": 1120}, {"type": "metal", "x": 3700, "y": 1140}, {"type": "metal", "x": 1720, "y": 2020}, {"type": "metal", "x": 2860, "y": 680}, {"type": "metal", "x": 3700, "y": 2280}, {"type": "eau", "x": 1880, "y": 960}, {"type": "eau", "x": 3340, "y": 1440}, {"type": "eau", "x": 1040, "y": 2100}],
+      "recit": "Une vallée où l'automne ne finit pas. Prends ton temps : elle est vaste, et tout le monde y passe."
+    },
+    {
+      "id": "cote-des-mirages",
+      "nom": "Côte des mirages",
+      "style": "steppe",
+      "seed": 64,
+      "monde": [3600, 1944],
+      "vignette": "argile",
+      "legende": ["La Côte des mirages", "Un désert tombé au bord d'une mer qui n'est pas la sienne. Les marchands jurent avoir vu, à midi, des villes entières au-dessus de l'eau."],
+      "recette": {
+        "rivieres": [{"p": [[640, 1990], [900, 1880], [1200, 1930], [1500, 1860], [1800, 1930], [2100, 1880], [2400, 1930], [2700, 1870], [3000, 1920], [3300, 1870], [3640, 1900]], "l": 74, "gues": []}, {"p": [[1240, 1880], [1180, 1600], [1000, 1400], [1060, 1120], [900, 900], [960, 620], [860, 340], [920, -20]], "l": 28, "gues": [0.28, 0.55, 0.8]}],
+        "lacs": [[2720, 1000, 84], [1560, 420, 66], [2360, 1620, 60]],
+        "forets": [{"p": [[2580, 1080], [2620, 920]], "r": 40}, {"p": [[2860, 1020], [2820, 1120]], "r": 40}, {"p": [[1440, 340], [1420, 460]], "r": 38}, {"p": [[1120, 1000], [1160, 1140]], "r": 38}, {"p": [[780, 820], [760, 960]], "r": 38}, {"p": [[2240, 1560], [2260, 1680]], "r": 36}],
+        "falaises": [{"p": [[560, 560], [720, 620]], "r": 58, "h": 96}, {"p": [[1300, 680], [1480, 760], [1520, 900]], "r": 54, "h": 92, "cols": [0.5], "col": 150}, {"p": [[2120, 360], [2300, 300], [2460, 380]], "r": 58, "h": 100}, {"p": [[2460, 700], [2560, 780]], "r": 50, "h": 88}, {"p": [[3140, 900], [3320, 980], [3480, 940]], "r": 54, "h": 92, "cols": [0.5], "col": 150}, {"p": [[620, 1240], [760, 1300]], "r": 56, "h": 94}, {"p": [[2900, 1360], [3040, 1440]], "r": 52, "h": 90}, {"p": [[1340, 1300], [1400, 1460]], "r": 46, "h": 78}],
+        "rochers": [[1760, 620, 28], [2160, 760, 26], [1180, 240, 26], [480, 880, 26], [3300, 1300, 28], [1960, 1700, 24], [2560, 1420, 28], [860, 1560, 26]],
+        "lieux": [["argile", 2300, 1000, 68], ["port", 1660, 1790, 62], ["sanctuaire", 1180, 820, 66], ["hameau", 720, 1080, 64], ["moissons", 2620, 1240, 58], ["grotte", 1840, 240, 64], ["tour", 3360, 1160, 60]]
+      },
+      "points": [{"x": 1400, "y": 1640, "type": "eau", "revenu": 3}, {"x": 2560, "y": 560, "type": "pierre", "revenu": 3}, {"x": 1760, "y": 460, "type": "vivres", "revenu": 3}, {"x": 1240, "y": 1240, "type": "bois", "revenu": 3}, {"x": 3040, "y": 1120, "type": "eau", "revenu": 3}, {"x": 700, "y": 760, "type": "metal", "revenu": 3}, {"x": 2240, "y": 1360, "type": "metal", "revenu": 2.5}, {"x": 2800, "y": 1640, "type": "vivres", "revenu": 3}],
+      "gisements": [{"type": "bois", "x": 1360, "y": 1040}, {"type": "bois", "x": 2940, "y": 960}, {"type": "bois", "x": 840, "y": 680}, {"type": "bois", "x": 3400, "y": 1440}, {"type": "bois", "x": 1300, "y": 440}, {"type": "pierre", "x": 1040, "y": 480}, {"type": "pierre", "x": 2280, "y": 560}, {"type": "pierre", "x": 1080, "y": 1720}, {"type": "pierre", "x": 3000, "y": 1280}, {"type": "metal", "x": 1480, "y": 1160}, {"type": "metal", "x": 2700, "y": 760}, {"type": "metal", "x": 580, "y": 1420}, {"type": "metal", "x": 1980, "y": 120}, {"type": "metal", "x": 3180, "y": 1440}, {"type": "eau", "x": 980, "y": 1240}, {"type": "eau", "x": 2480, "y": 900}],
+      "recit": "Un désert tombé au bord d'une mer qui n'est pas la sienne. L'eau vaut plus que l'or."
+    },
+    {
+      "id": "clairiere",
+      "nom": "Clairière du Chroniqueur",
+      "style": "prairie",
+      "seed": 7,
+      "vignette": "clairiere",
+      "legende": ["La Clairière du Chroniqueur", "C'est ici qu'il a posé son écritoire, l'an 0. Personne ne se souvient de l'avoir vu arriver."],
+      "recette": {
+        "rivieres": [{"p": [[1500, -20], [1460, 180], [1560, 360], [1480, 520]], "l": 32, "gues": [0.6]}],
+        "lacs": [[560, 560, 58], [1700, 1080, 60], [760, 1080, 52]],
+        "forets": [{"p": [[560, 300], [760, 260]], "r": 48}, {"p": [[880, 1200], [1080, 1240]], "r": 46}, {"p": [[2260, 720], [2320, 840]], "r": 46}, {"p": [[620, 820], [560, 900]], "r": 44}],
+        "falaises": [{"p": [[900, 420], [1000, 500]], "r": 38, "h": 54}, {"p": [[1760, 760], [1820, 860]], "r": 38, "h": 54}],
+        "rochers": [[1240, 440, 22], [800, 700, 22], [1560, 1180, 22]],
+        "lieux": [["clairiere", 1180, 280, 56], ["hameau", 560, 1020, 54], ["grotte", 2060, 860, 52]]
+      },
+      "gisements": [{"type": "bois", "x": 760, "y": 560}, {"type": "bois", "x": 1770, "y": 960}, {"type": "pierre", "x": 1140, "y": 600}, {"type": "pierre", "x": 2140, "y": 640}, {"type": "metal", "x": 660, "y": 440}, {"type": "metal", "x": 1560, "y": 960}, {"type": "eau", "x": 1660, "y": 640}],
+      "recit": "Ici, tout a commencé. Reviens-y quand tu ne sais plus pourquoi tu te bats."
+    },
+    {
       "id": "marais",
-      "nom": "Marais",
+      "nom": "Marais (ancienne)",
       "img": "img/carte-marais.webp",
-      "mares": [
-        {"x": 590, "y": 1075, "r": 120},
-        {"x": 430, "y": 870, "r": 60},
-        {"x": 1860, "y": 905, "r": 70},
-        {"x": 2230, "y": 1050, "r": 90}
-      ],
-      "obstacles": [
-        {"x": 675, "y": 225, "r": 115, "h": 230},
-        {"x": 315, "y": 180, "r": 80, "h": 160},
-        {"x": 105, "y": 270, "r": 60, "h": 90},
-        {"x": 68, "y": 150, "r": 40},
-        {"x": 1305, "y": 400, "r": 105, "h": 170},
-        {"x": 1185, "y": 365, "r": 45},
-        {"x": 1020, "y": 555, "r": 70, "h": 110},
-        {"x": 1200, "y": 625, "r": 35},
-        {"x": 1500, "y": 700, "r": 115, "h": 210},
-        {"x": 1665, "y": 750, "r": 50, "h": 90},
-        {"x": 1080, "y": 750, "r": 40},
-        {"x": 2205, "y": 210, "r": 110, "h": 260}
-      ],
+      "mares": [{"x": 590, "y": 1075, "r": 120}, {"x": 430, "y": 870, "r": 60}, {"x": 1860, "y": 905, "r": 70}, {"x": 2230, "y": 1050, "r": 90}],
+      "obstacles": [{"x": 675, "y": 225, "r": 115, "h": 230}, {"x": 315, "y": 180, "r": 80, "h": 160}, {"x": 105, "y": 270, "r": 60, "h": 90}, {"x": 68, "y": 150, "r": 40}, {"x": 1305, "y": 400, "r": 105, "h": 170}, {"x": 1185, "y": 365, "r": 45}, {"x": 1020, "y": 555, "r": 70, "h": 110}, {"x": 1200, "y": 625, "r": 35}, {"x": 1500, "y": 700, "r": 115, "h": 210}, {"x": 1665, "y": 750, "r": 50, "h": 90}, {"x": 1080, "y": 750, "r": 40}, {"x": 2205, "y": 210, "r": 110, "h": 260}],
       "_note": "obstacles : objets peints (x, y, r = emprise au sol ; h = hauteur peinte, pour cacher les unités derrière).",
-      "gisements": [
-        {"type": "bois", "x": 760, "y": 560},
-        {"type": "bois", "x": 1770, "y": 1000},
-        {"type": "bois", "x": 2250, "y": 860},
-        {"type": "bois", "x": 420, "y": 520},
-        {"type": "pierre", "x": 690, "y": 980},
-        {"type": "pierre", "x": 1800, "y": 1210},
-        {"type": "pierre", "x": 1150, "y": 160},
-        {"type": "metal", "x": 1120, "y": 470},
-        {"type": "metal", "x": 1900, "y": 730},
-        {"type": "metal", "x": 300, "y": 640},
-        {"type": "eau", "x": 760, "y": 1200},
-        {"type": "eau", "x": 1560, "y": 520},
-        {"type": "eau", "x": 860, "y": 380}
-      ]
+      "gisements": [{"type": "bois", "x": 760, "y": 560}, {"type": "bois", "x": 1770, "y": 1000}, {"type": "bois", "x": 2250, "y": 860}, {"type": "bois", "x": 420, "y": 520}, {"type": "pierre", "x": 690, "y": 980}, {"type": "pierre", "x": 1800, "y": 1210}, {"type": "pierre", "x": 1150, "y": 160}, {"type": "metal", "x": 1120, "y": 470}, {"type": "metal", "x": 1900, "y": 730}, {"type": "metal", "x": 300, "y": 640}, {"type": "eau", "x": 760, "y": 1200}, {"type": "eau", "x": 1560, "y": 520}, {"type": "eau", "x": 860, "y": 380}],
+      "lieu": 0
     },
     {
       "id": "casse",
-      "nom": "Casse industrielle",
+      "nom": "Casse (ancienne)",
       "img": "img/carte-casse.webp",
-      "mares": [
-        {"x": 2150, "y": 170, "r": 230},
-        {"x": 1780, "y": 110, "r": 120},
-        {"x": 2330, "y": 430, "r": 120},
-        {"x": 1290, "y": 760, "r": 45},
-        {"x": 1180, "y": 560, "r": 40}
-      ],
-      "obstacles": [
-        {"x": 840, "y": 330, "r": 90, "h": 140},
-        {"x": 675, "y": 420, "r": 80, "h": 90},
-        {"x": 1380, "y": 495, "r": 105, "h": 160},
-        {"x": 1545, "y": 410, "r": 85, "h": 90},
-        {"x": 1620, "y": 640, "r": 85, "h": 100},
-        {"x": 1830, "y": 380, "r": 80, "h": 300},
-        {"x": 1320, "y": 960, "r": 75, "h": 150},
-        {"x": 855, "y": 585, "r": 55, "h": 110},
-        {"x": 1140, "y": 705, "r": 60}
-      ],
+      "mares": [{"x": 2150, "y": 170, "r": 230}, {"x": 1780, "y": 110, "r": 120}, {"x": 2330, "y": 430, "r": 120}, {"x": 1290, "y": 760, "r": 45}, {"x": 1180, "y": 560, "r": 40}],
+      "obstacles": [{"x": 840, "y": 330, "r": 90, "h": 140}, {"x": 675, "y": 420, "r": 80, "h": 90}, {"x": 1380, "y": 495, "r": 105, "h": 160}, {"x": 1545, "y": 410, "r": 85, "h": 90}, {"x": 1620, "y": 640, "r": 85, "h": 100}, {"x": 1830, "y": 380, "r": 80, "h": 300}, {"x": 1320, "y": 960, "r": 75, "h": 150}, {"x": 855, "y": 585, "r": 55, "h": 110}, {"x": 1140, "y": 705, "r": 60}],
       "joueur": {"x": 1000, "y": 800},
-      "gisements": [
-        {"type": "bois", "x": 760, "y": 560},
-        {"type": "bois", "x": 1770, "y": 1000},
-        {"type": "bois", "x": 2250, "y": 860},
-        {"type": "bois", "x": 420, "y": 520},
-        {"type": "pierre", "x": 690, "y": 980},
-        {"type": "pierre", "x": 1800, "y": 1210},
-        {"type": "pierre", "x": 1150, "y": 160},
-        {"type": "metal", "x": 1120, "y": 470},
-        {"type": "metal", "x": 1900, "y": 730},
-        {"type": "metal", "x": 300, "y": 640},
-        {"type": "eau", "x": 760, "y": 1200},
-        {"type": "eau", "x": 1560, "y": 520},
-        {"type": "eau", "x": 860, "y": 380}
-      ]
+      "gisements": [{"type": "bois", "x": 760, "y": 560}, {"type": "bois", "x": 1770, "y": 1000}, {"type": "bois", "x": 2250, "y": 860}, {"type": "bois", "x": 420, "y": 520}, {"type": "pierre", "x": 690, "y": 980}, {"type": "pierre", "x": 1800, "y": 1210}, {"type": "pierre", "x": 1150, "y": 160}, {"type": "metal", "x": 1120, "y": 470}, {"type": "metal", "x": 1900, "y": 730}, {"type": "metal", "x": 300, "y": 640}, {"type": "eau", "x": 760, "y": 1200}, {"type": "eau", "x": 1560, "y": 520}, {"type": "eau", "x": 860, "y": 380}],
+      "lieu": 1
     },
     {
-      "nom": "Plaine des rivières",
+      "nom": "Rivières (ancienne)",
       "img": "img/carte-plaine.webp",
-      "mares": [
-        {"x": 1440, "y": 40, "r": 40},
-        {"x": 1460, "y": 100, "r": 40},
-        {"x": 1480, "y": 160, "r": 40},
-        {"x": 1453, "y": 217, "r": 40},
-        {"x": 1427, "y": 273, "r": 40},
-        {"x": 1400, "y": 330, "r": 40},
-        {"x": 1440, "y": 380, "r": 40},
-        {"x": 1480, "y": 430, "r": 40},
-        {"x": 1616, "y": 532, "r": 40},
-        {"x": 1664, "y": 558, "r": 40},
-        {"x": 1712, "y": 584, "r": 40},
-        {"x": 1760, "y": 610, "r": 40},
-        {"x": 1820, "y": 620, "r": 40},
-        {"x": 1880, "y": 630, "r": 40},
-        {"x": 1940, "y": 640, "r": 40},
-        {"x": 2000, "y": 650, "r": 40},
-        {"x": 2067, "y": 667, "r": 40},
-        {"x": 2133, "y": 683, "r": 40},
-        {"x": 2200, "y": 700, "r": 40},
-        {"x": 2255, "y": 712, "r": 40},
-        {"x": 2310, "y": 725, "r": 40},
-        {"x": 2365, "y": 738, "r": 40},
-        {"x": 520, "y": 1110, "r": 115},
-        {"x": 420, "y": 920, "r": 54},
-        {"x": 2250, "y": 250, "r": 90},
-        {"x": 1690, "y": 130, "r": 62}
-      ],
-      "obstacles": [
-        {"x": 1050, "y": 420, "r": 70, "h": 60},
-        {"x": 760, "y": 860, "r": 60, "h": 50},
-        {"x": 1850, "y": 860, "r": 70, "h": 60},
-        {"x": 620, "y": 300, "r": 55, "h": 40},
-        {"x": 1620, "y": 1180, "r": 60, "h": 45},
-        {"x": 1220, "y": 560, "r": 50, "h": 70}
-      ],
-      "gisements": [
-        {"type": "bois", "x": 760, "y": 560},
-        {"type": "bois", "x": 1770, "y": 1000},
-        {"type": "bois", "x": 2250, "y": 860},
-        {"type": "bois", "x": 420, "y": 520},
-        {"type": "pierre", "x": 690, "y": 980},
-        {"type": "pierre", "x": 1800, "y": 1210},
-        {"type": "pierre", "x": 1150, "y": 160},
-        {"type": "metal", "x": 1120, "y": 470},
-        {"type": "metal", "x": 1900, "y": 730},
-        {"type": "metal", "x": 300, "y": 640},
-        {"type": "eau", "x": 760, "y": 1200},
-        {"type": "eau", "x": 1560, "y": 520},
-        {"type": "eau", "x": 860, "y": 380}
-      ],
-      "_note": "Carte générée dans le style du système de design (outil : scratchpad/art/gen_carte.py) : rivière, gué, lagune, crêtes."
+      "mares": [{"x": 1440, "y": 40, "r": 40}, {"x": 1460, "y": 100, "r": 40}, {"x": 1480, "y": 160, "r": 40}, {"x": 1453, "y": 217, "r": 40}, {"x": 1427, "y": 273, "r": 40}, {"x": 1400, "y": 330, "r": 40}, {"x": 1440, "y": 380, "r": 40}, {"x": 1480, "y": 430, "r": 40}, {"x": 1616, "y": 532, "r": 40}, {"x": 1664, "y": 558, "r": 40}, {"x": 1712, "y": 584, "r": 40}, {"x": 1760, "y": 610, "r": 40}, {"x": 1820, "y": 620, "r": 40}, {"x": 1880, "y": 630, "r": 40}, {"x": 1940, "y": 640, "r": 40}, {"x": 2000, "y": 650, "r": 40}, {"x": 2067, "y": 667, "r": 40}, {"x": 2133, "y": 683, "r": 40}, {"x": 2200, "y": 700, "r": 40}, {"x": 2255, "y": 712, "r": 40}, {"x": 2310, "y": 725, "r": 40}, {"x": 2365, "y": 738, "r": 40}, {"x": 520, "y": 1110, "r": 115}, {"x": 420, "y": 920, "r": 54}, {"x": 2250, "y": 250, "r": 90}, {"x": 1690, "y": 130, "r": 62}],
+      "obstacles": [{"x": 1050, "y": 420, "r": 70, "h": 60}, {"x": 760, "y": 860, "r": 60, "h": 50}, {"x": 1850, "y": 860, "r": 70, "h": 60}, {"x": 620, "y": 300, "r": 55, "h": 40}, {"x": 1620, "y": 1180, "r": 60, "h": 45}, {"x": 1220, "y": 560, "r": 50, "h": 70}],
+      "gisements": [{"type": "bois", "x": 760, "y": 560}, {"type": "bois", "x": 1770, "y": 1000}, {"type": "bois", "x": 2250, "y": 860}, {"type": "bois", "x": 420, "y": 520}, {"type": "pierre", "x": 690, "y": 980}, {"type": "pierre", "x": 1800, "y": 1210}, {"type": "pierre", "x": 1150, "y": 160}, {"type": "metal", "x": 1120, "y": 470}, {"type": "metal", "x": 1900, "y": 730}, {"type": "metal", "x": 300, "y": 640}, {"type": "eau", "x": 760, "y": 1200}, {"type": "eau", "x": 1560, "y": 520}, {"type": "eau", "x": 860, "y": 380}],
+      "_note": "Carte générée dans le style du système de design (outil : scratchpad/art/gen_carte.py) : rivière, gué, lagune, crêtes.",
+      "id": "plaine",
+      "lieu": 2
     }
   ],
   "VISION": {
@@ -5553,17 +5582,17 @@
     "equipes": ["Alpha", "Bravo", "Charlie", "Delta", "Écho", "Fox"]
   },
   "AGES": [
-    {"populationMax": 70, "_note": "Âge de départ."},
+    {"populationMax": 110, "_note": "Âge de départ."},
     {
       "prix": {"vivres": 300, "bois": 200, "pierre": 150, "metal": 100},
       "temps": 40,
-      "populationMax": 95,
+      "populationMax": 150,
       "revenu": 1.1
     },
     {
       "prix": {"vivres": 500, "bois": 300, "pierre": 300, "metal": 300, "eau": 100},
       "temps": 60,
-      "populationMax": 120,
+      "populationMax": 200,
       "revenu": 1.2
     }
   ],
@@ -5898,8 +5927,8 @@
   },
   "REGLAGES_CONSTRUCTION": {
     "_note": "Génies envoyés seuls sur un chantier sans ouvrier (par taille de chantier).",
-    "parChantier": 2,
-    "grandChantier": 3,
+    "parChantier": 3,
+    "grandChantier": 4,
     "rayonGrand": 40,
     "rayonRempart": 230,
     "segmentsBarrage": 9,

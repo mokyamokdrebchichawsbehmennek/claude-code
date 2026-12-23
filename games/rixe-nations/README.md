@@ -17,6 +17,24 @@ Jeu de stratégie en temps réel jouable dans le navigateur (téléphone et ordi
 
 ## Derniers changements
 
+### Grandes cartes, intendant, recrutement, jeu plus simple
+
+- **Sept nouvelles cartes** : Plaine des sources, Marais de la Couvée, Casse des mondes, Col de Givre et Côte des
+  mirages (3600 × 1944), Val Roux (4800 × 2592) et la petite Clairière du Chroniqueur pour l'apprentissage.
+  Les trois cartes d'origine restent, marquées « (ancienne) ».
+  - Le terrain est peint par le jeu : sols mélangés, relief ombré, rivières et gués, falaises, forêts de saison,
+    lieux remarquables et routes. De 8 à 10 points à capturer sur les grandes cartes.
+  - L'Atelier gagne trois tailles de monde, sept sols, les falaises et les lieux.
+- **Intendant** (onglet Bâtir) : les génies bâtissent, réparent, remplacent leurs pertes et étendent le territoire seuls.
+  Cinq réglages : Équilibre, Économie, Armée, Défense, Arrêté. Une réserve reste toujours pour recruter.
+- **Production** : population 110, 150 puis 200 (70, 95, 120 avant) ; deux chaînes par bâtiment, trois dès l'âge II ;
+  files de 20 ; lots ×1, ×5, ×10 ; logements, extraction et stock de départ augmentés.
+- **Onglet Recruter** : toutes les unités au même endroit, envoyées au bâtiment le moins occupé, et « Armée équilibrée ×10 ».
+- **Plus simple** : bouton « Partie rapide », réglages avancés repliés, ligne « Conseil » qui propose et fait la prochaine
+  bonne action, boutons Attaquer et Défendre, ordres rares rangés sous « Plus d'ordres ».
+- **IA** : ses vagues grossissent peu à peu au lieu d'arriver d'un bloc, et son camp s'agrandit avec le temps.
+- **Compatibilité** : anciennes sauvegardes et anciens codes de carte se chargent toujours.
+
 ### Les six priorités de l'étude, jouables
 
 - **Apprendre à jouer** (accueil, environ 5 minutes) : une vraie partie guidée par le Chroniqueur, en huit étapes.

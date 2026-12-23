@@ -38,7 +38,7 @@ Ces règles sont le contrat. Une image peut venir de n'importe où, pourvu qu'el
 | --- | --- | --- | --- |
 | Unité | WebP transparent, figurine de face sur socle | 512 px de haut | 40 à 120 px |
 | Bâtiment | WebP transparent, socle compris | 512 à 768 px de large | 80 à 130 px |
-| Carte peinte | WebP 2400 × 1296 (proportions du monde) | idem | plein monde |
+| Fond de carte importé | WebP aux proportions 2400 × 1296 | idem | plein monde |
 | Icône d'interface | SVG d'un seul trait, `currentColor` | 24 × 24 | 16 à 24 px |
 | Portrait (dialogue) | WebP carré | 256 px | 64 px |
 
@@ -124,16 +124,37 @@ Accueil → **Atelier des cartes**. Une carte est un petit objet de données :
 
 1. **Générer** (« Générer une carte ») : une graine donne un relief jouable, avec une rivière et son gué,
    des mares, des obstacles et des gisements équitables. On garde la graine qui plaît.
-2. **Retoucher** avec les pinceaux : eau, rochers, ruines, bosquets, bois, pierre, métal, source,
+2. **Retoucher** avec les pinceaux : eau, falaises, rochers, lieux, ruines, bosquets, bois, pierre, métal, source,
    position de ta base, gomme.
 3. **Lire le rapport d'équité**, sous la carte. Il vérifie que les chemins sont ouverts vers chaque base
    et que les ressources sont à distance juste de toi et de l'adversaire. Une carte rouge ne se publie pas.
 4. **Jouer**, une partie entière. Le Journal des parties garde la courbe de force. Si une carte se gagne
    toujours de la même façon, on la retouche.
-5. **Habiller** (facultatif) avec « Exporter le calque ». Il donne une image 2400 × 1296 de la carte.
+5. **Habiller** (facultatif) avec « Exporter le calque ». Il donne une image de la carte à sa taille.
+   - Sur une carte immense, le calque est réduit à 3600 px de large.
    - Un peintre la repeint dans Krita, Procreate ou Photoshop, sans déplacer l'eau ni les obstacles.
    - On la recharge avec « Importer un fond ».
    - Les zones de jeu restent celles des données : le peintre décore, il ne change pas les règles.
+
+### Cartes livrées : une recette courte
+
+Dans `unites.json` (`CARTES`), une carte officielle est une recette que le jeu déplie :
+
+```json
+{ "id": "val-roux", "nom": "Val Roux", "style": "automne", "seed": 88, "monde": [4800, 2592],
+  "recette": {
+    "rivieres":  [{ "p": [[3140, -20], [3060, 320]], "l": 44, "gues": [0.4] }],
+    "lacs":      [[1700, 520, 110]],
+    "forets":    [{ "p": [[760, 520], [1240, 560]], "r": 66 }],
+    "falaises":  [{ "p": [[980, 300], [1360, 480]], "r": 54, "h": 84, "cols": [0.5] }],
+    "rochers":   [[2340, 1020, 30]],
+    "lieux":     [["hameau", 1240, 2300, 78]] },
+  "points": [], "gisements": [] }
+```
+
+- `p` est un tracé, `l` et `r` des demi-largeurs, `gues` et `cols` des ouvertures (0 au début du tracé, 1 à la fin).
+- Les bases suivent les coins du monde ; rien ne se pose dessus.
+- Les styles (sols, teintes, arbres) sont dans `MAP_STYLES`, le peintre dans `renderCustomTerrain`.
 
 ### Partager
 
