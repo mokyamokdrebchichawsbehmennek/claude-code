@@ -17,6 +17,15 @@ Jeu de stratégie en temps réel jouable dans le navigateur (téléphone et ordi
 
 ## Derniers changements
 
+### Musique
+
+- **14 morceaux** libres (CC0) dans `son/musique/`, qui suivent la partie : accueil, paix, combat, présage, Dévoreur,
+  victoire, défaite. Chaque terre a ses airs ; le désert a aussi son thème de bataille.
+- Les morceaux s'enchaînent en fondu. Le combat s'installe après environ 1,5 s d'échanges et retombe en 15 s.
+- **Réglage** : coupée, douce ou forte (accueil, préparation, menu, touche M), gardé d'une partie à l'autre.
+  Coupée d'office si le téléphone est en économie de données.
+- Lecture en flux : un morceau (0,3 à 2,4 Mo) n'est téléchargé que lorsqu'il sert.
+
 ### Grandes cartes, intendant, recrutement, jeu plus simple
 
 - **Sept nouvelles cartes** : Plaine des sources, Marais de la Couvée, Casse des mondes, Col de Givre et Côte des

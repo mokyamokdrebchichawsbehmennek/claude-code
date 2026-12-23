@@ -1,4 +1,4 @@
-# Crédits des images reprises
+# Crédits des images et des musiques reprises
 
 | Fichier du jeu | Source | Licence | Modifications |
 | --- | --- | --- | --- |
@@ -19,3 +19,24 @@ reprise, car les cartes libres trouvées (0 A.D., OpenRA) sont sous GPL ou sans 
 
 Le crédit n'est pas exigé par la licence CC0 ; il est donné par courtoisie et pour garder la trace des sources.
 Toutes les autres images du jeu appartiennent au projet.
+
+## Musique (`son/musique/`)
+
+Morceaux d'OpenGameArt placés sous CC0 1.0 par leurs auteurs, pris via les miroirs github.com/zuujis-cc0.
+Modifications : silences coupés aux extrémités, volume égalisé (−19 LUFS), conversion en MP3 à 88 kbit/s.
+
+| Fichier | Titre | Auteur ou autrice | Source |
+| --- | --- | --- | --- |
+| `barde` | Medieval: The Bard's Tale | RandomMind | https://opengameart.org/content/medieval-the-bards-tale |
+| `moisson` | Medieval: Harvest Season | RandomMind | https://opengameart.org/content/medieval-harvest-season |
+| `exploration` | Medieval: Exploration | RandomMind | https://opengameart.org/content/medieval-exploration |
+| `auberge` | Medieval: The Old Tower Inn | RandomMind | https://opengameart.org/content/medieval-the-old-tower-inn |
+| `lune` | Fantasy: Rising Moon | RandomMind | https://opengameart.org/content/fantasy-rising-moon |
+| `complainte` | Fantasy: Lament for a Warrior's Soul | RandomMind | https://opengameart.org/content/fantasy-lament-for-a-warriors-soul |
+| `combat` | Medieval: Battle | RandomMind | https://opengameart.org/content/medieval-battle |
+| `victoire` | Medieval: Victory Theme | RandomMind | https://opengameart.org/content/medieval-victory-theme |
+| `defaite` | Medieval: Defeat Theme | RandomMind | https://opengameart.org/content/medieval-defeat-theme |
+| `desert, combat-desert` | Desert calmness and fighting | Dizzy Crow | https://opengameart.org/content/desert-calmness-and-fighting-orchestral-141 |
+| `poursuite` | Determined Pursuit | Emma_MA | https://opengameart.org/content/determined-pursuit-epic-orchestra-loop |
+| `presage` | Sinister Boss Appears! | cynicmusic | https://opengameart.org/content/sinister-boss-appears |
+| `devoreur` | Epic Endgame Cinematic | cynicmusic | https://opengameart.org/content/epic-endgame-cinematic |

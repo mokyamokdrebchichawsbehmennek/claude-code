@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <title>Escarmouche</title>
-<meta name="claude:search" content="Jeu de stratégie en temps réel jouable au navigateur, sur téléphone et ordinateur : on dirige une nation, on récolte, on bâtit, on recrute et on détruit le QG adverse. Figurines peintes sur une carte vue de dessus, avec voisins, dieux, sommets et une bête du chaos. Grandes cartes (prairie, marais, neige, automne, désert, casse), constructeurs autonomes, recrutement par lots, partie rapide. Tutoriel guidé, coop à deux, palabre libre avec les chefs et atelier de cartes. Genre RTS, proche des jeux de stratégie classiques.">
+<meta name="claude:search" content="Jeu de stratégie en temps réel jouable au navigateur, sur téléphone et ordinateur : on dirige une nation, on récolte, on bâtit, on recrute et on détruit le QG adverse. Figurines peintes sur une carte vue de dessus, avec voisins, dieux, sommets et une bête du chaos. Grandes cartes (prairie, marais, neige, automne, désert, casse), constructeurs autonomes, recrutement par lots, partie rapide, musique qui suit la partie. Tutoriel guidé, coop à deux, palabre libre avec les chefs et atelier de cartes. Genre RTS, proche des jeux de stratégie classiques.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
   /* Carte plein écran ; HUD en bandeaux : minicarte en haut à gauche,
@@ -190,6 +190,8 @@
   .card h2 { font-size: 26px; }
   .card p { margin: 0; line-height: 1.45; color: var(--mist); font-size: 15px; }
   .eyebrow { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+  .confort { display: grid; gap: 6px; } .confort h3.sec { margin: 8px 0 0; }
+  .mus-now { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--mist); margin-left: 8px; }
   .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
   .tabs button { flex: 1; min-height: 36px; padding: 0 6px; }
   .rules { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 15px; line-height: 1.4; }
@@ -490,6 +492,7 @@
       <button id="btnCoop" type="button">Coop à deux <small>en ligne, contre l'IA et la Bête</small></button>
       <button id="btnAtelier" type="button">Atelier des cartes</button>
       <button id="btnJournal" type="button">Journal des parties</button>
+      <button id="btnMusique" type="button" title="Coupée, douce ou forte"></button>
     </div>
   </div>
 </div>
@@ -522,7 +525,7 @@
     <div class="tabs" id="voisins" role="group" aria-label="Voisins"></div>
     <p id="voisinsTxt"></p>
     </details>
-    <details class="confort-box"><summary>Confort de jeu (texte, couleurs, animations)</summary><div class="confort"></div></details>
+    <details class="confort-box"><summary>Confort de jeu (musique, texte, couleurs, animations)</summary><div class="confort"></div></details>
     <div class="menu-list">
       <button id="btnStart" type="button" class="primary">Lancer la partie</button>
       <button type="button" data-back>Retour</button>
@@ -571,7 +574,7 @@
       <li><b>Clic gauche</b><span>sélectionne. Glisser : sélection par cadre. Maj : ajoute.</span></li>
       <li><b>Clic droit</b><span>avance en formation en combattant, ou attaque l'ennemi visé.</span></li>
       <li><b>Ctrl + 1 à 6</b><span>crée l'équipe 1 à 6 avec la sélection. 1 à 6 la sélectionne.</span></li>
-      <li><b>F</b><span>change de formation. Molette : zoom. ZQSD, WASD ou flèches : vue. Espace : pause.</span></li>
+      <li><b>F</b><span>change de formation. M : musique. Molette : zoom. ZQSD, WASD ou flèches : vue. Espace : pause.</span></li>
     </ul>
     <ul class="rules" data-helppane="eco" hidden>
       <li><b>Ressources</b><span>vivres, bois, pierre, métal et eau. Le QG en produit un peu de chaque.</span></li>
@@ -665,10 +668,10 @@
       <button type="button" data-speed="1.5">Rapide</button>
       <button type="button" data-speed="2">Très rapide</button>
     </div>
-    <h3 class="sec">Son</h3>
-    <div class="tabs" id="sounds" role="group" aria-label="Son">
-      <button type="button" data-sound="1" class="on">Activé</button>
-      <button type="button" data-sound="0">Coupé</button>
+    <h3 class="sec">Effets sonores</h3>
+    <div class="tabs" id="sounds" role="group" aria-label="Effets sonores">
+      <button type="button" data-sound="1" class="on">Activés</button>
+      <button type="button" data-sound="0">Coupés</button>
     </div>
     <div class="confort"></div>
     <div class="menu-list">
@@ -5613,6 +5616,7 @@
     if (k === 'escape' && (selected.size || selBuilding)) { selectOnly([]); return; }
     if (k === 'escape') { togglePause(); return; }
     if (k === 'f') { cycleFormation(); return; }
+    if (k === 'm') { const b = document.querySelector('[data-opt="musique"][data-val="' + (OPT.musique ? 0 : 0.5) + '"]'); if (b) { b.click(); toast(OPT.musique ? 'Musique douce' : 'Musique coupée'); } return; }
     keys.add(k);
     if (k.startsWith('arrow')) e.preventDefault();
   });
@@ -8156,16 +8160,19 @@
   const PAL_STD = { ...COLORS };
   const PAL_CVD = { blue: '#56b4e9', red: '#e69f00', royaume: '#cc79a7', abysses: '#2fbf8f', mecanique: '#d9d9d9',
     syndicat: '#f0e442', passepartout: '#d55e00' };
-  const OPT = { texte: 1, daltonien: false, calme: reduceMotion };
+  // En mode « économie de données », la musique (1 à 2 Mo par morceau) attend qu'on la demande.
+  const OPT = { texte: 1, daltonien: false, calme: reduceMotion, musique: navigator.connection && navigator.connection.saveData ? 0 : 0.5 };
   try {
     const o = JSON.parse(localStorage.getItem(OPT_KEY) || 'null');
     if (o && typeof o === 'object') {
       if ([1, 1.15, 1.3].includes(o.texte)) OPT.texte = o.texte;
       OPT.daltonien = !!o.daltonien;
       if (typeof o.calme === 'boolean') OPT.calme = o.calme;
+      if ([0, 0.5, 1].includes(o.musique)) OPT.musique = o.musique;
     }
   } catch (err) { /* stockage indisponible */ }
   const OPT_ROWS = [
+    { k: 'musique', titre: 'Musique', v: [[0, 'Coupée'], [0.5, 'Douce'], [1, 'Forte']] },
     { k: 'texte', titre: 'Taille du texte', v: [[1, 'Normale'], [1.15, 'Grande'], [1.3, 'Très grande']] },
     { k: 'daltonien', titre: 'Couleurs', v: [[false, 'Standard'], [true, 'Daltonisme']] },
     { k: 'calme', titre: 'Animations', v: [[false, 'Normales'], [true, 'Réduites']] },
@@ -8183,7 +8190,7 @@
     if (typeof measureHud === 'function') { try { measureHud(); } catch (err) { /* HUD pas encore prêt */ } }
   }
   function optionsHtml() {
-    return OPT_ROWS.map((r) => '<h3 class="sec">' + r.titre + '</h3><div class="tabs" role="group" aria-label="' + r.titre + '">' +
+    return OPT_ROWS.map((r) => '<h3 class="sec">' + r.titre + (r.k === 'musique' ? ' <span class="mus-now"></span>' : '') + '</h3><div class="tabs" role="group" aria-label="' + r.titre + '">' +
       r.v.map(([val, lbl]) => '<button type="button" data-opt="' + r.k + '" data-val="' + val + '"' + (OPT[r.k] === val ? ' class="on"' : '') +
         '>' + lbl + '</button>').join('') + '</div>').join('');
   }
@@ -8193,11 +8200,146 @@
     const k = el.dataset.opt, raw = el.dataset.val;
     OPT[k] = raw === 'true' ? true : raw === 'false' ? false : +raw;
     try { localStorage.setItem(OPT_KEY, JSON.stringify(OPT)); } catch (err) { /* stockage indisponible */ }
-    applyOptions();
+    applyOptions(); musicLabel();
     lastSelSig = ''; lastDiploSig = '';
     updateHud();
   });
   applyOptions();
+
+  // ---------- Musique : elle suit la partie ----------
+  // Morceaux CC0 (voir CREDITS.md) lus en flux. Deux platines se relaient en fondu : aucun silence, aucune coupure nette,
+  // et l'ancien morceau continue tant que le suivant n'est pas prêt (réseau lent).
+  const MUS = {
+    decks: null, cur: 0, key: '', mood: '', since: 0, heat: 0, last: [], jingle: false, busy: 0, bad: {},
+    titres: {
+      barde: ['The Bard\'s Tale', 'RandomMind'], moisson: ['Harvest Season', 'RandomMind'], exploration: ['Exploration', 'RandomMind'],
+      auberge: ['The Old Tower Inn', 'RandomMind'], lune: ['Rising Moon', 'RandomMind'], complainte: ['Lament for a Warrior\'s Soul', 'RandomMind'],
+      desert: ['Negev Desert', 'Dizzy Crow'], 'combat-desert': ['Negev Fight', 'Dizzy Crow'], combat: ['Battle', 'RandomMind'],
+      poursuite: ['Determined Pursuit', 'Emma_MA'], presage: ['Sinister Boss Appears', 'cynicmusic'], devoreur: ['Epic Endgame Cinematic', 'cynicmusic'],
+      victoire: ['Victory Theme', 'RandomMind'], defaite: ['Defeat Theme', 'RandomMind'],
+    },
+    // Chaque terre a ses airs de paix.
+    paix: { prairie: ['moisson', 'exploration', 'auberge'], automne: ['auberge', 'lune', 'moisson'], marais: ['lune', 'exploration'],
+      neige: ['complainte', 'lune', 'exploration'], casse: ['complainte', 'exploration'], cendres: ['complainte', 'lune'], steppe: ['desert', 'exploration', 'desert', 'lune'] },
+  };
+  function musicMood() {
+    if (!running) return !$('end').hidden && !MUS.jingle ? (lastEnd.won ? 'victoire' : 'defaite') : 'accueil';
+    const C = W && W.chaos;
+    if (C && C.phase === 'actif') return 'bete';
+    if (MUS.heat > (MUS.mood === 'combat' ? 0 : 0.95)) return 'combat';
+    return C && C.phase === 'presage' ? 'presage' : 'paix';
+  }
+  function musicPool(mood) {
+    if (mood === 'accueil') return ['barde'];
+    if (mood === 'combat') return carte.style === 'steppe' ? ['combat-desert', 'combat', 'poursuite'] : ['combat', 'poursuite'];
+    if (mood === 'bete') return ['devoreur'];
+    if (mood === 'paix') return MUS.paix[carte.style] || MUS.paix.prairie;
+    return [mood];
+  }
+  function musicPick(mood) {
+    const all = musicPool(mood).filter((k) => !(MUS.bad[k] > 1)), fresh = all.filter((k) => !MUS.last.includes(k));
+    const list = fresh.length ? fresh : all.length > 1 ? all.filter((k) => k !== MUS.key) : all;
+    return list[Math.floor(Math.random() * list.length)] || '';
+  }
+  // Premier geste : les navigateurs n'autorisent le son qu'à ce moment-là, platine par platine.
+  const SILENCE = 'data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==';
+  function musicSetup() {
+    if (MUS.decks || !audio) return;
+    const out = audio.createGain(), soft = audio.createBiquadFilter();
+    soft.type = 'lowpass'; soft.frequency.value = 18000; out.gain.value = 0;
+    soft.connect(out).connect(audio.destination);
+    MUS.out = out; MUS.soft = soft;
+    MUS.decks = [0, 1].map(() => {
+      const el = new Audio(), g = audio.createGain();
+      el.preload = 'auto'; g.gain.value = 0;
+      audio.createMediaElementSource(el).connect(g).connect(soft);
+      el.src = SILENCE; el.play().catch(() => {});
+      return { el, g, key: '' };
+    });
+  }
+  async function musicPlay(key, fade) {
+    const to = 1 - MUS.cur, d = MUS.decks[to], turn = ++MUS.busy, url = 'son/musique/' + key + '.mp3';
+    const stale = () => turn !== MUS.busy;
+    d.g.gain.cancelScheduledValues(audio.currentTime); d.g.gain.value = 0; d.el.pause();
+    MUS.wait = true;
+    try {
+      try { d.el.src = url; await d.el.play(); }
+      catch (err) {
+        if (stale()) return;
+        if (err && err.name === 'NotAllowedError') throw err;
+        // Lecture directe refusée (serveur sans lecture partielle, Safari) : on prend le fichier entier.
+        const r = await fetch(url);
+        if (!r.ok) throw new Error('introuvable');
+        const b = await r.blob();
+        if (stale()) return;
+        if (d.blob) URL.revokeObjectURL(d.blob);
+        d.blob = URL.createObjectURL(b); d.el.src = d.blob; await d.el.play();
+      }
+      if (stale()) return;
+      const t = audio.currentTime, old = MUS.decks[MUS.cur];
+      d.g.gain.setValueAtTime(0, t); d.g.gain.linearRampToValueAtTime(1, t + fade);
+      old.g.gain.cancelScheduledValues(t); old.g.gain.setValueAtTime(old.g.gain.value, t); old.g.gain.linearRampToValueAtTime(0, t + fade);
+      setTimeout(() => { if (MUS.decks[MUS.cur] !== old) old.el.pause(); }, fade * 1000 + 100);
+      MUS.cur = to; MUS.key = d.key = key; MUS.bad[key] = 0;
+      if (key !== 'victoire' && key !== 'defaite') MUS.last = [key].concat(MUS.last.filter((k) => k !== key)).slice(0, 2);
+      musicLabel();
+    } catch (err) {
+      if (stale()) return;
+      // Pas encore autorisé : le prochain geste réessaiera. Fichier absent : on passe à un autre morceau.
+      if (err && err.name === 'NotAllowedError') { MUS.locked = true; MUS.mood = ''; } else { MUS.bad[key] = (MUS.bad[key] || 0) + 1; MUS.mood = ''; }
+    } finally { if (!stale()) MUS.wait = false; }
+  }
+  function musicStop() { MUS.busy++; MUS.wait = false; MUS.mood = MUS.key = ''; if (MUS.decks) for (const d of MUS.decks) d.el.pause(); musicLabel(); }
+  function musicTick() {
+    if (!MUS.decks || document.hidden) return;
+    const on = OPT.musique > 0;
+    if (!on) { if (MUS.key || MUS.wait) musicStop(); return; }
+    if (audio.state !== 'running' || MUS.locked) return;
+    // La « chaleur » monte vite quand les tiens se battent et retombe en une quinzaine de secondes.
+    if (running && !paused) {
+      let n = 0;
+      for (const u of units) if (u.team === 'blue' && u.alive && time - u.lastShot >= 0 && time - u.lastShot < 3 && ++n > 3) break;
+      const hot = n > 2 || (enemyPhase === 'assaut' && alert && time - alert.t < 5);
+      MUS.heat = hot ? Math.min(1, MUS.heat + 0.34) : Math.max(0, MUS.heat - 0.034);
+    } else if (!running) MUS.heat = 0;
+    if ($('end').hidden) MUS.jingle = false;
+    const t = audio.currentTime;
+    MUS.out.gain.setTargetAtTime(OPT.musique * (running && paused ? 0.6 : 1), t, 0.3);
+    MUS.soft.frequency.setTargetAtTime(running && paused ? 900 : 18000, t, 0.25);
+    if (MUS.wait) return;
+    const d = MUS.decks[MUS.cur], el = d.el, left = MUS.key ? el.duration - el.currentTime : 0;
+    const over = MUS.key && (el.ended || left < 3);
+    if (over && MUS.mood === MUS.key && (MUS.key === 'victoire' || MUS.key === 'defaite')) MUS.jingle = true;
+    const mood = musicMood();
+    if (mood === MUS.mood && !over) {
+      if (el.paused && !el.ended) el.play().catch(() => { MUS.locked = true; });
+      return;
+    }
+    const urgent = mood === 'combat' || mood === 'bete' || mood === 'victoire' || mood === 'defaite';
+    const key = musicPick(mood);
+    if (!key) return;
+    MUS.mood = mood;
+    musicPlay(key, over ? 2.5 : urgent ? 1.6 : 4);
+  }
+  function musicLabel() {
+    $('btnMusique').textContent = 'Musique : ' + (OPT.musique ? OPT.musique === 1 ? 'forte' : 'douce' : 'coupée');
+    const T = MUS.titres[MUS.key];
+    for (const el of document.querySelectorAll('.mus-now')) el.textContent = OPT.musique ? T ? '♪ ' + T[0] + ', ' + T[1] : '' : '';
+  }
+  function musicUnlock() {
+    MUS.locked = false;
+    unlockAudio();
+    if (audio && audio.state !== 'running') audio.resume().catch(() => {});
+    if (OPT.musique) musicSetup();
+  }
+  for (const ev of ['pointerup', 'keydown']) document.addEventListener(ev, musicUnlock, true);
+  document.addEventListener('visibilitychange', () => {
+    if (!MUS.decks) return;
+    if (document.hidden) { for (const d of MUS.decks) d.el.pause(); } else if (audio.state !== 'running') audio.resume().catch(() => {});
+  });
+  $('btnMusique').addEventListener('click', () => { document.querySelector('[data-opt="musique"][data-val="' + (OPT.musique === 0.5 ? 1 : OPT.musique ? 0 : 0.5) + '"]').click(); });
+  musicLabel();
+  setInterval(musicTick, 500);
 
   // ---------- Carte de fin à partager : la partie résumée en une image ----------
   let endCardBlob = null;
@@ -9866,7 +10008,7 @@
     renderCustomTerrain(c, cv.getContext('2d'), k); cv.getContext('2d').getImageData(0, 0, 1, 1);
     return { nom: c.nom, ms: Math.round(performance.now() - t0), mares: c.mares.length, obst: c.obstacles.length, rep: mapReport(c).lines, url: cv.toDataURL('image/jpeg', 0.88) };
   };
-  window.__escarmouche = { report: mapReport, newBattle, get chaos() { return W && W.chaos.phase; }, get vagues() { return [W.vagues || 0, enemyPhase, waveIds.size]; }, dumpMap, generateMap, step(n) { for (let i = 0; i < n && running; i++) update(1 / 20); return time; }, get running() { return running; }, set mode(m) { W.intendant = m; }, get mode() { return intendantMode(); }, get said() { return W.intendantDit; }, get advice() { return advice(); }, recruitMix, attackNow, population, popCap, get carte() { return carte; }, loadMap, D, saveTo, loadFrom, snapshot, finish, get units() { return units; }, get time() { return time; }, get cam() { return cam; },
+  window.__escarmouche = { MUS, get audio() { return audio; }, get chaosState() { return W.chaos; }, report: mapReport, newBattle, get chaos() { return W && W.chaos.phase; }, get vagues() { return [W.vagues || 0, enemyPhase, waveIds.size]; }, dumpMap, generateMap, step(n) { for (let i = 0; i < n && running; i++) update(1 / 20); return time; }, get running() { return running; }, set mode(m) { W.intendant = m; }, get mode() { return intendantMode(); }, get said() { return W.intendantDit; }, get advice() { return advice(); }, recruitMix, attackNow, population, popCap, get carte() { return carte; }, loadMap, D, saveTo, loadFrom, snapshot, finish, get units() { return units; }, get time() { return time; }, get cam() { return cam; },
     get wounded() { return wounded; }, get buildings() { return buildings; }, get nodes() { return nodes; }, get res() { return res; },
     get points() { return points; }, get ideals() { return ideals; }, get reputation() { return reputation; },
     get conflicts() { return [...conflicts.values()]; }, get territories() { return territories; }, get tech() { return tech; },
