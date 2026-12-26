@@ -17,6 +17,23 @@ Jeu de stratégie en temps réel jouable dans le navigateur (téléphone et ordi
 
 ## Derniers changements
 
+### Téléphone : la carte d'abord
+
+- Sur un écran de 360 × 700, la carte occupe environ 77 % de l'écran en jeu (24 % avant) ; en paysage, environ 67 % (2 % avant).
+- Ressources sur une ligne, boutons ronds pour le menu et le miracle, barre de six onglets. Un toucher ouvre un panneau,
+  un second le referme. En paysage, les onglets passent à droite et le panneau s'ouvre à côté.
+- **Appui long** : sélectionne les unités autour du doigt ; en glissant ensuite, on les encadre.
+- Unités choisies : Attaquer, Repli, Garder, Stop sous le pouce. Conseil en une ligne, qu'on peut écarter.
+- Bouton plein écran quand le navigateur l'autorise. Menus en deux colonnes, bouton « Lancer » toujours visible.
+
+### Musique originale « Conte »
+
+- 14 morceaux composés pour le jeu : flûtes, ukulélé, marimba, kalimba, pizzicatos, accordéon, percussions à main.
+  Plusieurs reprennent le même petit thème, celui de l'Escale.
+- C'est le style par défaut ; les 14 morceaux « Médiéval » restent au choix (Confort de jeu).
+- Partitions et rendu : `outils/musique/` (Python, numpy, ffmpeg ; à lancer à côté de clones de VCSL et VSCO-2-CE :
+  `ins.py` prépare les instruments, `pieces.py` joue les morceaux, `harm.py` contrôle l'harmonie).
+
 ### Musique
 
 - **14 morceaux** libres (CC0) dans `son/musique/`, qui suivent la partie : accueil, paix, combat, présage, Dévoreur,

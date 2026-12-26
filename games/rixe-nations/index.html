@@ -383,18 +383,119 @@
     .chr { grid-template-columns: 1fr; min-height: 0; }
     .chr-list { flex-direction: row; overflow-x: auto; max-height: none; }
   }
-  @media (max-width: 420px) { #btnMiracle { top: calc(env(safe-area-inset-top, 0px) + 140px); } }
-  @media (max-width: 420px) {
-    #mini { width: 108px; height: 72px; }
-    #btnMenu { top: calc(env(safe-area-inset-top, 0px) + 96px); }
-    .bar-tabs { gap: 2px; }
-    .bar-tabs [data-tab] { padding: 0 6px; font-size: 12px; }
-    .bar-tabs [data-tab] .ico, .bar-tabs .lbl { display: none; }
-    #topRight { gap: 3px 6px; font-size: 13px; }
-    #topRight .cell { min-width: 44px; }
-    .rules li { grid-template-columns: 1fr; gap: 0; }
-    button { padding: 0 10px; font-size: 13px; }
-  }
+  html:not(.mob) .mob-ico { display: none; }
+  /* ---------- Téléphone : la carte d'abord ----------
+     Un bandeau d'une ligne en haut, une barre d'onglets fine en bas (à droite en paysage),
+     et des panneaux qui ne s'ouvrent que quand on les demande. */
+  html.mob { --haut: calc(env(safe-area-inset-top, 0px) + 28px); --rail: 0px; }
+  html.mob-l { --rail: 54px; }
+  .mob .lbl { display: none; }
+  .mob .rules li { grid-template-columns: 1fr; gap: 0; }
+  .mob #topRight { top: 0; left: 0; right: var(--rail); padding: calc(env(safe-area-inset-top, 0px) + 3px) 8px 3px; display: flex; justify-content: space-between;
+    gap: 4px; font-size: 12px; border-radius: 0; border-width: 0 0 1px; height: 22px; box-sizing: content-box; align-items: center; }
+  .mob #topRight .cell { min-width: 0; gap: 0; white-space: nowrap; }
+  .mob #topRight .cell .ico { width: 14px; height: 14px; margin-right: 2px; }
+  .mob #topRight .cell.opt { display: none; }
+  .mob #topLeft { top: calc(var(--haut) + 6px); left: 6px; padding: 2px; }
+  .mob #mini { width: 92px; height: 50px; }
+  .mob :is(#btnMenu, #btnMiracle, #btnFull) { left: auto; right: calc(var(--rail) + 6px); width: 40px; height: 40px; min-height: 0; padding: 0; display: grid; place-items: center; }
+  .mob :is(#btnMenu, #btnMiracle, #btnFull)[hidden] { display: none; }
+  .mob #btnMenu { top: calc(var(--haut) + 6px); }
+  .mob #btnMenu .ico { margin: 0; }
+  .mob #btnMiracle { top: calc(var(--haut) + 52px); align-content: center; gap: 0; }
+  .mob #btnMiracle img { width: 20px; height: 20px; margin: 0; }
+  .mob #btnMiracle .fv { font-size: 9px; line-height: 1; margin: 0; }
+  .mob #btnFull { position: fixed; top: calc(var(--haut) + 98px); font-size: 18px; }
+  .mob #objective, .mob #intel { left: 110px; right: calc(var(--rail) + 52px); width: fit-content; max-width: none; margin-inline: auto; font-size: 11px; padding: 2px 8px; }
+  .mob #objective { top: calc(var(--haut) + 6px); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; text-align: center; }
+  .mob #objective[hidden] { display: none; }
+  .mob #intel { top: calc(var(--haut) + 42px); width: auto; }
+  .mob #intel[hidden] { display: none; }
+  .mob #intel b { font-size: 11px; }
+  .mob #toast { left: calc(50% - var(--rail) / 2); top: calc(var(--haut) + 66px); bottom: auto !important; font-size: 12px; padding: 4px 10px; max-width: calc(100% - 130px - var(--rail)); }
+  .mob #saga { left: 6px; right: calc(var(--rail) + 6px); width: auto; max-width: none; transform: none; gap: 4px; }
+  .mob #talk { padding: 5px 8px; gap: 8px; width: auto; }
+  .mob #talk img { width: 26px; height: 28px; }
+  .mob #talkWho { font-size: 10px; }
+  .mob #talkTxt { font-size: 12px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .mob #tip:not([hidden]) { display: flex; align-items: center; gap: 6px; padding: 3px 3px 3px 10px; border-left: 3px solid var(--gold); font-size: 12px; pointer-events: auto; }
+  .mob #tip span { flex: 1; min-width: 0; line-height: 1.25; }
+  .mob #tip button { min-height: 36px; font-size: 13px; padding: 0 12px; }
+  .mob #tip .x { border: 0; background: transparent; padding: 0 10px; color: var(--mist); }
+  .mob #bar { padding: 0 0 env(safe-area-inset-bottom, 0px); gap: 0; }
+  .mob .bar-tabs { order: 9; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .mob .bar-tabs [data-tab] { display: grid; justify-items: center; align-content: center; gap: 1px; min-height: 46px; padding: 0; border: 0; border-radius: 0; font-size: 10.5px; font-weight: 500; color: var(--mist); }
+  .mob .bar-tabs [data-tab] .ico { width: 20px; height: 20px; margin: 0; }
+  .mob .bar-tabs [data-tab].on { background: transparent; color: var(--mist); }
+  .mob #bar:not(.folded) .bar-tabs [data-tab].on { background: var(--slate-2); color: var(--gold); box-shadow: inset 0 2px var(--gold); }
+  .mob #btnFold { display: none; }
+  .mob #btnAlert { position: absolute; right: 6px; bottom: calc(100% + 60px); background: var(--slate); }
+  .mob #btnAlert[hidden] { display: none; }
+  .mob #bar.folded > .pane { display: none !important; }
+  .mob .prod .price { white-space: nowrap; font-size: 11px; letter-spacing: -.02em; }
+  .mob .prod .price .ico { margin-right: 1px; }
+  .mob #bar > .pane, .mob #selInfo { padding: 6px 8px; }
+  .mob #bar > .pane:not([hidden]) { max-height: 34vh; overflow-y: auto; overscroll-behavior: contain; }
+  .mob #selInfo { gap: 5px; max-height: 40vh; overflow-y: auto; }
+  .mob #selInfo:empty { display: none; }
+  .mob #selInfo > * { flex: none; }
+  .mob #bar.folded.a-choix #selInfo { display: flex; }
+  .mob #bar.large:not(.folded) #selInfo, .mob .strip-title { display: none; }
+  .mob #selInfo .detail:not(.ask) { font-size: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .mob #selInfo .close { font-size: 0; padding: 0 12px; }
+  .mob #selInfo .close::before { content: '✕'; font-size: 15px; }
+  .mob .vite { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .mob .vite button, .mob #pane-ordres button { min-height: 40px; padding: 0 4px; font-size: 12px; }
+  .mob .vite .ico, .mob #pane-ordres .ico { width: 16px; height: 16px; margin-right: 3px; }
+  .mob #pane-ordres:not([hidden]), .mob #pane-taches:not([hidden]) { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .mob #pane-taches button { min-height: 40px; padding: 0 4px; font-size: 12px; }
+  .mob #pane-ordres button#btnMode, .mob #pane-ordres button { white-space: normal; line-height: 1.15; }
+  .mob .pane2 .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); overflow: visible; }
+  .mob .pane2 .prod span:not(.price) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mob #pane-batir .row > .chip { justify-content: center; }
+  .mob #pane-batir .row { grid-template-columns: repeat(6, 1fr); }
+  .mob #pane-batir .row > .chip { grid-column: span 2; }
+  .mob #pane-batir .row > .prod { grid-column: span 3; }
+  .mob #pane-batir .row > .row-label { display: none; }
+  .mob .diplo { max-width: 260px; font-size: 12px; }
+  .mob .ico { flex: none; }
+  .mob .overlay { padding-inline: 8px; }
+  .mob .card { box-sizing: border-box; width: 100%; padding: 14px 12px; gap: 10px; margin-block: 8px; }
+  .mob .card h1 { font-size: 24px; } .mob .card h2 { font-size: 20px; }
+  .mob .card p { font-size: 14px; }
+  .mob #intro .long { display: none; }
+  .mob .card .tabs button { min-height: 38px; font-size: 13px; }
+  .mob .maps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .mob .map-card { padding: 4px; font-size: 12px; }
+  .mob :is(#intro, #menu, #end) .menu-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mob .menu-list button { padding: 0 6px; font-size: 13px; }
+  .mob :is(#intro, #menu, #end) .menu-list .primary { grid-column: 1 / -1; font-size: 16px; }
+  .mob #intro .menu-list button:not(.primary) small { display: none; }
+  .mob #setup .menu-list { position: sticky; bottom: 0; grid-template-columns: 2fr 1fr; background: var(--slate); padding-block: 8px; z-index: 1; }
+  .mob .card > * { min-width: 0; }
+  .mob .tabs button { flex: 1 0 auto; padding: 0 9px; }
+  .mob .prod[data-act] { display: block; padding: 0 14px; min-height: 42px; font-size: 13px; }
+  .mob #tuto { top: calc(var(--haut) + 6px); left: 6px; right: calc(var(--rail) + 52px); width: auto; transform: none; padding: 6px 8px; }
+  .mob #tuto p { font-size: 12.5px; margin-bottom: 5px; }
+  .mob #tuto .eyebrow { margin: 3px 0 1px; }
+  .mob .tuto-act button { min-height: 32px; font-size: 12px; }
+  .mob #coopBadge { top: calc(var(--haut) + 62px); left: 6px; }
+  /* Paysage : les onglets passent sur le côté, le panneau s'ouvre à côté d'eux. */
+  .mob-l #bar { left: auto; top: 0; border: 0; background: none; padding: 0 env(safe-area-inset-right, 0px) 0 0; display: grid; grid-template-columns: auto 54px; grid-template-rows: auto 1fr; pointer-events: none; }
+  .mob-l #bar > * { pointer-events: auto; }
+  .mob-l .bar-tabs { grid-column: 2; grid-row: 1 / 3; grid-template-columns: 1fr; grid-auto-rows: 1fr; border: 0; border-left: 1px solid var(--line); background: var(--slate); }
+  .mob-l .bar-tabs [data-tab] { min-height: 0; }
+  .mob-l #bar:not(.folded) .bar-tabs [data-tab].on { box-shadow: inset 2px 0 var(--gold); }
+  .mob-l #btnAlert { right: calc(100% - 54px + 60px); bottom: 8px; min-height: 40px; min-width: 130px; }
+  .mob-l #selInfo, .mob-l #bar > .pane { grid-column: 1; width: min(330px, 46vw); box-sizing: border-box; align-self: start; background: color-mix(in srgb, var(--slate) 92%, transparent); border: 1px solid var(--line); border-right: 0; }
+  .mob-l #selInfo { grid-row: 1; max-height: 100vh; max-height: 100dvh; }
+  .mob-l #bar > .pane { grid-row: 2; max-height: calc(100vh - 8px); }
+  .mob-l #bar > .pane:not([hidden]) { max-height: 100%; }
+  .mob-l :is(#btnMiracle) { top: calc(var(--haut) + 50px); }
+  .mob-l #btnFull { top: calc(var(--haut) + 94px); }
+  .mob-l :is(#intro, #menu, #end) .menu-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .mob-l .card { width: min(680px, 100%); }
+  .mob-l .maps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 </style>
 
 <canvas id="map" aria-label="Carte de l'escarmouche"></canvas>
@@ -405,18 +506,19 @@
   <div id="resBar" aria-live="off"></div>
   <span class="cell" title="Population / logement"><img class="ico" src="img/icones/population.svg" alt="Population"><b class="blue"
     id="countBlue">0</b></span>
-  <span class="cell" title="Réputation (idéaux)"><img class="ico" src="img/icones/reputation.svg" alt="Réputation"><b id="repTxt">50</b></span>
-  <span class="cell" title="Âge atteint"><img class="ico" src="img/icones/age.svg" alt="Âge"><b id="ageTxt">I</b></span>
+  <span class="cell opt" title="Réputation (idéaux)"><img class="ico" src="img/icones/reputation.svg" alt="Réputation"><b id="repTxt">50</b></span>
+  <span class="cell opt" title="Âge atteint"><img class="ico" src="img/icones/age.svg" alt="Âge"><b id="ageTxt">I</b></span>
   <span class="cell" title="Temps de jeu"><img class="ico" src="img/icones/temps.svg" alt="Temps"><b id="clock">0:00</b></span>
 </div>
 
-<button id="btnMenu" type="button" class="panel" aria-label="Menu et pause"><img class="ico" src="img/icones/menu.svg" alt="">Menu</button>
+<button id="btnMenu" type="button" class="panel" aria-label="Menu et pause"><img class="ico" src="img/icones/menu.svg" alt=""><span class="lbl">Menu</span></button>
+<button id="btnFull" type="button" class="panel" aria-label="Plein écran" hidden>⛶</button>
 <button id="btnMiracle" type="button" class="panel" aria-label="Miracle de ton dieu"></button>
 
 <div id="bar" class="panel">
   <div id="selInfo">Touche une unité ou un bâtiment</div>
   <div class="bar-tabs" role="tablist" aria-label="Commandes">
-    <button type="button" role="tab" data-tab="ordres" class="on">Ordres</button>
+    <button type="button" role="tab" data-tab="ordres" class="on"><img class="ico mob-ico" src="img/icones/attaque.svg" alt="">Ordres</button>
     <button type="button" role="tab" data-tab="recruter"><img class="ico" src="img/icones/population.svg" alt="">Recruter</button>
     <button type="button" role="tab" data-tab="batir"><img class="ico" src="img/icones/construire.svg" alt="">Bâtir</button>
     <button type="button" role="tab" data-tab="taches"><img class="ico" src="img/icones/explorer.svg" alt="">Tâches</button>
@@ -460,6 +562,7 @@
 <div id="saga">
   <div id="boss" class="panel" hidden><div class="boss-head"><b id="bossName"></b><span id="bossTxt"></span></div><i class="boss-bar"><em id="bossFill"></em></i></div>
   <div id="talk" class="panel" hidden aria-live="polite"><img id="talkImg" alt=""><div><b id="talkWho"></b><span id="talkTxt"></span></div></div>
+  <div id="tip" class="panel" hidden></div>
 </div>
 <div id="objective" class="panel" aria-live="polite"></div>
 <div id="coopBadge" class="panel" hidden></div>
@@ -475,11 +578,11 @@
   <div class="card panel">
     <div class="eyebrow">Stratégie en temps réel</div>
     <h1>Rixe Nations</h1>
-    <p>Tu diriges ta nation au centre de la carte : sept au choix, des <strong>Militaires</strong> aux <strong>Reptiliens</strong>.
+    <p class="long">Tu diriges ta nation au centre de la carte : sept au choix, des <strong>Militaires</strong> aux <strong>Reptiliens</strong>.
       Au nord-est, la nation adverse produit et lance ses vagues. Dans les autres coins, des voisins défendent leur
       territoire : alliés possibles ou ennemis, à toi de voir. Exploite le bois, la pierre, le métal et
       l'eau, organise tes équipes et <strong>détruis le QG adverse</strong>.</p>
-    <p class="lore">Depuis la Fracture, des portails arrachent des peuples à leurs mondes. Sept dieux, les Sept, se disputent leur foi ;
+    <p class="lore long">Depuis la Fracture, des portails arrachent des peuples à leurs mondes. Sept dieux, les Sept, se disputent leur foi ;
       et sous la terre, la Faille attend son heure.</p>
     <div class="menu-list">
       <button id="btnQuick" type="button" class="primary">Partie rapide <small>carte au choix du sort, l'intendant bâtit pour toi</small></button>
@@ -567,7 +670,9 @@
       <li><b>Construire</b><span>sélectionne un soldat du génie, choisis un bâtiment, touche la carte près de ta base puis Valider.</span></li>
       <li><b>Murs</b><span>avec un génie, choisis Mur, touche le début puis la fin. Une porte laisse passer ton camp.</span></li>
       <li><b>Pastilles</b><span>en bas, touche le portrait d'un type pour ne garder que lui dans la sélection.</span></li>
-      <li><b>Glisser</b><span>déplace la vue. Le bouton « Glisser » passe en mode zone pour encadrer des unités.</span></li>
+      <li><b>Glisser</b><span>déplace la vue.</span></li>
+      <li><b>Appui long</b><span>sélectionne tes unités autour du doigt. Continue en glissant pour les encadrer.</span></li>
+      <li><b>Onglets</b><span>un toucher ouvre le panneau, un second le referme. En paysage, ils passent sur le côté.</span></li>
       <li><b>Deux doigts</b><span>pincer pour zoomer. Le bouton Menu met en pause.</span></li>
     </ul>
     <ul class="rules" data-helppane="mouse" hidden>
@@ -1652,27 +1757,43 @@
     VH = cvs.clientHeight || window.innerHeight;
     cvs.width = Math.round(VW * DPR);
     cvs.height = Math.round(VH * DPR);
+    layoutMode();
     measureHud();
     clampCam();
   }
   const toWorld = (sx, sy) => ({ x: cam.x + sx / cam.z, y: cam.y + sy / cam.z });
   // Le panneau du bas et la barre du haut couvrent la carte : la vue peut aller assez loin pour que
   // les bords de la carte apparaissent au-dessus du panneau et sous la barre.
-  let barPx = 0, topPx = 0;
+  // Téléphone : petit écran tactile, ou fenêtre très étroite. En paysage, la barre passe à droite.
+  let barPx = 0, topPx = 0, barW = 0, mob = false;
+  function layoutMode() {
+    const w = window.innerWidth, h = window.innerHeight, was = mob;
+    mob = w < 520 || (h < 520 && matchMedia('(pointer: coarse)').matches);
+    const root = document.documentElement;
+    root.classList.toggle('mob', mob); root.classList.toggle('mob-l', mob && w > h);
+    if (mob && !was) $('bar').classList.add('folded');
+    if (!mob && was) $('bar').classList.remove('folded');
+    $('btnFull').hidden = !mob || !document.fullscreenEnabled;
+  }
   function measureHud() {
     const bar = document.getElementById('bar'), top = document.getElementById('topRight');
-    barPx = bar ? bar.offsetHeight : 0;
+    const side = mob && window.innerWidth > window.innerHeight;
+    barPx = bar && !side ? bar.offsetHeight : 0;
+    barW = bar && side ? bar.offsetWidth : 0;
+    // En paysage, les boutons du haut s'écartent du panneau ouvert.
+    const rail = side ? barW + 'px' : '';
+    if (document.documentElement.style.getPropertyValue('--rail') !== rail) document.documentElement.style.setProperty('--rail', rail);
     topPx = top ? top.offsetTop + top.offsetHeight : 0;
   }
   function clampCam() {
-    const m = 120, vw = VW / cam.z, vh = VH / cam.z, bot = barPx / cam.z, top = topPx / cam.z;
-    cam.x = vw > WORLD_W + 2 * m ? (WORLD_W - vw) / 2 : Math.max(-m, Math.min(WORLD_W + m - vw, cam.x));
+    const m = 120, vw = VW / cam.z, vh = VH / cam.z, side = barW / cam.z, bot = barPx / cam.z, top = topPx / cam.z;
+    cam.x = vw > WORLD_W + 2 * m ? (WORLD_W - vw) / 2 : Math.max(-m, Math.min(WORLD_W + m + side - vw, cam.x));
     cam.y = vh - bot - top > WORLD_H + 2 * m ? (WORLD_H - vh + bot - top) / 2
       : Math.max(-m - top, Math.min(WORLD_H + m + bot - vh, cam.y));
   }
   function centerOn(x, y) {
-    cam.z = Math.max(zMin(), Math.min(ZMAX, Math.min(VW, VH) / 600));
-    cam.x = x - VW / cam.z / 2;
+    cam.z = Math.max(zMin(), Math.min(ZMAX, Math.min(VW, VH) / (mob ? 720 : 600)));
+    cam.x = x - (VW - barW) / cam.z / 2;
     cam.y = y - (VH - barPx + topPx) / cam.z / 2;
     clampCam();
   }
@@ -3737,7 +3858,7 @@
   function raiseAlert(target) {
     if (time - alertClock < 12) return;
     const sx = (target.x - cam.x) * cam.z, sy = (target.y - cam.y) * cam.z;
-    if (sx > 0 && sy > topPx && sx < VW && sy < VH - barPx) return; // déjà à l'écran
+    if (sx > 0 && sy > topPx && sx < VW - barW && sy < VH - barPx) return; // déjà à l'écran
     alertClock = time;
     alert = { x: target.x, y: target.y, t: time };
     toast(target.isBuilding ? 'Ta base est attaquée : ' + target.def.nom : 'Tes unités sont attaquées');
@@ -3999,7 +4120,7 @@
   }
   let adviceNow = null;
   function adviceHtml() {
-    return adviceNow ? '<div class="conseil"><span>' + icoTag('age') + esc(adviceNow.txt) + '</span><button type="button" class="conseil-go gold" data-act="conseil">' + esc(adviceNow.act) + '</button></div>' : '';
+    return adviceNow && !mob ? '<div class="conseil"><span>' + icoTag('age') + esc(adviceNow.txt) + '</span><button type="button" class="conseil-go gold" data-act="conseil">' + esc(adviceNow.act) + '</button></div>' : '';
   }
   // Pendant la trêve, une unité qui entre sur un territoire étranger (non allié) fait demi-tour.
   let truceClock = 0, truceWarned = false;
@@ -4198,7 +4319,8 @@
   // Dialogue et jauge du monstre : empilés au-dessus du panneau ; les messages passent au-dessus.
   function layoutSaga() {
     const st = $('saga'), vis = !$('talk').hidden || !$('boss').hidden;
-    st.style.bottom = (barPx + 8) + 'px';
+    st.style.bottom = (barPx + (mob ? 5 : 8)) + 'px';
+    st.style.right = mob && barW ? barW + 6 + 'px' : '';
     $('toast').style.bottom = vis ? (barPx + st.offsetHeight + 16) + 'px' : '';
   }
 
@@ -4352,7 +4474,7 @@
     const sig = W.dieu + txt + ready;
     if (btn.dataset.sig !== sig) {
       btn.dataset.sig = sig;
-      btn.innerHTML = '<img src="' + G.icon + '" alt="">' + esc(G.miracle.nom) + ' <span class="fv">' + txt + '</span>';
+      btn.innerHTML = '<img src="' + G.icon + '" alt="">' + '<span class="lbl">' + esc(G.miracle.nom) + ' </span><span class="fv">' + txt + '</span>';
       btn.title = G.nom + ', ' + G.titre + ' · ' + G.miracle.texte + ' Coût : ' + SG.ferveur.cout + ' de ferveur.';
       btn.classList.toggle('ready', ready);
     }
@@ -5282,7 +5404,7 @@
   }
   function onScreen(u) {
     const sx = (u.x - cam.x) * cam.z, sy = (u.y - cam.y) * cam.z;
-    return sx > 0 && sy > topPx && sx < VW && sy < VH - barPx;
+    return sx > 0 && sy > topPx && sx < VW - barW && sy < VH - barPx;
   }
   let lastTap = { id: 0, t: 0 };
   function tap(sx, sy, opts) {
@@ -5531,6 +5653,15 @@
     const mouse = e.pointerType === 'mouse';
     gesture = { kind: 'press', mouse, button: e.button, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY,
       cam0: { x: cam.x, y: cam.y }, add: e.shiftKey, moved: false };
+    // Appui long au doigt : on encadre des unités sans changer de mode.
+    const g = gesture;
+    if (!mouse && !placing && !picking) setTimeout(() => {
+      if (gesture !== g || g.moved || g.kind !== 'press') return;
+      g.hold = true;
+      if (navigator.vibrate) { try { navigator.vibrate(18); } catch (err) { /* refusé */ } }
+      const w = toWorld(g.x0, g.y0);
+      markers.push({ x: w.x, y: w.y, t: 0, kind: 'slot', life: 0.6 });
+    }, 380);
   });
   cvs.addEventListener('pointermove', (e) => {
     if (!pointers.has(e.pointerId)) return;
@@ -5551,7 +5682,7 @@
     if (!gesture.moved && Math.hypot(gesture.x - gesture.x0, gesture.y - gesture.y0) > 8) {
       gesture.moved = true;
       if (gesture.mouse) gesture.kind = gesture.button === 1 ? 'pan' : gesture.button === 0 ? 'box' : 'none';
-      else gesture.kind = dragMode === 'box' ? 'box' : 'pan';
+      else gesture.kind = dragMode === 'box' || gesture.hold ? 'box' : 'pan';
     }
     if (gesture.kind === 'pan') {
       cam.x = gesture.cam0.x - (gesture.x - gesture.x0) / cam.z;
@@ -5564,7 +5695,10 @@
     pointers.delete(e.pointerId);
     if (!gesture) return;
     if (gesture.kind === 'pinch') { if (pointers.size === 0) gesture = null; return; }
-    if (gesture.kind === 'press' && e.type === 'pointerup') {
+    if (gesture.kind === 'press' && gesture.hold && e.type === 'pointerup') {
+      // Appui long sans glisser : tes unités autour du doigt.
+      boxSelect(toWorld(gesture.x0 - 70, gesture.y0 - 70), toWorld(gesture.x0 + 70, gesture.y0 + 70), false);
+    } else if (gesture.kind === 'press' && e.type === 'pointerup') {
       tap(gesture.x0, gesture.y0, { touch: !gesture.mouse, add: gesture.add, command: gesture.mouse && gesture.button === 2, chain: gesture.add });
     } else if (gesture.kind === 'box') {
       boxSelect(toWorld(gesture.x0, gesture.y0), toWorld(gesture.x, gesture.y), gesture.add);
@@ -5660,7 +5794,7 @@
   function centerOnList(list) {
     if (!list.length) return;
     const cx = list.reduce((a, u) => a + u.x, 0) / list.length, cy = list.reduce((a, u) => a + u.y, 0) / list.length;
-    cam.x = cx - VW / cam.z / 2; cam.y = cy - (VH - barPx + topPx) / cam.z / 2; clampCam();
+    cam.x = cx - (VW - barW) / cam.z / 2; cam.y = cy - (VH - barPx + topPx) / cam.z / 2; clampCam();
   }
   $('btnIdle').addEventListener('click', () => {
     const list = army().filter(isIdle);
@@ -5745,7 +5879,10 @@
     updateHud();
   }
   for (const b of document.querySelectorAll('[data-tab]')) b.addEventListener('click', () => {
-    if ($('bar').classList.contains('folded')) toggleFold();
+    const shut = $('bar').classList.contains('folded');
+    // Téléphone : un second toucher sur l'onglet ouvert referme le panneau.
+    if (mob && !shut && paneTab === b.dataset.tab) { toggleFold(); return; }
+    if (shut) toggleFold();
     showPane(b.dataset.tab);
   });
   function toggleFold() {
@@ -6154,9 +6291,34 @@
     '<img class="ico" src="img/icones/' + D.RESSOURCES[k].icone + '.svg" alt="' + esc(D.RESSOURCES[k].nom) + '">' +
     '<b id="res-' + k + '" style="color:' + D.RESSOURCES[k].couleur + '">0</b></span>').join('');
   let lastIntel = '';
+  // Téléphone : la fiche s'affiche quand on choisit quelque chose ; le panneau ouvert lui laisse la place.
+  let mobKey = '', tipOff = {}, tipSig = '';
+  function mobHud() {
+    const bar = $('bar'), key = placing ? 'p' : picking ? 'k' : selBuilding ? 'b' + selBuilding.id : selected.size ? 'u' + selected.size + [...selected][0] : '';
+    bar.classList.toggle('a-choix', !!key);
+    bar.classList.toggle('large', ['recruter', 'batir', 'diplo'].includes(paneTab));
+    if (mob && key && key !== mobKey && !bar.classList.contains('folded')) toggleFold();
+    mobKey = key;
+    const show = mob && adviceNow && !key && $('talk').hidden && bar.classList.contains('folded') && !(tipOff[adviceNow.id] > time) && !TUTO.on;
+    const sig = show ? adviceNow.id + adviceNow.txt : '';
+    if (sig !== tipSig) {
+      tipSig = sig; $('tip').hidden = !show;
+      if (show) $('tip').innerHTML = '<span>' + esc(adviceNow.txt) + '</span><button type="button" class="gold" data-tip="1">' + esc(adviceNow.act) + '</button><button type="button" class="x" data-tip="0" aria-label="Plus tard">✕</button>';
+    }
+  }
+  $('tip').addEventListener('click', (e) => {
+    const el = e.target.closest('[data-tip]');
+    if (!el || !adviceNow) return;
+    if (el.dataset.tip === '1') { const c = advice(); if (c) c.fn(); } else tipOff[adviceNow.id] = time + 90;
+    updateHud();
+  });
+  $('btnFull').addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    else document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => { $('btnFull').hidden = true; toast('Plein écran refusé par cette application'); });
+  });
   function updateHud() {
-    for (const k of RES_KEYS) $('res-' + k).textContent = Math.floor(res.blue[k]);
-    $('countBlue').textContent = population('blue') + ' / ' + popCap('blue');
+    for (const k of RES_KEYS) { const v = Math.floor(res.blue[k]); $('res-' + k).textContent = mob && v > 9999 ? Math.floor(v / 1000) + 'k' : v; }
+    $('countBlue').textContent = population('blue') + (mob ? '/' : ' / ') + popCap('blue');
     $('clock').textContent = fmtTime(time);
     $('ageTxt').textContent = ['I', 'II', 'III'][ageOf('blue') - 1];
     $('repTxt').textContent = Math.round(reputation);
@@ -6204,6 +6366,7 @@
       box.innerHTML = panelHtml();
     }
     refreshPanel(box);
+    mobHud();
     measureHud();
     miracleHud();
     bossHud();
@@ -6219,7 +6382,7 @@
   }
   function objectiveText() {
     const S = SCN();
-    if (inTruce()) return '<b>Trêve</b> encore ' + fmtTime(truceEnd - time) + ' · bâtis et prépare-toi';
+    if (inTruce()) return '<b>Trêve</b> ' + (mob ? '' : 'encore ') + fmtTime(truceEnd - time) + (mob ? '' : ' · bâtis et prépare-toi');
     if (scenarioKey === 'survie') return '<b>Tiens</b> encore ' + fmtTime(Math.max(0, S.duree - time));
     if (scenarioKey === 'domination') {
       const n = points.filter((q) => q.owner === 'blue').length;
@@ -6424,6 +6587,8 @@
         'class="chip drop" data-drop="' + k + '" title="Retirer de la sélection : ' + esc(D.UNITES[k].nom) + '">×</button>' : '') + '</span>';
     }
     html += CLOSE + '</div>';
+    if (mob && sel.some((u) => !isWorker(u))) html += '<div class="vite"><button type="button" class="gold" data-vite="attaque">' + icoTag('attaque') + 'Attaquer</button><button type="button" data-vite="repli">' + icoTag('repli') +
+      'Repli</button><button type="button" data-vite="garde">' + icoTag('defendre') + 'Garder</button><button type="button" data-vite="stop">' + icoTag('aucune') + 'Stop</button></div>';
     if (keysSel.length === 1) {
       const u = sel[0], d = u.def, A = d.attaque;
       const hp = sel.length === 1 ? Math.ceil(u.hp) + ' / ' + Math.round(pvMax(u)) : Math.round(pvMax(u));
@@ -6453,7 +6618,7 @@
     if (sel.length > 1 && graded) bits.push('<b style="color:var(--gold)">▲</b> ' + graded + ' gradé' + (graded > 1 ? 's' : ''));
     if (bits.length) html += '<div class="detail">' + bits.join(' · ') + '</div>';
     const builder = sel.find((u) => cap(u, 'construction'));
-    if (builder) {
+    if (builder && !(mob && sel.some((u) => !isWorker(u)))) {
       html += '<div class="row"><span class="row-label">Construire</span>' +
         cap(builder, 'construction').batiments.map((k) => prodButton('data-build', k, D.BATIMENTS[k])).join('') + '</div>';
     }
@@ -6504,6 +6669,11 @@
     const el = e.target.closest('button');
     if (!el || el.disabled) return;
     if (el.dataset.act === 'clear') { picking = null; placing = null; selectOnly([]); return; }
+    if (el.dataset.vite) {
+      const k = el.dataset.vite;
+      if (k === 'attaque') attackNow(); else if (k === 'garde') document.querySelector('[data-task="garde"]').click(); else $(k === 'repli' ? 'btnBack' : 'btnStop').click();
+      return;
+    }
     if (el.dataset.act === 'conseil') { const c = advice(); if (c) c.fn(); lastSelSig = ''; updateHud(); return; }
     if (el.dataset.act === 'ralliement') { picking = { type: 'ralliement' }; lastSelSig = ''; updateHud(); return; }
     if (el.dataset.pick) {
@@ -8161,7 +8331,7 @@
   const PAL_CVD = { blue: '#56b4e9', red: '#e69f00', royaume: '#cc79a7', abysses: '#2fbf8f', mecanique: '#d9d9d9',
     syndicat: '#f0e442', passepartout: '#d55e00' };
   // En mode « économie de données », la musique (1 à 2 Mo par morceau) attend qu'on la demande.
-  const OPT = { texte: 1, daltonien: false, calme: reduceMotion, musique: navigator.connection && navigator.connection.saveData ? 0 : 0.5 };
+  const OPT = { texte: 1, daltonien: false, calme: reduceMotion, airs: 'conte', musique: navigator.connection && navigator.connection.saveData ? 0 : 0.5 };
   try {
     const o = JSON.parse(localStorage.getItem(OPT_KEY) || 'null');
     if (o && typeof o === 'object') {
@@ -8169,10 +8339,12 @@
       OPT.daltonien = !!o.daltonien;
       if (typeof o.calme === 'boolean') OPT.calme = o.calme;
       if ([0, 0.5, 1].includes(o.musique)) OPT.musique = o.musique;
+      if (o.airs === 'medieval') OPT.airs = 'medieval';
     }
   } catch (err) { /* stockage indisponible */ }
   const OPT_ROWS = [
     { k: 'musique', titre: 'Musique', v: [[0, 'Coupée'], [0.5, 'Douce'], [1, 'Forte']] },
+    { k: 'airs', titre: 'Style de musique', v: [['conte', 'Conte'], ['medieval', 'Médiéval']] },
     { k: 'texte', titre: 'Taille du texte', v: [[1, 'Normale'], [1.15, 'Grande'], [1.3, 'Très grande']] },
     { k: 'daltonien', titre: 'Couleurs', v: [[false, 'Standard'], [true, 'Daltonisme']] },
     { k: 'calme', titre: 'Animations', v: [[false, 'Normales'], [true, 'Réduites']] },
@@ -8198,7 +8370,8 @@
     const el = e.target.closest('[data-opt]');
     if (!el) return;
     const k = el.dataset.opt, raw = el.dataset.val;
-    OPT[k] = raw === 'true' ? true : raw === 'false' ? false : +raw;
+    OPT[k] = raw === 'true' ? true : raw === 'false' ? false : Number.isNaN(+raw) ? raw : +raw;
+    if (k === 'airs') { MUS.last = []; MUS.bad = {}; musicStop(); }
     try { localStorage.setItem(OPT_KEY, JSON.stringify(OPT)); } catch (err) { /* stockage indisponible */ }
     applyOptions(); musicLabel();
     lastSelSig = ''; lastDiploSig = '';
@@ -8211,16 +8384,28 @@
   // et l'ancien morceau continue tant que le suivant n'est pas prêt (réseau lent).
   const MUS = {
     decks: null, cur: 0, key: '', mood: '', since: 0, heat: 0, last: [], jingle: false, busy: 0, bad: {},
-    titres: {
-      barde: ['The Bard\'s Tale', 'RandomMind'], moisson: ['Harvest Season', 'RandomMind'], exploration: ['Exploration', 'RandomMind'],
-      auberge: ['The Old Tower Inn', 'RandomMind'], lune: ['Rising Moon', 'RandomMind'], complainte: ['Lament for a Warrior\'s Soul', 'RandomMind'],
-      desert: ['Negev Desert', 'Dizzy Crow'], 'combat-desert': ['Negev Fight', 'Dizzy Crow'], combat: ['Battle', 'RandomMind'],
-      poursuite: ['Determined Pursuit', 'Emma_MA'], presage: ['Sinister Boss Appears', 'cynicmusic'], devoreur: ['Epic Endgame Cinematic', 'cynicmusic'],
-      victoire: ['Victory Theme', 'RandomMind'], defaite: ['Defeat Theme', 'RandomMind'],
+    // Deux styles au choix. « Conte » : musique originale du jeu, tous les morceaux partagent le petit thème de l'Escale
+    // (partitions dans outils/musique). « Médiéval » : morceaux libres d'OpenGameArt.
+    styles: {
+      conte: {
+        dir: 'son/conte/', auteur: 'musique originale',
+        titres: { conteur: 'Le Conteur', sentier: 'Le Sentier des graines', chaudron: 'Le Chaudron qui chante', lucioles: 'Lucioles', flocons: 'Flocons têtus', mirages: 'Marchands de mirages',
+          rouages: 'Rouages', rixe: 'Rixe !', bousculade: 'Bousculade', sable: 'Tempête de sable', grondement: 'La Porte gronde', devoreur: 'Le Dévoreur', victoire: 'Tournée générale', defaite: 'On reviendra' },
+        accueil: ['conteur'], combat: ['rixe', 'bousculade'], sable: ['sable', 'rixe', 'bousculade'], presage: ['grondement'], bete: ['devoreur'], victoire: ['victoire'], defaite: ['defaite'],
+        paix: { prairie: ['sentier', 'chaudron', 'conteur'], automne: ['chaudron', 'sentier', 'lucioles'], marais: ['lucioles', 'chaudron', 'conteur'], neige: ['flocons', 'lucioles', 'chaudron'],
+          casse: ['rouages', 'chaudron', 'lucioles'], cendres: ['rouages', 'lucioles'], steppe: ['mirages', 'sentier', 'conteur'] },
+      },
+      medieval: {
+        dir: 'son/musique/',
+        titres: { barde: 'The Bard\'s Tale, RandomMind', moisson: 'Harvest Season, RandomMind', exploration: 'Exploration, RandomMind', auberge: 'The Old Tower Inn, RandomMind', lune: 'Rising Moon, RandomMind',
+          complainte: 'Lament for a Warrior\'s Soul, RandomMind', desert: 'Negev Desert, Dizzy Crow', 'combat-desert': 'Negev Fight, Dizzy Crow', combat: 'Battle, RandomMind', poursuite: 'Determined Pursuit, Emma_MA',
+          presage: 'Sinister Boss Appears, cynicmusic', devoreur: 'Epic Endgame Cinematic, cynicmusic', victoire: 'Victory Theme, RandomMind', defaite: 'Defeat Theme, RandomMind' },
+        accueil: ['barde'], combat: ['combat', 'poursuite'], sable: ['combat-desert', 'combat', 'poursuite'], presage: ['presage'], bete: ['devoreur'], victoire: ['victoire'], defaite: ['defaite'],
+        paix: { prairie: ['moisson', 'exploration', 'auberge'], automne: ['auberge', 'lune', 'moisson'], marais: ['lune', 'exploration'],
+          neige: ['complainte', 'lune', 'exploration'], casse: ['complainte', 'exploration'], cendres: ['complainte', 'lune'], steppe: ['desert', 'exploration', 'desert', 'lune'] },
+      },
     },
-    // Chaque terre a ses airs de paix.
-    paix: { prairie: ['moisson', 'exploration', 'auberge'], automne: ['auberge', 'lune', 'moisson'], marais: ['lune', 'exploration'],
-      neige: ['complainte', 'lune', 'exploration'], casse: ['complainte', 'exploration'], cendres: ['complainte', 'lune'], steppe: ['desert', 'exploration', 'desert', 'lune'] },
+    get set() { return this.styles[OPT.airs] || this.styles.conte; },
   };
   function musicMood() {
     if (!running) return !$('end').hidden && !MUS.jingle ? (lastEnd.won ? 'victoire' : 'defaite') : 'accueil';
@@ -8230,11 +8415,9 @@
     return C && C.phase === 'presage' ? 'presage' : 'paix';
   }
   function musicPool(mood) {
-    if (mood === 'accueil') return ['barde'];
-    if (mood === 'combat') return carte.style === 'steppe' ? ['combat-desert', 'combat', 'poursuite'] : ['combat', 'poursuite'];
-    if (mood === 'bete') return ['devoreur'];
-    if (mood === 'paix') return MUS.paix[carte.style] || MUS.paix.prairie;
-    return [mood];
+    const S = MUS.set;
+    if (mood === 'paix') return S.paix[carte.style] || S.paix.prairie;
+    return mood === 'combat' && carte.style === 'steppe' ? S.sable : S[mood];
   }
   function musicPick(mood) {
     const all = musicPool(mood).filter((k) => !(MUS.bad[k] > 1)), fresh = all.filter((k) => !MUS.last.includes(k));
@@ -8258,7 +8441,7 @@
     });
   }
   async function musicPlay(key, fade) {
-    const to = 1 - MUS.cur, d = MUS.decks[to], turn = ++MUS.busy, url = 'son/musique/' + key + '.mp3';
+    const to = 1 - MUS.cur, d = MUS.decks[to], turn = ++MUS.busy, url = MUS.set.dir + key + '.mp3';
     const stale = () => turn !== MUS.busy;
     d.g.gain.cancelScheduledValues(audio.currentTime); d.g.gain.value = 0; d.el.pause();
     MUS.wait = true;
@@ -8323,8 +8506,8 @@
   }
   function musicLabel() {
     $('btnMusique').textContent = 'Musique : ' + (OPT.musique ? OPT.musique === 1 ? 'forte' : 'douce' : 'coupée');
-    const T = MUS.titres[MUS.key];
-    for (const el of document.querySelectorAll('.mus-now')) el.textContent = OPT.musique ? T ? '♪ ' + T[0] + ', ' + T[1] : '' : '';
+    const S = MUS.set, T = S.titres[MUS.key];
+    for (const el of document.querySelectorAll('.mus-now')) el.textContent = OPT.musique ? T ? '♪ ' + T + (S.auteur ? ', ' + S.auteur : '') : '' : '';
   }
   function musicUnlock() {
     MUS.locked = false;
@@ -10008,7 +10191,7 @@
     renderCustomTerrain(c, cv.getContext('2d'), k); cv.getContext('2d').getImageData(0, 0, 1, 1);
     return { nom: c.nom, ms: Math.round(performance.now() - t0), mares: c.mares.length, obst: c.obstacles.length, rep: mapReport(c).lines, url: cv.toDataURL('image/jpeg', 0.88) };
   };
-  window.__escarmouche = { MUS, get audio() { return audio; }, get chaosState() { return W.chaos; }, report: mapReport, newBattle, get chaos() { return W && W.chaos.phase; }, get vagues() { return [W.vagues || 0, enemyPhase, waveIds.size]; }, dumpMap, generateMap, step(n) { for (let i = 0; i < n && running; i++) update(1 / 20); return time; }, get running() { return running; }, set mode(m) { W.intendant = m; }, get mode() { return intendantMode(); }, get said() { return W.intendantDit; }, get advice() { return advice(); }, recruitMix, attackNow, population, popCap, get carte() { return carte; }, loadMap, D, saveTo, loadFrom, snapshot, finish, get units() { return units; }, get time() { return time; }, get cam() { return cam; },
+  window.__escarmouche = { get selCount() { return selected.size; }, MUS, get audio() { return audio; }, get chaosState() { return W.chaos; }, report: mapReport, newBattle, get chaos() { return W && W.chaos.phase; }, get vagues() { return [W.vagues || 0, enemyPhase, waveIds.size]; }, dumpMap, generateMap, step(n) { for (let i = 0; i < n && running; i++) update(1 / 20); return time; }, get running() { return running; }, set mode(m) { W.intendant = m; }, get mode() { return intendantMode(); }, get said() { return W.intendantDit; }, get advice() { return advice(); }, recruitMix, attackNow, population, popCap, get carte() { return carte; }, loadMap, D, saveTo, loadFrom, snapshot, finish, get units() { return units; }, get time() { return time; }, get cam() { return cam; },
     get wounded() { return wounded; }, get buildings() { return buildings; }, get nodes() { return nodes; }, get res() { return res; },
     get points() { return points; }, get ideals() { return ideals; }, get reputation() { return reputation; },
     get conflicts() { return [...conflicts.values()]; }, get territories() { return territories; }, get tech() { return tech; },

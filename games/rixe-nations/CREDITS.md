@@ -20,7 +20,13 @@ reprise, car les cartes libres trouvées (0 A.D., OpenRA) sont sous GPL ou sans 
 Le crédit n'est pas exigé par la licence CC0 ; il est donné par courtoisie et pour garder la trace des sources.
 Toutes les autres images du jeu appartiennent au projet.
 
-## Musique (`son/musique/`)
+## Musique « Conte » (`son/conte/`)
+
+Compositions originales du projet, écrites sous forme de partitions par Claude (IA) et jouées par des instruments échantillonnés libres :
+VCSL et VSCO 2 Community Edition (Versilian Studios, CC0 1.0), ukulélé de Simone Piervergili (NeoSoundFonts, CC0 1.0).
+Aucun morceau d'un autre jeu n'est repris ni imité note pour note.
+
+## Musique « Médiéval » (`son/musique/`)
 
 Morceaux d'OpenGameArt placés sous CC0 1.0 par leurs auteurs, pris via les miroirs github.com/zuujis-cc0.
 Modifications : silences coupés aux extrémités, volume égalisé (−19 LUFS), conversion en MP3 à 88 kbit/s.
