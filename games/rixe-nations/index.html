@@ -246,6 +246,28 @@
   .crew button + button { border-left: 0; }
   .crew b, .chip b { color: var(--gold); }
   .menu-list { display: grid; gap: 8px; }
+  /* Arène */
+  .arene :is(#topLeft, #topRight, #bar, #saga, #objective, #intel, #btnMenu, #btnMiracle, #toast, #coopBadge, #tuto, #btnFull) { display: none !important; }
+  .ar-idees { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ar-idees button { min-height: 38px; padding: 0 12px; font-size: 13px; }
+  #arCamps { display: grid; gap: 10px; }
+  #arCamps fieldset { border: 1px solid var(--line, rgba(255,255,255,.16)); border-left: 4px solid #4a9de0; border-radius: 8px; margin: 0; padding: 8px 10px; display: grid; gap: 8px; min-width: 0; }
+  #arCamps fieldset + fieldset { border-left-color: #e0603f; }
+  #arCamps legend { font-weight: 700; padding: 0 6px; } #arCamps legend small { font-weight: 400; opacity: .75; }
+  .ar-l { display: flex; gap: 8px; align-items: center; } .ar-l img { width: 46px; height: 52px; object-fit: contain; flex: none; }
+  .ar-l div { flex: 1; min-width: 0; display: grid; gap: 4px; }
+  .ar-l :is(select, input) { min-height: 38px; width: 100%; min-width: 0; font: inherit; font-size: 14px; color: inherit; background: var(--slate-2, #26323a); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; padding: 0 6px; }
+  .ar-l input { width: 68px; flex: none; font-size: 18px; font-weight: 700; text-align: center; min-height: 46px; } .ar-l button { flex: none; width: 40px; min-height: 40px; padding: 0; }
+  .ar-pari { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; } .ar-pari button { min-height: 52px; height: auto; padding: 6px 10px; white-space: normal; line-height: 1.2; font-size: 14px; }
+  .ar-pari .primary:first-child { background: #4a9de0; border-color: #4a9de0; color: #08131c; } .ar-pari .primary:last-child { background: #e0603f; border-color: #e0603f; color: #1a0803; }
+  #arLien { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 8px; color: inherit; background: var(--slate-2, #26323a); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; }
+  #areneHud { position: fixed; inset: 0; pointer-events: none; z-index: 4; display: flex; flex-direction: column; justify-content: space-between; padding: calc(env(safe-area-inset-top, 0px) + 10px) 10px calc(env(safe-area-inset-bottom, 0px) + 12px); }
+  #areneHud[hidden] { display: none; }
+  #arScore { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  #arScore div { flex: 1 1 90px; max-width: 300px; background: rgba(12,18,23,.82); border-radius: 8px; padding: 6px 10px; display: grid; grid-template-columns: auto 1fr; gap: 0 8px; align-items: center; font-size: 13px; line-height: 1.15; }
+  #arScore b { font-size: 26px; color: var(--c); font-variant-numeric: tabular-nums; } #arScore i { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--c); transform-origin: left; transition: transform .2s; margin-top: 4px; }
+  #arScore .mort { opacity: .45; }
+  .ar-cmd { display: flex; gap: 8px; justify-content: center; } .ar-cmd button { pointer-events: auto; min-height: 46px; padding: 0 20px; background: rgba(12,18,23,.88); }
   .slots { display: grid; gap: 8px; }
   .slot { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
   .slot > div { flex: 1; min-width: 0; font-size: 14px; }
@@ -587,6 +609,7 @@
     <div class="menu-list">
       <button id="btnQuick" type="button" class="primary">Partie rapide <small>carte au choix du sort, l'intendant bâtit pour toi</small></button>
       <button id="btnPlay" type="button">Choisir ma partie</button>
+      <button id="btnArene" type="button">Arène <small>100 chevaliers contre un monstre ? Parie, regarde, défie un ami</small></button>
       <button id="btnTuto" type="button">Apprendre à jouer <small>5 min avec le Chroniqueur</small></button>
       <button id="btnLoad" type="button">Charger une partie</button>
       <button id="btnHelp" type="button">Comment jouer</button>
@@ -898,6 +921,44 @@
   </div>
 </div>
 
+<div id="arene" class="overlay" hidden>
+  <div class="card panel">
+    <div class="eyebrow">Bataille rangée</div>
+    <h2>L'Arène</h2>
+    <p>Compose deux armées, parie sur l'une d'elles et regarde. Le combat est joué pour de vrai : personne ne connaît la fin.</p>
+    <div class="ar-idees" id="arIdees" role="group" aria-label="Idées de batailles"></div>
+    <div id="arCamps"></div>
+    <button id="arEgal" type="button">Égaliser la valeur des deux camps</button>
+    <h3 class="sec">Terrain</h3>
+    <div class="ar-idees" id="arSol" role="group" aria-label="Terrain"></div>
+    <h3 class="sec">Qui va gagner ? Ton pari lance le combat</h3>
+    <div class="ar-pari" id="arPari" role="group" aria-label="Ton pari"></div>
+    <details class="confort-box"><summary>J'ai reçu un défi</summary><div class="ar-l"><input id="arRecu" type="text" autocomplete="off" aria-label="Lien ou code du défi" placeholder="Colle le lien ou le code" style="flex:1;width:auto;font-size:15px;text-align:left"><button id="arOuvrir" type="button" style="width:auto;padding:0 14px">Ouvrir</button></div><p id="arRecuTxt" role="status"></p></details>
+    <div class="menu-list"><button type="button" onclick="document.getElementById('arene').hidden=true;document.getElementById('intro').hidden=false">Retour</button></div>
+  </div>
+</div>
+
+<div id="areneHud" hidden>
+  <div id="arScore"></div>
+  <div class="ar-cmd"><button id="arVite" type="button">Accélérer</button><button id="arQuitter" type="button">Quitter</button></div>
+</div>
+
+<div id="areneFin" class="overlay" hidden>
+  <div class="card panel">
+    <div class="eyebrow">L'Arène</div>
+    <h2 id="arFinTitre">Pari gagné !</h2>
+    <p id="arFinTxt"></p>
+    <div class="menu-list">
+      <button id="arDefi" type="button" class="primary">Défier un ami avec cette bataille</button>
+      <p id="arCopie" role="status"></p>
+      <textarea id="arLien" rows="3" readonly hidden aria-label="Texte du défi"></textarea>
+      <button id="arRevanche" type="button">Revanche : la même bataille</button>
+      <button id="arChanger" type="button">Changer les armées</button>
+      <button id="arAccueil" type="button">Menu principal</button>
+    </div>
+  </div>
+</div>
+
 <div id="end" class="overlay" hidden>
   <div class="card panel">
     <div class="eyebrow" id="endEyebrow">Fin de partie</div>
@@ -908,8 +969,6 @@
       <div><span>Ennemis tués</span><strong id="endKills" class="red">0</strong></div>
     </div>
     <p id="endSaga" class="lore"></p>
-    <p class="ask">Dis-moi dans la conversation ce que tu as ressenti : les équipes et les tâches sont-elles
-      pratiques ? L'économie à cinq ressources est-elle claire ?</p>
     <div id="endCard" hidden><img id="endCardImg" alt="">
       <div class="tabs"><button id="btnCardSave" type="button">Enregistrer l'image</button><button id="btnCardShare" type="button" hidden>Partager</button></div></div>
     <div class="menu-list">
@@ -1400,7 +1459,7 @@
   const struck = new Map();
   function noteAggression(att, target) {
     const a = att.team, d = target.team;
-    if (a === d || a === 'chaos' || d === 'chaos') return;
+    if (ARENE || a === d || a === 'chaos' || d === 'chaos') return;
     const retaliation = time - (struck.get(d + '>' + a) ?? -99) < 15;
     struck.set(a + '>' + d, time);
     if (conflicts.has(pairKey(a, d))) return;
@@ -1818,14 +1877,18 @@
   // La Bête (équipe « chaos ») est l'ennemie de tous, même pendant une trêve ; les membres d'une union ne se battent pas.
   const isNeighbour = (t) => t !== 'blue' && t !== 'red' && t !== 'chaos';
   let W = null;
+  // Bataille d'arène en cours (voir « Arène ») : tous les camps y sont ennemis, sans brouillard, sans base ni économie.
+  let ARENE = null;
+  // Adresse publique du jeu, pour les défis envoyés depuis une page intégrée (vide : le défi part avec son code).
+  const LIEN_PUBLIC = '';
   const unionSet = new Set();
-  const hostile = (t1, t2) => t1 !== t2 && (t1 === 'chaos' || t2 === 'chaos' || (time >= truceEnd && !(isNeighbour(t1) && isNeighbour(t2)) &&
+  const hostile = (t1, t2) => t1 !== t2 && (ARENE || t1 === 'chaos' || t2 === 'chaos' || (time >= truceEnd && !(isNeighbour(t1) && isNeighbour(t2)) &&
     !(unionSet.has(t1) && unionSet.has(t2)) && !((t1 === 'blue' && allyOfBlue(t2)) || (t2 === 'blue' && allyOfBlue(t1)))));
   const isEnemy = (a, b) => hostile(a.team, b.team);
   // Pour le joueur, une unité adverse doit aussi être dans le champ de vision (brouillard de guerre).
   // Un adversaire qui tire sur le joueur se révèle 3 s, même hors du champ de vision.
   const visibleTo = (u, viewerTeam) => u.team === viewerTeam || (viewerTeam === 'blue' && allyOfBlue(u.team)) ||
-    (!u.hidden && (viewerTeam !== 'blue' || u.team === 'chaos' || u.seen !== false || time < (u.revealUntil || 0)));
+    (!u.hidden && (ARENE || viewerTeam !== 'blue' || u.team === 'chaos' || u.seen !== false || time < (u.revealUntil || 0)));
   const shown = (b) => b.team === 'blue' || b.discovered;
   // Production : une clé d'unité, ou « escouade:<faction> » pour l'escouade de secours (3 membres).
   const prodDef = (key) => key.startsWith('escouade:') ? D.ESCOUADES[key.slice(9)] : D.UNITES[key];
@@ -1853,10 +1916,13 @@
 
   function nearestEnemy(u, radius) {
     // Gardien : tout ennemi proche (front, tireurs, artillerie) l'attaque en priorité.
+    let garde = null, gd = Infinity;
     for (const g of guardians) {
-      if (g.alive && isEnemy(u, g) && dist(u, g) < cap(g, 'gardien').rayon + (u.def.attaque ? u.def.attaque.portee : 0) &&
-        visibleTo(g, u.team)) return g;
+      const d = dist(u, g);
+      if (g.alive && d < gd && isEnemy(u, g) && d < cap(g, 'gardien').rayon + (u.def.attaque ? u.def.attaque.portee : 0) &&
+        visibleTo(g, u.team)) { garde = g; gd = d; }
     }
+    if (garde) return garde;
     // Provocation : un ennemi qui provoque, à portée de son cri, est attaqué en priorité par le front.
     if (u.def.role === 'front') {
       for (const o of units) {
@@ -2211,6 +2277,7 @@
     finalDeath(u);
   }
   function finalDeath(u) {
+    if (journalSons) journalSons.push([time, 2, 0, u.def.pv > 400 ? 'chute' : 'mort', 0.05]);
     if (hasTag(u, 'vehicule')) explosion(u.x, u.y - 10, 26, '#ffb347');
     corpses.push({ x: u.x, y: u.y, key: u.key, team: u.team, dir: u.dir < 0 ? -1 : 1, t: 0,
       vehicle: hasTag(u, 'vehicule'), heavy: u.def.armure === 'lourd' });
@@ -5229,6 +5296,7 @@
   $('btnChroniclesMenu').addEventListener('click', () => openChroniques('menu'));
 
   function update(dt) {
+    if (ARENE) { arAvance(dt); return; }
     time += dt;
     intendant(dt);
     autoBuilders(dt);
@@ -5723,6 +5791,7 @@
   const keys = new Set();
   window.addEventListener('keydown', (e) => {
     if (!running) return;
+    if (ARENE) { if (e.key === 'Escape') $('arQuitter').click(); return; }
     // On écrit dans un champ (palabre…) : les raccourcis du jeu se taisent, sauf Échap qui ferme la palabre.
     if (!$('palabre').hidden) { if (e.key === 'Escape') { e.preventDefault(); closePalabre(); } return; }
     if (e.target && e.target.closest && e.target.closest('input, textarea, select')) return;
@@ -6052,10 +6121,10 @@
   let lastDiploSig = '';
   // ---------- Menus ----------
   let gameSpeed = 1, muted = false, backTo = 'intro';
-  const OVERLAYS = ['intro', 'setup', 'help', 'rosterScreen', 'menu', 'end', 'saves', 'journal', 'decision', 'chroniques', 'atelier', 'palabre', 'coop'];
+  const OVERLAYS = ['intro', 'setup', 'help', 'rosterScreen', 'menu', 'end', 'saves', 'journal', 'decision', 'chroniques', 'atelier', 'palabre', 'coop', 'arene', 'areneFin'];
   function showOverlay(id) { for (const o of OVERLAYS) $(o).hidden = o !== id; }
   function openMenu() {
-    if (!running) return;
+    if (!running || ARENE) return;
     paused = true;
     showOverlay('menu');
     setTimeout(() => $('btnResume').focus(), 30);
@@ -6746,7 +6815,9 @@
     if (audio) { if (audio.state === 'suspended') audio.resume(); return; }
     try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (err) { audio = null; }
   }
+  let journalSons = null; // pendant un tournage, les bruits sont notés au lieu d'être joués
   function sound(freq, dur, type, vol) {
+    if (journalSons) { journalSons.push([time, freq, dur, type, vol]); return; }
     if (!audio || muted) return;
     const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
     o.type = type; o.frequency.setValueAtTime(freq, t);
@@ -6824,6 +6895,7 @@
     }
   }
   function hitEffect(target, dtype) {
+    if (journalSons && (dtype === 'tranchant' || dtype === 'contondant')) journalSons.push([time, 1, 0, dtype, 0.03]);
     const y = target.y + target.def.r * 0.5 - target.def.h * 0.45;
     if (dtype === 'balle' || dtype === 'perforant') {
       if (effects.length < 80) effects.push({ kind: 'balle', x: target.x, y, t: 0, flip: Math.random() < 0.5 });
@@ -7188,7 +7260,7 @@
   }
 
   function drawUnit(u) {
-    if (!visibleTo(u, 'blue')) return;
+    if (!ARENE && !visibleTo(u, 'blue')) return;
     const def = u.def, color = COLORS[u.team], W = WALK[def.marche];
     let pose = {};
     if (u.atk > 0 && ANIM[def.anim]) pose = ANIM[def.anim].pose(1 - u.atk / ANIM[def.anim].time) || {};
@@ -7268,7 +7340,7 @@
       // Créatures de la Faille : teinte violette.
       ctx.drawImage(u.team === 'chaos' ? chaosOf(img) : img, -box.w / 2, -box.h, box.w, box.h);
       if (u.flash > 0) {
-        ctx.globalAlpha = Math.min(1, u.flash / 0.12) * 0.75;
+        ctx.globalAlpha = Math.min(1, u.flash / 0.12) * (def.pv > 400 ? 0.22 : 0.75); // un géant touché sans arrêt ne doit pas clignoter
         ctx.drawImage(whiteOf(img), -box.w / 2, -box.h, box.w, box.h);
       }
       ctx.restore();
@@ -7519,7 +7591,7 @@
     ctx.globalAlpha = 1;
     drawCloudShadows();
     ctx.imageSmoothingEnabled = true;
-    ctx.drawImage(fog, 0, 0, WORLD_W, WORLD_H);
+    if (!ARENE) ctx.drawImage(fog, 0, 0, WORLD_W, WORLD_H);
     if (alert) {
       const k = ((time - alert.t) % 1.2) / 1.2;
       ctx.strokeStyle = 'rgba(255,70,50,' + (1 - k) + ')';
@@ -8409,6 +8481,7 @@
   };
   function musicMood() {
     if (!running) return !$('end').hidden && !MUS.jingle ? (lastEnd.won ? 'victoire' : 'defaite') : 'accueil';
+    if (ARENE) return units.some((u) => u.key === BEAST) ? 'bete' : 'combat';
     const C = W && W.chaos;
     if (C && C.phase === 'actif') return 'bete';
     if (MUS.heat > (MUS.mood === 'combat' ? 0 : 0.95)) return 'combat';
@@ -10158,9 +10231,274 @@
     if (e.target.closest('#btnQuit, #btnEndMenu, #btnPlay, #btnRestart, #btnAgain')) { endTuto(false); restoreSetup(); }
   }, true);
 
+  // ---------- Arène ----------
+  // Bataille rangée à partager : deux camps (ou plus) composés librement, un pari, un combat sans base ni économie.
+  // Toute l'arène tient dans une ligne de texte (« mil-char.1_roy-chevalier.40~neige ») : c'est elle qui voyage dans le lien.
+  const AR_W = 1400, AR_H = 1900, AR_MAX = 120;
+  const AR_COLORS = { militaires: '#4a9de0', reptiliens: '#e0603f', chaos: '#c77dff' };
+  const AR_IDEES = [
+    ['100 chevaliers contre le Dévoreur', 'chaos-devoreur.1_roy-chevalier.100~steppe'],
+    ['Un char contre 4 fantassins', 'mil-char.1_roy-fantassin.4'],
+    ['Un colosse contre 27 archers', 'roy-gardien.1_aby-archer.27~marais'],
+    ['Crocodiles contre raptors', 'syn-crocodile.10_rep-raptor.17~steppe'],
+    ['Les 7 géants', 'mil-gardien.1_rep-gardien.1_roy-gardien.1_aby-gardien.1_mec-titan.1_syn-gardien.1_pas-gardien.1~cendres'],
+    ['Royaume contre Reptiliens, même budget', 'roy-chevalier.8+roy-arbaletrier.10_rep-raptor.7+rep-krok.4+rep-archer.6'],
+    ['74 kamikazes contre 3 titans', 'mec-titan.3_syn-kamikaze.74~casse'],
+  ];
+  const arFaction = (key) => D.UNITES[key].faction;
+  const arPrix = (key) => { const p = D.UNITES[key].prix; return p ? Object.values(p).reduce((a, v) => a + v, 0) : key === BEAST ? 4000 : 150; };
+  const arBudget = (camp) => camp.reduce((s, [k, n]) => s + arPrix(k) * n, 0);
+  const arNom = (camp) => camp.map(([k, n]) => (n > 1 ? n + ' × ' : '') + D.UNITES[k].nom).join(' + ');
+  function arParse(txt) {
+    const [corps, sol] = decodeURIComponent(String(txt || '')).split('~');
+    const camps = corps.split('_').slice(0, 8).map((c) => c.split('+').slice(0, 4).map((s) => {
+      const i = s.lastIndexOf('.'), key = s.slice(0, i), n = Math.floor(+s.slice(i + 1));
+      return D.UNITES[key] && Object.prototype.hasOwnProperty.call(D.UNITES, key) && n > 0 ? [key, Math.min(AR_MAX, n)] : null;
+    }).filter(Boolean)).filter((c) => c.length);
+    return camps.length > 1 ? { camps, sol: MAP_STYLES[sol] ? sol : 'prairie' } : null;
+  }
+  const arTexte = (S) => S.camps.map((c) => c.map(([k, n]) => k + '.' + n).join('+')).join('_') + (S.sol === 'prairie' ? '' : '~' + S.sol);
+  const arCartes = {};
+  function arCarte(sol) {
+    if (arCartes[sol]) return arCartes[sol];
+    // Un pré entouré de décor : le bord est planté, le milieu reste libre pour que rien ne fausse le combat.
+    const R = rng(sol.length * 97 + 5), m = { id: 'arene-' + sol, nom: "L'Arène", style: sol, seed: 60 + sol.length, monde: [AR_W, AR_H], recette: {}, mares: [], gues: [], obstacles: [], points: [], gisements: [] };
+    const bord = (x, y) => m.obstacles.push({ x: Math.round(x), y: Math.round(y), r: Math.round(48 + R() * 22), h: 105, t: 'bosquet' });
+    for (let y = 40; y < AR_H; y += 92) { bord(20 + R() * 40, y + R() * 30); bord(AR_W - 20 - R() * 40, y + R() * 30); }
+    for (let x = 120; x < AR_W - 90; x += 96) { bord(x + R() * 30, 20 + R() * 40); bord(x + R() * 30, AR_H - 10 - R() * 40); }
+    return (arCartes[sol] = m);
+  }
+  let avantArene = null;
+  const arCouleurs = {}; // couleurs habituelles, rendues en sortant
+  function arSetup(S) {
+    if (!ARENE) avantArene = carte;
+    units = []; projectiles = []; markers = []; corpses = []; effects = []; particles = []; decals = []; mines = []; buildings = []; wounded = []; nodes = [];
+    points = []; territories = []; ambient = []; crews = []; selected.clear(); selBuilding = null; placing = null; picking = null; alert = null;
+    time = 0; nextId = 1; unionSet.clear(); guardians.length = 0;
+    const vus = {};
+    ARENE = { S, phase: 'pose', t: 0, fin: null, pari: ARENE ? ARENE.pari : -1, camps: S.camps.map((liste) => {
+      const f = arFaction(liste[0][0]), k = (vus[f] = (vus[f] || 0) + 1), team = k > 1 ? f + k : f;
+      if (!(team in arCouleurs)) arCouleurs[team] = COLORS[team];
+      COLORS[team] = f === 'chaos' ? AR_COLORS.chaos : S.camps.length === 2 ? (Object.keys(vus).length + k > 2 ? '#e0603f' : '#4a9de0') : k > 1 ? ['#ffd36b', '#ffffff', '#ff8ad1', '#9bd770', '#b0a4ff'][(k - 2) % 5] : AR_COLORS[f] || COLORS[f] || '#e8e0c8';
+      return { team, liste, nom: arNom(liste), color: COLORS[team], n0: liste.reduce((s, [, n]) => s + n, 0) };
+    }) };
+    loadMap(arCarte(S.sol));
+    navDirty = true;
+    // Même disposition sur tous les écrans : la taille de la fenêtre ne doit rien changer au combat.
+    const N = ARENE.camps.length, cx = AR_W / 2, cy = AR_H / 2;
+    ARENE.camps.forEach((c, i) => {
+      const a = N === 2 ? (i ? -Math.PI / 2 : Math.PI / 2) : Math.PI / 2 + i / N * TAU, ring = N === 2 ? 165 : 235;
+      const ox = cx + Math.cos(a) * ring, oy = cy + Math.sin(a) * ring * 1.05, fx = Math.cos(a), fy = Math.sin(a);
+      const keys = c.liste.flatMap(([k, n]) => Array(n).fill(k)).sort((p, q) => ROLE_RANK[D.UNITES[p].role] - ROLE_RANK[D.UNITES[q].role] || p.localeCompare(q));
+      const large = N === 2 ? Math.max(300, Math.min(860, Math.sqrt(keys.reduce((q, k) => q + (D.UNITES[k].r * 2 + 12) ** 2, 0)) * 1.4)) : 300;
+      let rang = [], w = 0, prof = 0;
+      const pose = () => {
+        const h = Math.max(...rang.map((k) => D.UNITES[k].r)) * 2 + 10;
+        let l = -w / 2;
+        for (const k of rang) {
+          const q = D.UNITES[k].r * 2 + 14, s = l + q / 2, d = prof + h / 2;
+          const u = spawn(c.team, k, ox + fx * d - fy * s + (Math.random() - 0.5) * 7, oy + fy * d + fx * s + (Math.random() - 0.5) * 7);
+          u.face = a + Math.PI; u.dir = N === 2 ? (i ? -1 : 1) : (Math.cos(a) > 0 ? -1 : 1);
+          u.x = Math.max(110, Math.min(AR_W - 110, u.x)); u.y = Math.max(110, Math.min(AR_H - 90, u.y));
+          l += q;
+        }
+        prof += h; rang = []; w = 0;
+      };
+      for (const k of keys) { const q = D.UNITES[k].r * 2 + 14; if (w + q > large && rang.length) pose(); rang.push(k); w += q; }
+      if (rang.length) pose();
+    });
+    arCam();
+  }
+  // La caméra cadre tous les combattants entre les deux bandeaux et se resserre avec la bataille.
+  // Dès que le joueur déplace la vue lui-même, elle le laisse faire.
+  const arMarge = { haut: 90, bas: 90, zMax: 1.35 };
+  function arCam(dt) {
+    const A = ARENE;
+    if (A.vue && (A.vue.x !== cam.x || A.vue.y !== cam.y || A.vue.z !== cam.z)) return;
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const u of units) { const r = u.def.r + 26; x0 = Math.min(x0, u.x - r); x1 = Math.max(x1, u.x + r); y0 = Math.min(y0, u.y + r - u.def.h - 40); y1 = Math.max(y1, u.y + r + 10); }
+    if (x0 === Infinity) return;
+    const H = VH - arMarge.haut - arMarge.bas, z = Math.min(arMarge.zMax, VW / Math.max(260, x1 - x0), H / Math.max(300, y1 - y0));
+    const k = dt === undefined ? 1 : 1 - Math.exp(-dt * 1.8), c = A.vise = A.vise || { x: (x0 + x1) / 2, y: (y0 + y1) / 2, z };
+    c.x += ((x0 + x1) / 2 - c.x) * k; c.y += ((y0 + y1) / 2 - c.y) * k; c.z += (z - c.z) * k;
+    cam.z = c.z; cam.x = c.x - VW / cam.z / 2; cam.y = c.y - (arMarge.haut + H / 2) / cam.z;
+    A.vue = { x: cam.x, y: cam.y, z: cam.z };
+  }
+  const arPV = (c) => units.reduce((s, u) => s + (u.alive && u.team === c.team ? Math.max(0, u.hp) : 0), 0);
+  const arN = (c) => units.reduce((s, u) => s + (u.alive && u.team === c.team ? 1 : 0), 0);
+  // Pas fixe d'un soixantième de seconde : la même bataille a les mêmes chances sur tous les écrans, en vitesse
+  // rapide, dans les vidéos et dans les statistiques.
+  const AR_PAS = 1 / 60;
+  function arAvance(dt) {
+    ARENE.du = Math.min(0.5, (ARENE.du || 0) + dt);
+    while (ARENE.du >= AR_PAS - 1e-6) { ARENE.du -= AR_PAS; arTick(AR_PAS); }
+  }
+  function arTick(dt) {
+    const A = ARENE;
+    time += dt; A.t += dt;
+    if (A.phase === 'pose' && A.t > 1.6) A.phase = 'combat';
+    if (A.phase !== 'pose') {
+      applyAuras(); updateStealth(dt);
+      for (const u of units) {
+        if (!u.alive || time < (u.arAt || 0)) continue;
+        u.arAt = time + 0.5 + (u.id % 5) * 0.05;
+        if (alive(u.auto) && u.def.attaque) continue;
+        // Personne à portée de vue : on marche vers l'ennemi le plus proche ; les soigneurs suivent leurs combattants.
+        let best = null, bd = Infinity;
+        for (const o of units) {
+          if (!o.alive || o === u || (u.def.attaque ? o.team === u.team : o.team !== u.team || !o.def.attaque)) continue;
+          const d = (o.x - u.x) ** 2 + (o.y - u.y) ** 2;
+          if (d < bd) { bd = d; best = o; }
+        }
+        if (best && (u.def.attaque || bd > 90 * 90)) u.order = { type: 'amove', x: best.x, y: best.y, cap: null };
+      }
+      // Ordre de passage tiré au sort à chaque instant : agir en premier ou en second ne doit favoriser aucun camp.
+      const tour = units.map((u) => [Math.random(), u]).sort((p, q) => p[0] - q[0]);
+      for (const [, u] of tour) if (u.alive) updateUnit(u, dt);
+    }
+    separate(); updateProjectiles(dt); updateMines(dt);
+    for (const u of units) { u.x = Math.max(70, Math.min(AR_W - 70, u.x)); u.y = Math.max(90, Math.min(AR_H - 60, u.y)); }
+    for (const m of markers) m.t += dt;
+    markers = markers.filter((m) => m.t < (m.life || 0.7));
+    for (const c of corpses) c.t += dt;
+    corpses = corpses.filter((c) => c.t < 7);
+    for (const e of effects) e.t += dt;
+    effects = effects.filter((e) => e.t < VFX[e.kind].life);
+    updateFx(dt);
+    units = units.filter((u) => u.alive);
+    if (A.phase === 'combat') {
+      const reste = A.camps.filter((c) => units.some((u) => u.team === c.team && u.def.attaque));
+      // Deux minutes et demie sans vainqueur : le camp qui a gardé la plus grande part de ses forces l'emporte.
+      if (reste.length < 2 || A.t > 150) {
+        const part = (c) => arPV(c) / c.liste.reduce((s, [k, n]) => s + D.UNITES[k].pv * n, 0);
+        A.phase = 'fini'; A.finT = A.t;
+        A.fin = (reste.length ? reste : []).sort((a, b) => part(b) - part(a))[0] || null;
+        A.reste = A.fin ? arN(A.fin) : 0;
+      }
+    }
+    arCam(dt);
+  }
+  function arQuit(ecran) {
+    if (ARENE) {
+      for (const [k, v] of Object.entries(arCouleurs)) { if (v === undefined) delete COLORS[k]; else COLORS[k] = v; delete arCouleurs[k]; }
+    }
+    ARENE = null; running = false; paused = false;
+    document.documentElement.classList.remove('arene'); $('areneHud').hidden = true;
+    if (avantArene) { loadMap(avantArene); avantArene = null; }
+    gameSpeed = 1;
+    newBattle();
+    showOverlay(ecran || 'intro');
+  }
+  // ----- Écran de l'arène -----
+  let arS = arParse(AR_IDEES[3][1]);
+  const arPeuples = [...Object.keys(D.NATIONS).filter((k) => k[0] !== '_'), 'chaos'];
+  const arUnites = (f) => Object.keys(D.UNITES).filter((k) => (f === 'chaos' ? k === BEAST || k === SPAWNLING : arFaction(k) === f && !/-sec-/.test(k) && D.UNITES[k].attaque));
+  const arPeupleNom = (f) => (f === 'chaos' ? 'La Faille' : D.FACTIONS[f].nom);
+  function arRender() {
+    const plein = arS.camps.length > 2;
+    $('arCamps').innerHTML = plein
+      ? '<p>' + arS.camps.map((c) => '<b>' + esc(arNom(c)) + '</b>').join(', ') + '. Un seul restera debout.</p><button type="button" data-ar="duel">Revenir à un duel</button>'
+      : arS.camps.map((camp, i) => '<fieldset><legend>' + (i ? 'Camp rouge' : 'Camp bleu') + ' <small>valeur ' + arBudget(camp) + '</small></legend>' + camp.map(([k, n], j) => {
+        const f = arFaction(k);
+        return '<div class="ar-l"><img src="' + esc(D.UNITES[k].img) + '" alt=""><div><select aria-label="Peuple" data-f="' + i + '.' + j + '">' + arPeuples.map((p) => '<option value="' + p + '"' + (p === f ? ' selected' : '') + '>' + esc(arPeupleNom(p)) + '</option>').join('') +
+          '</select><select aria-label="Unité" data-u="' + i + '.' + j + '">' + arUnites(f).map((q) => '<option value="' + q + '"' + (q === k ? ' selected' : '') + '>' + esc(D.UNITES[q].nom) + '</option>').join('') +
+          '</select></div><input type="number" inputmode="numeric" min="1" max="' + AR_MAX + '" value="' + n + '" aria-label="Nombre" data-n="' + i + '.' + j + '">' +
+          (camp.length > 1 ? '<button type="button" data-ar="moins" data-i="' + i + '" data-j="' + j + '" aria-label="Retirer">×</button>' : '') + '</div>';
+      }).join('') + (camp.length < 3 ? '<button type="button" data-ar="plus" data-i="' + i + '">Ajouter une unité</button>' : '') + '</fieldset>').join('');
+    $('arEgal').hidden = plein;
+    $('arSol').innerHTML = Object.entries(MAP_STYLES).map(([k, s]) => '<button type="button" data-sol="' + k + '"' + (k === arS.sol ? ' class="on" aria-pressed="true"' : '') + '>' + esc(s.nom) + '</button>').join('');
+    $('arPari').innerHTML = arS.camps.map((c, i) => '<button type="button" class="' + (plein ? '' : 'primary') + '" data-pari="' + i + '">' + esc(plein ? D.UNITES[c[0][0]].nom : arNom(c)) + '</button>').join('');
+  }
+  function arLance(pari) {
+    unlockAudio();
+    arSetup(arS);
+    ARENE.pari = pari;
+    document.documentElement.classList.add('arene');
+    $('areneHud').hidden = false;
+    showOverlay(null);
+    paused = false; running = true;
+    arHud(true);
+  }
+  function arHud(neuf) {
+    const A = ARENE;
+    if (!A) return;
+    if (neuf) $('arScore').innerHTML = A.camps.map((c, i) => '<div style="--c:' + c.color + '"><b></b><span>' + esc(A.camps.length > 2 ? D.FACTIONS[arFaction(c.liste[0][0])].nom : c.nom) + (i === A.pari ? ' ★' : '') + '</span><i></i></div>').join('');
+    [...$('arScore').children].forEach((el, i) => { const n = arN(A.camps[i]); el.firstChild.textContent = n; el.lastChild.style.transform = 'scaleX(' + n / A.camps[i].n0 + ')'; el.classList.toggle('mort', !n); });
+    if (A.phase === 'fini' && A.t > A.finT + 1.8 && !A.montre) {
+      A.montre = true;
+      const ok = A.fin && A.camps.indexOf(A.fin) === A.pari;
+      $('arFinTitre').textContent = A.fin ? (ok ? 'Pari gagné !' : 'Pari perdu') : 'Match nul';
+      $('arFinTxt').textContent = A.fin ? A.fin.nom + ' l\'emporte en ' + Math.round(A.finT) + ' secondes, avec ' + A.reste + (A.reste > 1 ? ' survivants' : ' survivant') + ' sur ' + A.fin.n0 + '.' : 'Plus personne debout.';
+      $('arLien').value = ''; $('arLien').hidden = true;
+      paused = true;
+      showOverlay('areneFin');
+    }
+  }
+  const arLien = () => {
+    const base = window.self === window.top && /^https?:/.test(location.protocol) ? location.href.split('#')[0] : LIEN_PUBLIC;
+    return base ? base + '#/arene/' + arTexte(arS) : '';
+  };
+  async function arPartage() {
+    const lien = arLien(), noms = arS.camps.length > 2 ? 'Les géants de Rixe Nations' : arS.camps.map(arNom).join(' contre ');
+    const txt = noms + ' : qui gagne, d\'après toi ?' + (lien ? ' ' + lien : ' Code de l\'arène : ' + arTexte(arS));
+    try { if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text: txt }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
+    $('arLien').hidden = false; $('arLien').value = txt;
+    try { await navigator.clipboard.writeText(txt); $('arCopie').textContent = 'Défi copié : colle-le où tu veux.'; }
+    catch (err) { $('arLien').focus(); $('arLien').select(); $('arCopie').textContent = 'Copie ce texte et envoie-le.'; }
+  }
+  $('arIdees').innerHTML = AR_IDEES.map(([t], i) => '<button type="button" data-idee="' + i + '">' + esc(t) + '</button>').join('');
+  // Hors de claude.ai, la coop en ligne n'existe pas : on n'en propose pas le bouton.
+  if (!window.claude) $('btnCoop').hidden = true;
+  $('btnArene').addEventListener('click', () => { unlockAudio(); arRender(); showOverlay('arene'); });
+  $('arene').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.idee) arS = arParse(AR_IDEES[+b.dataset.idee][1]);
+    else if (b.dataset.sol) arS.sol = b.dataset.sol;
+    else if (b.dataset.pari) { arLance(+b.dataset.pari); return; }
+    else if (b.dataset.ar === 'plus') arS.camps[+b.dataset.i].push([arUnites(arFaction(arS.camps[+b.dataset.i][0][0]))[0], 5]);
+    else if (b.dataset.ar === 'moins') arS.camps[+b.dataset.i].splice(+b.dataset.j, 1);
+    else if (b.dataset.ar === 'duel') arS = { camps: arS.camps.slice(0, 2), sol: arS.sol };
+    else if (b.id === 'arEgal') {
+      // Même valeur des deux côtés : on ajuste l'effectif du second camp.
+      const [a, c] = arS.camps, k = arBudget(a) / arBudget(c);
+      for (const l of c) l[1] = Math.max(1, Math.min(AR_MAX, Math.round(l[1] * k)));
+    } else return;
+    arRender();
+  });
+  $('arene').addEventListener('change', (e) => {
+    const t = e.target, ref = t.dataset.f || t.dataset.u || t.dataset.n;
+    if (!ref) return;
+    const [i, j] = ref.split('.').map(Number), l = arS.camps[i][j];
+    if (t.dataset.f) l[0] = arUnites(t.value)[0];
+    else if (t.dataset.u) l[0] = t.value;
+    else l[1] = Math.max(1, Math.min(AR_MAX, Math.round(+t.value) || 1));
+    arRender();
+  });
+  $('arQuitter').addEventListener('click', () => { arQuit('arene'); arRender(); });
+  $('arVite').addEventListener('click', () => { gameSpeed = gameSpeed > 1 ? 1 : 3; $('arVite').textContent = gameSpeed > 1 ? 'Vitesse normale' : 'Accélérer'; });
+  $('arRevanche').addEventListener('click', () => arLance(ARENE.pari));
+  $('arDefi').addEventListener('click', arPartage);
+  $('arChanger').addEventListener('click', () => { arQuit('arene'); arRender(); });
+  $('arAccueil').addEventListener('click', () => arQuit('intro'));
+  $('arOuvrir').addEventListener('click', () => {
+    const m = /([a-z-]+\.\d+[a-z0-9.+_%~-]*)\s*$/i.exec($('arRecu').value), S = m && arParse(m[1]);
+    $('arRecuTxt').textContent = S ? '' : 'Je ne reconnais pas ce défi. Colle le message entier.';
+    if (S) { arS = S; $('arRecu').value = ''; arRender(); $('arene').scrollTop = 0; }
+  });
+  // Un défi reçu par lien ouvre directement l'arène, camps déjà composés : il ne reste qu'à parier.
+  function arDepuisLien() {
+    const m = /^#\/?arene[/=](.+)$/.exec(location.hash), S = m && arParse(m[1]);
+    if (!S || running) return;
+    arS = S; arRender(); showOverlay('arene');
+  }
+  window.addEventListener('hashchange', arDepuisLien);
+
   // ---------- Boucle ----------
   let last = performance.now();
+  let tournage = false; // outil des vidéos : c'est lui qui fait avancer le temps, image par image
   function frame() {
+    if (tournage) { requestAnimationFrame(frame); return; }
     const now = performance.now();
     const raw = (now - last) / 1000;
     const dt = Number.isFinite(raw) && raw > 0 ? Math.min(0.05, raw) : 0;
@@ -10170,14 +10508,16 @@
       // Vitesse du jeu : en accéléré, deux pas de simulation par image.
       const steps = gameSpeed > 1 ? 2 : 1;
       for (let i = 0; i < steps && running && !paused; i++) update(dt * gameSpeed / steps);
-      autoSaveClock -= dt * gameSpeed;
-      if (autoSaveClock <= 0) { autoSaveClock = 60; saveTo('auto', true); journalSave(); }
       hudClock -= dt;
-      talkTick(dt);
-      if (hudClock <= 0) { hudClock = 0.25; updateHud(); }
+      if (ARENE) { if (hudClock <= 0) { hudClock = 0.15; arHud(); } } else {
+        autoSaveClock -= dt * gameSpeed;
+        if (autoSaveClock <= 0) { autoSaveClock = 60; saveTo('auto', true); journalSave(); }
+        talkTick(dt);
+        if (hudClock <= 0) { hudClock = 0.25; updateHud(); }
+      }
     }
     draw();
-    drawMini();
+    if (!ARENE) drawMini();
     requestAnimationFrame(frame);
   }
   document.addEventListener('visibilitychange', () => { if (document.hidden && running && !paused) openMenu(); });
@@ -10185,13 +10525,33 @@
   resize();
   newBattle();
   requestAnimationFrame(frame);
+  arDepuisLien();
   // Accès de test (outil de vérification automatique) : lecture seule de l'état.
   const dumpMap = (i, k) => {
     const c = typeof i === 'number' ? D.CARTES[i] : i, d = dimOf(c), cv = newCanvas(d.w * k, d.h * k), t0 = performance.now();
     renderCustomTerrain(c, cv.getContext('2d'), k); cv.getContext('2d').getImageData(0, 0, 1, 1);
     return { nom: c.nom, ms: Math.round(performance.now() - t0), mares: c.mares.length, obst: c.obstacles.length, rep: mapReport(c).lines, url: cv.toDataURL('image/jpeg', 0.88) };
   };
-  window.__escarmouche = { get selCount() { return selected.size; }, MUS, get audio() { return audio; }, get chaosState() { return W.chaos; }, report: mapReport, newBattle, get chaos() { return W && W.chaos.phase; }, get vagues() { return [W.vagues || 0, enemyPhase, waveIds.size]; }, dumpMap, generateMap, step(n) { for (let i = 0; i < n && running; i++) update(1 / 20); return time; }, get running() { return running; }, set mode(m) { W.intendant = m; }, get mode() { return intendantMode(); }, get said() { return W.intendantDit; }, get advice() { return advice(); }, recruitMix, attackNow, population, popCap, get carte() { return carte; }, loadMap, D, saveTo, loadFrom, snapshot, finish, get units() { return units; }, get time() { return time; }, get cam() { return cam; },
+  // Tournage (outils/shorts) : l'arène ou la partie, avancées et dessinées image par image.
+  const film = {
+    on(v) { tournage = v !== false; journalSons = tournage ? [] : null; }, sons() { const l = journalSons; journalSons = []; return l; },
+    arene(txt) { arSetup(arParse(txt)); running = true; }, get A() { return ARENE; }, n: () => ARENE.camps.map(arN), pv: () => ARENE.camps.map((c) => Math.round(arPV(c))),
+    pas(dt, k) { for (let i = 0; i < (k || 1); i++) update(dt); }, dessine: draw, get monde() { return [WORLD_W, WORLD_H]; }, prix: arPrix, marge: arMarge, cam, budget: (t) => arParse(t).camps.map(arBudget), get corps() { return corpses.length; },
+    // Combien de fois chaque camp gagne-t-il ? La même bataille, rejouée n fois sans dessin.
+    cent(txt, n) {
+      const S = arParse(txt), g = S.camps.map(() => 0), d = [], survie = [];
+      let nul = 0;
+      for (let i = 0; i < n; i++) {
+        arSetup(S);
+        while (ARENE.phase !== 'fini') arTick(AR_PAS);
+        const k = ARENE.camps.indexOf(ARENE.fin);
+        if (k < 0) nul++; else g[k]++;
+        d.push(ARENE.finT); survie.push(ARENE.reste); if (journalSons) journalSons = [];
+      }
+      return { g, nul, duree: d.reduce((a, v) => a + v, 0) / n, survie: survie.reduce((a, v) => a + v, 0) / n };
+    },
+  };
+  window.__escarmouche = { film, get selCount() { return selected.size; }, MUS, get audio() { return audio; }, get chaosState() { return W.chaos; }, report: mapReport, newBattle, get chaos() { return W && W.chaos.phase; }, get vagues() { return [W.vagues || 0, enemyPhase, waveIds.size]; }, dumpMap, generateMap, step(n) { for (let i = 0; i < n && running; i++) update(1 / 20); return time; }, get running() { return running; }, set mode(m) { W.intendant = m; }, get mode() { return intendantMode(); }, get said() { return W.intendantDit; }, get advice() { return advice(); }, recruitMix, attackNow, population, popCap, get carte() { return carte; }, loadMap, D, saveTo, loadFrom, snapshot, finish, get units() { return units; }, get time() { return time; }, get cam() { return cam; },
     get wounded() { return wounded; }, get buildings() { return buildings; }, get nodes() { return nodes; }, get res() { return res; },
     get points() { return points; }, get ideals() { return ideals; }, get reputation() { return reputation; },
     get conflicts() { return [...conflicts.values()]; }, get territories() { return territories; }, get tech() { return tech; },

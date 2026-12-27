@@ -46,3 +46,8 @@ Modifications : silences coupés aux extrémités, volume égalisé (−19 LUFS)
 | `poursuite` | Determined Pursuit | Emma_MA | https://opengameart.org/content/determined-pursuit-epic-orchestra-loop |
 | `presage` | Sinister Boss Appears! | cynicmusic | https://opengameart.org/content/sinister-boss-appears |
 | `devoreur` | Epic Endgame Cinematic | cynicmusic | https://opengameart.org/content/epic-endgame-cinematic |
+
+## Site et vidéos
+
+- Polices Lilita One (Juan Montoreano) et Nunito (Vernon Adams et contributeurs), licence SIL Open Font License 1.1.
+- Bruitages des vidéos (`outils/shorts/bruits/`) : courts extraits de VCSL et VSCO 2 Community Edition, CC0.

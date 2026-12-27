@@ -17,6 +17,17 @@ Jeu de stratégie en temps réel jouable dans le navigateur (téléphone et ordi
 
 ## Derniers changements
 
+### Arène, shorts et site
+
+- **Mode Arène** (menu principal) : deux armées composées librement, un pari, un combat sans base ni économie. « Défier un ami » donne un
+  lien (`#/arene/roy-chevalier.8_rep-raptor.12~neige`) qui ouvre la même affiche ; on peut aussi coller un défi reçu.
+- Le combat avance par pas fixe d'un soixantième de seconde, avec une disposition et un ordre de passage neutres : les chances sont les
+  mêmes sur tous les écrans et pour les deux camps (vérifié sur des batailles miroir).
+- **Usine à shorts** : `outils/shorts/` filme de vraies batailles en vidéos verticales, avec titres, musique et bruitages.
+- **Site** : `site/`, une page avec quiz et image à partager, affiches, tournoi. `outils/paquet.sh` prépare les archives à mettre en ligne.
+- Un géant touché sans arrêt ne clignote presque plus.
+- À savoir : à valeur égale, les armées des Militaires et des Reptiliens perdent souvent contre les cinq autres peuples. Les prix sont à revoir.
+
 ### Téléphone : la carte d'abord
 
 - Sur un écran de 360 × 700, la carte occupe environ 77 % de l'écran en jeu (24 % avant) ; en paysage, environ 67 % (2 % avant).
