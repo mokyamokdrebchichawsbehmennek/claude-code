@@ -11,3 +11,5 @@ Il faut Python avec numpy, Pillow et OpenCV, et ffmpeg (agrandissement xBR). Les
 Attention : un tir part du bout de l'arme dessinée. Changer une image peut déplacer un peu les cotes de l'Arène ; les recompter avec `film.cent`.
 
 Encore à plat ou peu détaillés : les habitants (`img/vie/`), quelques bâtiments (`img/batiments/*.svg`), l'icône des ressources.
+
+Les images de `rep-batisseur` et `rep-general` viennent maintenant de `outils/images/duo.py` : ne pas les refaire avec `refaire.py`.
