@@ -136,7 +136,8 @@ class Tests(unittest.TestCase):
         self.assertTrue(d.page_correspond(e, "<title>Chez Zoé</title>Lyon"))
         self.assertFalse(d.page_correspond(e, "<title>Chez Zoé</title>Marseille"))
         rep = d.Reponse(200, "https://chezzoe.fr/", "Chez Zoé, Lyon")
-        with mock.patch.object(d, "diagnostiquer", return_value=("ok", "", rep)):
+        with mock.patch.object(d, "diagnostiquer", return_value=("ok", "", rep)), \
+                mock.patch.object(d, "domaine_existe", return_value=True):
             self.assertEqual(d.evaluer(e).statut, "ok")
         self.assertEqual(e.site, "https://chezzoe.fr/")
 
@@ -171,6 +172,12 @@ class Tests(unittest.TestCase):
         self.assertEqual([(x["nom"], x["statut"]) for x in lignes],
                          [("Chez Zoé", "sans_site"), ("Bar <b>", "reseaux_seulement")])
         self.assertIn("Bar &lt;b&gt;", page)
+
+    def test_dns_local_contredit_par_le_dns_public(self):
+        for existe, statut in ((False, "site_hs"), (True, "a_verifier"), (None, "site_hs")):
+            with self.subTest(existe), mock.patch.object(d, "domaine_existe", return_value=existe), \
+                    mock.patch.object(d, "telecharger", side_effect=socket.gaierror(socket.EAI_NONAME, "")):
+                self.assertEqual(d.diagnostiquer("http://a.fr/", 1, lambda _: None, 0)[0], statut)
 
     def test_arret_sans_internet(self):
         with mock.patch.object(d, "TEMOINS", ("http://127.0.0.1:1/",)), self.assertRaises(d.ErreurOutil):

@@ -6,6 +6,7 @@ Aucune dépendance : Python 3.9 ou plus récent suffit. Voir README.md.
 """
 import argparse
 import csv
+import functools
 import gzip
 import html
 import http.client
@@ -31,6 +32,7 @@ NOMINATIM = "https://nominatim.openstreetmap.org/search"
 OVERPASS = ("https://overpass-api.de/api/interpreter",
             "https://maps.mail.ru/osm/tools/overpass/api/interpreter")
 TEMOINS = ("https://www.openstreetmap.org", "https://www.wikipedia.org", "https://pypi.org")
+DNS_PUBLIC = "https://dns.google/resolve"
 TAILLE_MAX = 600_000
 
 # Statuts, du plus au moins intéressant pour la prospection.
@@ -82,6 +84,7 @@ PAGE_DEFAUT = re.compile(
     r"|site (n'est|n’est) pas (encore )?(install|configur)"
     r"|account (has been )?suspended|compte (a été )?suspendu"
     r"|error establishing a database connection|erreur lors de la connexion à la base de données"
+    r"|page cannot be displayed\. please contact your service provider"
     r"|there has been a critical error on this website"
     r"|il y a eu une erreur critique sur ce site", re.I)
 CONSTRUCTION = re.compile(
@@ -120,7 +123,8 @@ def verifier_adresse_publique(url):
     morceaux = urllib.parse.urlsplit(url)
     if morceaux.scheme not in ("http", "https") or not morceaux.hostname:
         raise AdresseInterdite("adresse web invalide")
-    if urllib.request.getproxies().get(morceaux.scheme):
+    proxys = urllib.request.getproxies()
+    if (proxys.get(morceaux.scheme) or proxys.get("https")) and not urllib.request.proxy_bypass(morceaux.hostname):
         return  # c'est le proxy qui résout le nom et applique ses règles
     for info in socket.getaddrinfo(morceaux.hostname, None, type=socket.SOCK_STREAM):
         if not ipaddress.ip_address(info[4][0].split("%")[0]).is_global:
@@ -136,6 +140,37 @@ class Redirections(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+class HTTPParTunnel(urllib.request.HTTPHandler):
+    """Si seul un proxy HTTPS est configuré, y fait aussi passer les sites en http://."""
+
+    def http_open(self, req):
+        proxys = urllib.request.getproxies()
+        if not proxys.get("https") or proxys.get("http") or urllib.request.proxy_bypass(req.host):
+            return super().http_open(req)
+        proxy = urllib.parse.urlsplit(proxys["https"])
+
+        def connexion(hote, **options):
+            c = http.client.HTTPConnection(proxy.hostname, proxy.port, **options)
+            c.set_tunnel(hote)
+            return c
+        return self.do_open(connexion, req)
+
+
+@functools.lru_cache(maxsize=None)
+def domaine_existe(hote):
+    """Interroge un DNS public : True, False, ou None si on ne peut pas conclure."""
+    requete = urllib.request.Request(
+        DNS_PUBLIC + "?" + urllib.parse.urlencode({"name": hote, "type": "A"}), headers={"User-Agent": AGENT})
+    try:
+        with urllib.request.urlopen(requete, timeout=8) as flux:
+            reponse = json.load(flux)
+    except (OSError, http.client.HTTPException, ValueError):
+        return None
+    if reponse.get("Status") == 3:  # NXDOMAIN
+        return False
+    return True if reponse.get("Answer") else None
+
+
 @dataclass
 class Reponse:
     code: int
@@ -146,7 +181,7 @@ class Reponse:
 def telecharger(url, delai, controle):
     controle(url)
     ouvreur = urllib.request.build_opener(
-        Redirections(controle), urllib.request.HTTPCookieProcessor())
+        Redirections(controle), HTTPParTunnel(), urllib.request.HTTPCookieProcessor())
     requete = urllib.request.Request(url, headers={
         "User-Agent": AGENT, "Accept": "text/html,*/*;q=0.8", "Accept-Language": "fr,en;q=0.7"})
     try:
@@ -237,7 +272,7 @@ def classer_erreur(erreur):
     if isinstance(erreur, ConnectionRefusedError):
         return "connexion", "connexion refusée par le serveur"
     if "Tunnel connection failed" in str(erreur):
-        return "incertain", "bloqué par le proxy de votre réseau"
+        return "proxy", "site injoignable à travers le proxy de votre réseau"
     if isinstance(erreur, urllib.error.HTTPError):
         return "http", "boucle de redirections"
     if isinstance(erreur, (ConnectionError, http.client.HTTPException)):
@@ -277,7 +312,15 @@ def diagnostiquer(url, delai=12, controle=verifier_adresse_publique, pause=2):
         try:
             rep = telecharger(adresse, delai, controle)
         except (OSError, http.client.HTTPException, AdresseInterdite, ValueError) as erreur:
-            return None, classer_erreur(erreur)
+            genre, detail = classer_erreur(erreur)
+            if genre in ("dns", "proxy"):
+                # Un proxy ou un DNS d'entreprise peut ignorer des domaines bien vivants.
+                existe = domaine_existe(urllib.parse.urlsplit(adresse).hostname)
+                if existe is False:
+                    return None, ("dns", "le nom de domaine n'existe plus ou n'est pas configuré")
+                if existe or genre == "proxy":
+                    return None, ("incertain", detail if genre == "proxy" else "domaine existant mais injoignable d'ici")
+            return None, (genre, detail)
         return rep, None
 
     rep, echec = essayer(url)
@@ -305,6 +348,11 @@ def diagnostiquer(url, delai=12, controle=verifier_adresse_publique, pause=2):
 
     if rep.code in (401, 403, 405, 406, 429, 451, 503) or rep.code == 999:
         return "a_verifier", f"code {rep.code} : accès refusé au robot ou service indisponible", rep
+    if rep.code in (502, 504) and urllib.request.getproxies().get("https"):
+        # Ce code peut venir du proxy et non du site.
+        if domaine_existe(m.hostname) is False:
+            return "site_hs", "le nom de domaine n'existe plus ou n'est pas configuré", None
+        return "a_verifier", f"code {rep.code} : site injoignable à travers le proxy", rep
     if rep.code >= 400:
         if rep.code in (404, 410) and m.path not in ("", "/"):
             accueil, _ = essayer(f"{m.scheme}://{m.netloc}/")
@@ -357,7 +405,7 @@ def page_correspond(e, corps):
 def chercher_site(e, delai, controle, pause):
     for domaine in domaines_possibles(e):
         url = normaliser_url(domaine)
-        if not url:
+        if not url or domaine_existe(domaine) is False:
             continue
         statut, detail, rep = diagnostiquer(url, delai, controle, pause)
         if rep and rep.code < 300 and page_correspond(e, rep.corps):
@@ -587,12 +635,14 @@ for(const i of ["s","q","c"])$(i).addEventListener("input",f);f();
 def main(argv=None):
     p = argparse.ArgumentParser(description="Détecte les entreprises sans site web ou au site défaillant.")
     source = p.add_mutually_exclusive_group(required=True)
-    source.add_argument("--ville", help="commune à analyser via OpenStreetMap")
+    source.add_argument("--ville", nargs="+", help="commune(s) à analyser via OpenStreetMap")
     source.add_argument("--csv", help="fichier CSV d'entreprises (colonne « nom » obligatoire)")
     p.add_argument("--pays", default="fr", help="code pays de la commune (défaut : fr ; vide : tous)")
     p.add_argument("--categories", nargs="+", choices=CATEGORIES, default=list(CATEGORIES), metavar="CATEGORIE",
                    help="parmi : " + ", ".join(CATEGORIES))
     p.add_argument("--chaines", action="store_true", help="inclure les enseignes de chaînes")
+    p.add_argument("--contactables", action="store_true",
+                   help="ignorer les fiches sans site, téléphone, e-mail ni réseau social")
     p.add_argument("--tout", action="store_true", help="garder aussi les sites fonctionnels dans le rapport")
     p.add_argument("--sans-deviner", action="store_true", help="ne pas chercher un site aux adresses probables")
     p.add_argument("--limite", type=int, help="nombre maximal d'entreprises à analyser")
@@ -609,9 +659,12 @@ def main(argv=None):
 
     try:
         if a.ville:
-            entreprises = depuis_osm(a.ville, a.pays, a.categories, a.chaines, a.nominatim_url, a.overpass_url)
+            entreprises = [e for ville in a.ville for e in depuis_osm(
+                ville, a.pays, a.categories, a.chaines, a.nominatim_url, a.overpass_url)]
         else:
             entreprises = depuis_csv(a.csv)
+        if a.contactables:
+            entreprises = [e for e in entreprises if e.site or e.telephone or e.email or e.reseaux]
         entreprises = entreprises[:a.limite]
         if not entreprises:
             raise ErreurOutil("Aucune entreprise à analyser.")

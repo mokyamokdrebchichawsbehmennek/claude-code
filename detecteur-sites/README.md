@@ -6,6 +6,7 @@ web, ou dont le site ne fonctionne pas. Python 3.9+, rien à installer, aucune c
 ```sh
 python3 detecteur.py --ville "Annecy"
 python3 detecteur.py --ville "Annecy" --categories restaurants artisans
+python3 detecteur.py --ville Nantes Rennes Brest --contactables
 python3 detecteur.py --ville "Namur" --pays be
 python3 detecteur.py --csv entreprises.csv --tout
 ```
@@ -36,6 +37,7 @@ Le CSV d'entrée doit avoir une colonne `nom` ; sont aussi reconnues `site`,
   du rapport avant de contacter l'entreprise.
 - OpenStreetMap ne recense pas toutes les entreprises, surtout celles sans vitrine.
 - Les enseignes de chaînes sont exclues ; `--chaines` les réintègre.
+- Les domaines introuvables sont confirmés auprès du DNS public de Google.
 - Nominatim et Overpass sont des services gratuits partagés : évitez les
   lancements en boucle. Les données sont © contributeurs OpenStreetMap (ODbL).
 - Les coordonnées d'un indépendant sont des données personnelles : la
