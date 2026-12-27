@@ -1074,10 +1074,12 @@
   for (const [key, G] of Object.entries(D.GISEMENTS)) {
     nodeSprites[key] = G.sprites.map((src) => { const img = new Image(); img.src = src; return img; });
   }
+  // Icônes : dessins au trait en SVG, sauf les cinq ressources, peintes.
+  const icoSrc = (n) => 'img/icones/' + n + (RES_KEYS.some((k) => D.RESSOURCES[k].icone === n) ? '.webp' : '.svg');
   const resIcons = {};
   const depots = {};
   for (const k of RES_KEYS) {
-    resIcons[k] = new Image(); resIcons[k].src = 'img/icones/' + D.RESSOURCES[k].icone + '.svg';
+    resIcons[k] = new Image(); resIcons[k].src = icoSrc(D.RESSOURCES[k].icone);
     depots[k] = new Image(); depots[k].src = D.RESSOURCES[k].depot;
   }
   // Impacts dessinés par drawImpact : durée à l'écran, en secondes.
@@ -2956,7 +2958,7 @@
   const popCap = (team) => Math.min(E.populationMax, D.AGES[ageOf(team) - 1].populationMax,
     buildings.reduce((n, b) => n + (b.alive && b.team === team && b.state === 'pret' ? b.def.logement || 0 : 0), 0) + (team === 'red' && qgOf('red') ? Math.floor(time / 60) * 6 : 0));
   const resName = (k) => D.RESSOURCES[k].nom.toLowerCase();
-  const icoTag = (n) => '<img class="ico" src="img/icones/' + n + '.svg" alt="">';
+  const icoTag = (n) => '<img class="ico" src="' + icoSrc(n) + '" alt="">';
   function priceHtml(prix, temps) {
     const parts = [];
     for (const k of RES_KEYS) if (prix && prix[k]) parts.push(icoTag(D.RESSOURCES[k].icone) + prix[k]);
@@ -6362,7 +6364,7 @@
   // les valeurs qui bougent (ressources, barres, boutons grisés) sont mises à jour sur place.
   // Barre du haut : une case par ressource (icône et stock), puis population et temps.
   $('resBar').innerHTML = RES_KEYS.map((k) => '<span class="cell" title="' + esc(D.RESSOURCES[k].nom) + '">' +
-    '<img class="ico" src="img/icones/' + D.RESSOURCES[k].icone + '.svg" alt="' + esc(D.RESSOURCES[k].nom) + '">' +
+    '<img class="ico" src="' + icoSrc(D.RESSOURCES[k].icone) + '" alt="' + esc(D.RESSOURCES[k].nom) + '">' +
     '<b id="res-' + k + '" style="color:' + D.RESSOURCES[k].couleur + '">0</b></span>').join('');
   let lastIntel = '';
   // Téléphone : la fiche s'affiche quand on choisit quelque chose ; le panneau ouvert lui laisse la place.

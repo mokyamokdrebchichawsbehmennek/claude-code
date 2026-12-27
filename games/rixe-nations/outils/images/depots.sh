@@ -1,0 +1,4 @@
+#!/bin/sh
+# Tas de ressources posés au sol près des points à capturer.
+cd "${TRAVAIL:-.}"
+"${SD_CLI:-sd-cli}" --diffusion-model models/klein-q8.gguf --vae models/vae.safetensors --llm models/qwen3-4b-q4.gguf -r r-batiment.png -p "Same art style, same black ink outlines, same soft hand-painted shading, same isometric angle as the reference. A row of five separate small supply piles, evenly spaced with wide empty white gaps between them, no ground, no base, plain white background, no buildings, no people, no text. First: three tied burlap grain sacks. Second: a neat pile of cut wooden logs. Third: a pile of grey cut stone blocks. Fourth: a stack of shiny blue-grey steel ingots on a wooden pallet. Fifth: three blue water barrels." --cfg-scale 1.0 --sampling-method euler --steps 4 -W 1152 -H 320 -s 71 -t 4 --attn-type off,diffusion=flash -o out/depots.png > out/depots.log 2>&1; echo "depots $(date +%T)" >> out/fait.txt
