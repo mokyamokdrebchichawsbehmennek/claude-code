@@ -260,6 +260,9 @@
   .ar-l input { width: 68px; flex: none; font-size: 18px; font-weight: 700; text-align: center; min-height: 46px; } .ar-l button { flex: none; width: 40px; min-height: 40px; padding: 0; }
   .ar-pari { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; } .ar-pari button { min-height: 52px; height: auto; padding: 6px 10px; white-space: normal; line-height: 1.2; font-size: 14px; }
   .ar-pari .primary:first-child { background: #4a9de0; border-color: #4a9de0; color: #08131c; } .ar-pari .primary:last-child { background: #e0603f; border-color: #e0603f; color: #1a0803; }
+  #arCamps .ar-foe { border-left-color: #e0603f; } #arCamps .ar-moi { border-left-color: #4a9de0; }
+  .ar-bourse { height: 10px; border-radius: 5px; background: rgba(255,255,255,.14); overflow: hidden; } .ar-bourse i { display: block; height: 100%; background: var(--gold); } .ar-bourse.trop i { background: #e0603f; }
+  .pack { display: block; text-align: center; padding: 13px 12px; border: 1px solid var(--gold); border-radius: 8px; color: var(--gold); font-weight: 700; text-decoration: none; } .pack[hidden] { display: none; }
   #arLien { width: 100%; box-sizing: border-box; font: inherit; font-size: 14px; padding: 8px; color: inherit; background: var(--slate-2, #26323a); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; }
   #areneHud { position: fixed; inset: 0; pointer-events: none; z-index: 4; display: flex; flex-direction: column; justify-content: space-between; padding: calc(env(safe-area-inset-top, 0px) + 10px) 10px calc(env(safe-area-inset-bottom, 0px) + 12px); }
   #areneHud[hidden] { display: none; }
@@ -609,6 +612,7 @@
     <div class="menu-list">
       <button id="btnQuick" type="button" class="primary">Partie rapide <small>carte au choix du sort, l'intendant bâtit pour toi</small></button>
       <button id="btnPlay" type="button">Choisir ma partie</button>
+      <button id="btnJour" type="button">Défi du jour <small id="jourNum"></small></button>
       <button id="btnArene" type="button">Arène <small>100 chevaliers contre un monstre ? Parie, regarde, défie un ami</small></button>
       <button id="btnTuto" type="button">Apprendre à jouer <small>5 min avec le Chroniqueur</small></button>
       <button id="btnLoad" type="button">Charger une partie</button>
@@ -925,15 +929,18 @@
   <div class="card panel">
     <div class="eyebrow">Bataille rangée</div>
     <h2>L'Arène</h2>
-    <p>Compose deux armées, parie sur l'une d'elles et regarde. Le combat est joué pour de vrai : personne ne connaît la fin.</p>
+    <p id="arIntro"></p>
+    <p id="arAmi" class="ask" hidden></p>
     <div class="ar-idees" id="arIdees" role="group" aria-label="Idées de batailles"></div>
     <div id="arCamps"></div>
     <button id="arEgal" type="button">Égaliser la valeur des deux camps</button>
-    <h3 class="sec">Terrain</h3>
-    <div class="ar-idees" id="arSol" role="group" aria-label="Terrain"></div>
-    <h3 class="sec">Qui va gagner ? Ton pari lance le combat</h3>
+    <div id="arSolBox"><h3 class="sec">Terrain</h3>
+    <div class="ar-idees" id="arSol" role="group" aria-label="Terrain"></div></div>
+    <h3 class="sec" id="arPariTitre">Qui va gagner ? Ton pari lance le combat</h3>
     <div class="ar-pari" id="arPari" role="group" aria-label="Ton pari"></div>
-    <details class="confort-box"><summary>J'ai reçu un défi</summary><div class="ar-l"><input id="arRecu" type="text" autocomplete="off" aria-label="Lien ou code du défi" placeholder="Colle le lien ou le code" style="flex:1;width:auto;font-size:15px;text-align:left"><button id="arOuvrir" type="button" style="width:auto;padding:0 14px">Ouvrir</button></div><p id="arRecuTxt" role="status"></p></details>
+    <details class="confort-box" id="arRecuBox"><summary>J'ai reçu un défi</summary><div class="ar-l"><input id="arRecu" type="text" autocomplete="off" aria-label="Lien ou code du défi" placeholder="Colle le lien ou le code" style="flex:1;width:auto;font-size:15px;text-align:left"><button id="arOuvrir" type="button" style="width:auto;padding:0 14px">Ouvrir</button></div><p id="arRecuTxt" role="status"></p></details>
+    <details class="confort-box"><summary>J'ai un code de créateur ou de fondateur</summary><div class="ar-l"><input id="creaCode" type="text" autocomplete="off" autocapitalize="characters" aria-label="Code" placeholder="Ton code" style="flex:1;width:auto;font-size:15px;text-align:left"><button id="creaOk" type="button" style="width:auto;padding:0 14px">Valider</button></div></details>
+    <p id="creaTxt" role="status"></p><a class="pack" hidden target="_blank" rel="noopener"></a>
     <div class="menu-list"><button type="button" onclick="document.getElementById('arene').hidden=true;document.getElementById('intro').hidden=false">Retour</button></div>
   </div>
 </div>
@@ -952,6 +959,7 @@
       <button id="arDefi" type="button" class="primary">Défier un ami avec cette bataille</button>
       <p id="arCopie" role="status"></p>
       <textarea id="arLien" rows="3" readonly hidden aria-label="Texte du défi"></textarea>
+      <a class="pack" hidden target="_blank" rel="noopener"></a>
       <button id="arRevanche" type="button">Revanche : la même bataille</button>
       <button id="arChanger" type="button">Changer les armées</button>
       <button id="arAccueil" type="button">Menu principal</button>
@@ -7290,6 +7298,16 @@
     if (OPT.daltonien && u.team !== 'blue') ctx.setLineDash([4, 3]);
     ctx.beginPath(); ctx.ellipse(x, foot, def.r + 3, (def.r + 3) * 0.45, 0, 0, TAU); ctx.stroke();
     ctx.setLineDash([]);
+    // Pack Fondateur : filet doré, et une couronne pour les géants (décor, aucun avantage).
+    if (dore(u)) {
+      ctx.strokeStyle = COLORS.gold; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(x, foot, def.r + 6, (def.r + 6) * 0.45, 0, 0, TAU); ctx.stroke();
+      if (cap(u, 'gardien')) {
+        const cy = foot - def.h - 12, q = def.r * 0.5;
+        ctx.fillStyle = COLORS.gold; ctx.strokeStyle = '#3a2a08'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x - q, cy); ctx.lineTo(x - q * 1.15, cy - q * 0.9); ctx.lineTo(x - q * 0.5, cy - q * 0.4); ctx.lineTo(x, cy - q * 1.1); ctx.lineTo(x + q * 0.5, cy - q * 0.4); ctx.lineTo(x + q * 1.15, cy - q * 0.9); ctx.lineTo(x + q, cy); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+    }
     // Unité d'une autre faction sous tes ordres : second anneau à la couleur de son peuple.
     if (u.team === 'blue' && u.def.faction !== TEAM_FACTION.blue && COLORS[u.def.faction]) {
       ctx.strokeStyle = COLORS[u.def.faction];
@@ -10250,12 +10268,14 @@
   const arBudget = (camp) => camp.reduce((s, [k, n]) => s + arPrix(k) * n, 0);
   const arNom = (camp) => camp.map(([k, n]) => (n > 1 ? n + ' × ' : '') + D.UNITES[k].nom).join(' + ');
   function arParse(txt) {
-    const [corps, sol] = decodeURIComponent(String(txt || '')).split('~');
+    let brut = String(txt || '');
+    try { brut = decodeURIComponent(brut); } catch (err) { /* lien abîmé : on lit ce qu'on peut */ }
+    const [corps, ...plus] = brut.split('~'), sol = plus.find((x) => Object.prototype.hasOwnProperty.call(MAP_STYLES, x)), p = plus.find((x) => /^p\d$/.test(x)), c = plus.find((x) => /^c-/.test(x));
     const camps = corps.split('_').slice(0, 8).map((c) => c.split('+').slice(0, 4).map((s) => {
       const i = s.lastIndexOf('.'), key = s.slice(0, i), n = Math.floor(+s.slice(i + 1));
       return D.UNITES[key] && Object.prototype.hasOwnProperty.call(D.UNITES, key) && n > 0 ? [key, Math.min(AR_MAX, n)] : null;
     }).filter(Boolean)).filter((c) => c.length);
-    return camps.length > 1 ? { camps, sol: MAP_STYLES[sol] ? sol : 'prairie' } : null;
+    return camps.length > 1 ? { camps, sol: sol || 'prairie', ami: p && +p[1] < camps.length ? +p[1] : -1, code: c ? c.slice(2) : '' } : null;
   }
   const arTexte = (S) => S.camps.map((c) => c.map(([k, n]) => k + '.' + n).join('+')).join('_') + (S.sol === 'prairie' ? '' : '~' + S.sol);
   const arCartes = {};
@@ -10389,28 +10409,124 @@
     newBattle();
     showOverlay(ecran || 'intro');
   }
+  // ----- Codes de créateurs -----
+  // Un partenaire a un code. Il arrive par un lien (« ~c-LEA ») ou se tape dans l'arène ; il repart dans chaque défi partagé.
+  // Un code reçu par lien n'est pas gardé dans l'appareil ; un code tapé par le joueur, si (c'est lui qui le demande).
+  const CREA = { code: '', cfg: null };
+  const creaNom = () => { const f = CREA.cfg && CREA.cfg.partenaires && CREA.cfg.partenaires[CREA.code]; return f && f.nom ? String(f.nom) : CREA.code; };
+  function creaPose(txt, garder) {
+    const c = String(txt || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16), L = CREA.cfg && CREA.cfg.partenaires;
+    if (c.length < 3 || (L && !Object.prototype.hasOwnProperty.call(L, c))) return false;
+    CREA.code = c;
+    if (garder) try { localStorage.setItem('rixe-nations-createur', c); } catch (err) { /* stockage indisponible */ }
+    creaMontre();
+    return true;
+  }
+  const creaSuite = () => (CREA.code ? '~c-' + CREA.code : '');
+  function creaMontre() {
+    const B = (CREA.cfg && CREA.cfg.boutique) || {}, lien = /^https:\/\//.test(B.lien || '') ? (CREA.code && B.lienCode ? String(B.lienCode).replace('{CODE}', encodeURIComponent(CREA.code)) : B.lien) : '';
+    $('creaTxt').textContent = CREA.code ? 'Tu joues sous la bannière de ' + creaNom() + '.' : '';
+    for (const a of document.querySelectorAll('.pack')) { a.hidden = !lien; if (lien) { a.href = lien; a.textContent = 'Pack Fondateur' + (CREA.code ? ' : −' + (+B.remise || 20) + ' % avec ' + CREA.code : B.prix ? ' : ' + B.prix : ''); } }
+  }
+  try { CREA.code = (localStorage.getItem('rixe-nations-createur') || '').replace(/[^A-Z0-9]/g, '').slice(0, 16); } catch (err) { /* stockage indisponible */ }
+  // Hébergé avec le site, le jeu lit les mêmes réglages que lui (partenaires, boutique).
+  if (/\/jeu\/(index\.html)?$/.test(location.pathname)) {
+    const x = document.createElement('script'); x.src = '../reglages.js';
+    x.onload = () => { CREA.cfg = window.REGLAGES || null; if (CREA.code && !creaPose(CREA.code)) CREA.code = ''; creaMontre(); };
+    document.head.append(x);
+  }
+  // ----- Pack Fondateur : décor seulement (couronne et socles dorés), débloqué par le code livré avec le pack -----
+  const OR_EMPREINTE = '823ca7063d5646e880270f61fb5e8af7be51febbd9238fd7f656cab0a259bf39';
+  let fondateur = false;
+  try { fondateur = localStorage.getItem('rixe-nations-fondateur') === '1'; } catch (err) { /* stockage indisponible */ }
+  async function fondateurCode(txt) {
+    if (!window.crypto || !crypto.subtle) return false;
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('rixe:' + String(txt).toUpperCase().replace(/[^A-Z0-9]/g, '')));
+    if ([...new Uint8Array(h)].map((v) => v.toString(16).padStart(2, '0')).join('') !== OR_EMPREINTE) return false;
+    fondateur = true;
+    try { localStorage.setItem('rixe-nations-fondateur', '1'); } catch (err) { /* stockage indisponible */ }
+    return true;
+  }
+  const dore = (u) => fondateur && !tournage && (ARENE ? ARENE.pari >= 0 && u.team === ARENE.camps[ARENE.pari].team : u.team === 'blue');
+
+  // ----- Défi du jour -----
+  // La même armée à battre pour tout le monde, choisie par la date. Trois essais ; gagner en dépensant le moins possible.
+  const JOUR_1 = Date.UTC(2026, 11, 27), JOUR_ESSAIS = 3;
+  const JOUR_PAR = [870, 750, 510, 660, 685, 270, 295, 145, 750, 540, 1300, 490, 180, 200, 750, 220, 370, 270, 495, 880, 280, 690, 975, 870, 570, 360, 480, 975, 405, 925, 490, 450, 525, 840, 375, 615, 340, 775, 510, 1400, 990, 600, 600, 80, 525, 435, 450, 720, 1350, 1045, 640, 540, 360, 300, 600, 705, 945, 700, 520, 255, 855, 430, 560, 340, 400, 540, 675, 840, 690, 555, 600, 420, 345, 1040, 660, 375, 320, 540, 145, 825, 540, 825, 660, 480, 450, 795, 540, 660, 450, 700, 395, 270];
+  const jourN = () => { const d = new Date(); return Math.max(1, Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - JOUR_1) / 864e5) + 1); };
+  const JOUR_LIEUX = { prairie: 'tiennent la plaine', automne: 'gardent la vallée rousse', marais: 'campent dans le marais', neige: 'bloquent le col', steppe: 'attendent dans le désert', casse: 'occupent la casse', cendres: 'défendent les cendres' };
+  // Les géants gagneraient presque tous les défis à eux seuls : ils restent au vestiaire.
+  const jourPermis = (k) => D.UNITES[k].prix && !(D.UNITES[k].capacites && D.UNITES[k].capacites.gardien);
+  function jourCree(n) {
+    const R = rng(n * 7919 + 13), peuples = Object.keys(D.NATIONS).filter((k) => k[0] !== '_'), f = peuples[Math.floor(R() * peuples.length)], but = 900 + Math.floor(R() * 9) * 100;
+    const U = arUnites(f).filter((k) => D.UNITES[k].pv < 1000 && D.UNITES[k].vitesse > 0 && D.UNITES[k].prix), L = [];
+    while (L.length < 3) { const k = U[Math.floor(R() * U.length)]; if (!L.includes(k)) L.push(k); }
+    const w = L.map(() => 0.5 + R()), W = w.reduce((a, v) => a + v, 0), camp = L.map((k, i) => [k, Math.max(1, Math.min(20, Math.round(but * w[i] / W / arPrix(k))))]);
+    const sols = Object.keys(MAP_STYLES), sol = sols[Math.floor(R() * sols.length)];
+    return { n, camp, sol, budget: Math.round(arBudget(camp) * 0.12) * 10, titre: 'Les ' + (f === 'abysses' ? 'guerriers des abysses' : f === 'mecanique' ? 'machines de la Horde' : f === 'syndicat' ? 'plongeurs du Syndicat' : f === 'passepartout' ? 'ferrailleurs de Passepartout' : f === 'royaume' ? 'chevaliers du Royaume' : D.FACTIONS[f].nom) + ' ' + JOUR_LIEUX[sol] };
+  }
+  const jourLit = (n) => { try { const o = JSON.parse(localStorage.getItem('rixe-nations-jour') || 'null'); if (o && o.n === n && Array.isArray(o.e)) return o; } catch (err) { /* stockage indisponible */ } return JOUR.garde && JOUR.garde.n === n ? JOUR.garde : { n, e: [] }; };
+  const jourEcrit = (o) => { JOUR.garde = o; try { localStorage.setItem('rixe-nations-jour', JSON.stringify(o)); } catch (err) { /* stockage indisponible */ } };
+  const JOUR = { def: null, garde: null };
+  // Étoiles : 3 si on dépense à peine plus que la meilleure armée trouvée par l'ordinateur, 1 pour toute victoire.
+  const jourEtoiles = (n, cout, budget) => { const par = JOUR_PAR[n - 1] || budget * 0.55; return cout <= par * 1.15 ? 3 : cout <= par * 1.5 ? 2 : 1; };
+  function jourOuvre() {
+    unlockAudio();
+    const d = JOUR.def = jourCree(jourN());
+    arS = { camps: [[['roy-fantassin', Math.max(1, Math.floor(d.budget * 0.6 / arPrix('roy-fantassin')))]], d.camp], sol: d.sol, ami: -1, code: '', jour: d.n };
+    arRender(); showOverlay('arene'); $('arene').scrollTop = 0;
+  }
+  function jourTexte() {
+    const d = JOUR.def, o = jourLit(d.n), g = o.e.filter((x) => x.ok), m = g.length ? Math.min(...g.map((x) => x.c)) : 0, base = arBase();
+    return 'Rixe Nations, défi n° ' + d.n + '\n' + [0, 1, 2].map((i) => (o.e[i] ? (o.e[i].ok ? '🟩' : '🟥') : '⬛')).join('') + (m ? ' ' + '⭐'.repeat(jourEtoiles(d.n, m, d.budget)) : '') + '\n' +
+      (m ? 'Gagné pour ' + m + ' pièces sur ' + d.budget + '. Tu fais mieux ?' : o.e.length < JOUR_ESSAIS ? 'Pas encore gagné. Tu y arrives, toi ?' : 'Battu trois fois. Venge-moi.') + (base ? '\n' + base + '#/jour' + creaSuite() : '');
+  }
+
   // ----- Écran de l'arène -----
   let arS = arParse(AR_IDEES[3][1]);
   const arPeuples = [...Object.keys(D.NATIONS).filter((k) => k[0] !== '_'), 'chaos'];
   const arUnites = (f) => Object.keys(D.UNITES).filter((k) => (f === 'chaos' ? k === BEAST || k === SPAWNLING : arFaction(k) === f && !/-sec-/.test(k) && D.UNITES[k].attaque));
   const arPeupleNom = (f) => (f === 'chaos' ? 'La Faille' : D.FACTIONS[f].nom);
   function arRender() {
-    const plein = arS.camps.length > 2;
+    const plein = arS.camps.length > 2, jour = arS.jour && JOUR.def;
+    for (const id of ['arIdees', 'arEgal', 'arSolBox', 'arRecuBox']) $(id).hidden = !!jour;
+    $('arIntro').textContent = jour ? 'Défi du jour n° ' + jour.n + '. ' + jour.titre + ' : la même armée pour tout le monde. Bats-la en dépensant le moins possible, avec les peuples que tu veux. Géants interdits.'
+      : "Compose deux armées, parie sur l'une d'elles et regarde. Le combat est joué pour de vrai : personne ne connaît la fin.";
+    $('arAmi').hidden = !(arS.ami >= 0) || !!jour;
+    if (arS.ami >= 0) $('arAmi').textContent = 'La personne qui te défie parie sur : ' + (plein ? D.UNITES[arS.camps[arS.ami][0][0]].nom : arNom(arS.camps[arS.ami])) + '. Et toi ?';
+    if (jour) { jourRender(jour); return; }
+    $('arPariTitre').textContent = 'Qui va gagner ? Ton pari lance le combat';
     $('arCamps').innerHTML = plein
       ? '<p>' + arS.camps.map((c) => '<b>' + esc(arNom(c)) + '</b>').join(', ') + '. Un seul restera debout.</p><button type="button" data-ar="duel">Revenir à un duel</button>'
-      : arS.camps.map((camp, i) => '<fieldset><legend>' + (i ? 'Camp rouge' : 'Camp bleu') + ' <small>valeur ' + arBudget(camp) + '</small></legend>' + camp.map(([k, n], j) => {
-        const f = arFaction(k);
-        return '<div class="ar-l"><img src="' + esc(D.UNITES[k].img) + '" alt=""><div><select aria-label="Peuple" data-f="' + i + '.' + j + '">' + arPeuples.map((p) => '<option value="' + p + '"' + (p === f ? ' selected' : '') + '>' + esc(arPeupleNom(p)) + '</option>').join('') +
-          '</select><select aria-label="Unité" data-u="' + i + '.' + j + '">' + arUnites(f).map((q) => '<option value="' + q + '"' + (q === k ? ' selected' : '') + '>' + esc(D.UNITES[q].nom) + '</option>').join('') +
-          '</select></div><input type="number" inputmode="numeric" min="1" max="' + AR_MAX + '" value="' + n + '" aria-label="Nombre" data-n="' + i + '.' + j + '">' +
-          (camp.length > 1 ? '<button type="button" data-ar="moins" data-i="' + i + '" data-j="' + j + '" aria-label="Retirer">×</button>' : '') + '</div>';
-      }).join('') + (camp.length < 3 ? '<button type="button" data-ar="plus" data-i="' + i + '">Ajouter une unité</button>' : '') + '</fieldset>').join('');
+      : arS.camps.map((camp, i) => '<fieldset><legend>' + (i ? 'Camp rouge' : 'Camp bleu') + ' <small>valeur ' + arBudget(camp) + '</small></legend>' + arLigne(camp, i) + '</fieldset>').join('');
     $('arEgal').hidden = plein;
     $('arSol').innerHTML = Object.entries(MAP_STYLES).map(([k, s]) => '<button type="button" data-sol="' + k + '"' + (k === arS.sol ? ' class="on" aria-pressed="true"' : '') + '>' + esc(s.nom) + '</button>').join('');
     $('arPari').innerHTML = arS.camps.map((c, i) => '<button type="button" class="' + (plein ? '' : 'primary') + '" data-pari="' + i + '">' + esc(plein ? D.UNITES[c[0][0]].nom : arNom(c)) + '</button>').join('');
   }
+  // Une ligne d'unité modifiable, commune à l'arène libre et au défi du jour.
+  const arLigne = (camp, i) => camp.map(([k, n], j) => {
+    const f = arFaction(k);
+    return '<div class="ar-l"><img src="' + esc(D.UNITES[k].img) + '" alt=""><div><select aria-label="Peuple" data-f="' + i + '.' + j + '">' + arPeuples.filter((p) => !arS.jour || p !== 'chaos').map((p) => '<option value="' + p + '"' + (p === f ? ' selected' : '') + '>' + esc(arPeupleNom(p)) + '</option>').join('') +
+      '</select><select aria-label="Unité" data-u="' + i + '.' + j + '">' + arUnites(f).filter((q) => !arS.jour || jourPermis(q)).map((q) => '<option value="' + q + '"' + (q === k ? ' selected' : '') + '>' + esc(D.UNITES[q].nom) + (arS.jour ? ' (' + arPrix(q) + ')' : '') + '</option>').join('') +
+      '</select></div><input type="number" inputmode="numeric" min="1" max="' + AR_MAX + '" value="' + n + '" aria-label="Nombre" data-n="' + i + '.' + j + '">' +
+      (camp.length > 1 ? '<button type="button" data-ar="moins" data-i="' + i + '" data-j="' + j + '" aria-label="Retirer">×</button>' : '') + '</div>';
+  }).join('') + (camp.length < 3 ? '<button type="button" data-ar="plus" data-i="' + i + '">Ajouter une unité</button>' : '');
+  function jourRender(d) {
+    const cout = arBudget(arS.camps[0]), o = jourLit(d.n), reste = JOUR_ESSAIS - o.e.length, trop = cout > d.budget;
+    $('arCamps').innerHTML = '<fieldset class="ar-foe"><legend>À battre <small>valeur ' + arBudget(d.camp) + '</small></legend>' + d.camp.map(([k, n]) => '<div class="ar-l"><img src="' + esc(D.UNITES[k].img) + '" alt=""><div><b>' + n + ' × ' + esc(D.UNITES[k].nom) + '</b></div></div>').join('') + '</fieldset>' +
+      '<fieldset class="ar-moi"><legend>Ton armée <small>' + cout + ' pièces sur ' + d.budget + '</small></legend><div class="ar-bourse' + (trop ? ' trop' : '') + '"><i style="width:' + Math.min(100, cout / d.budget * 100) + '%"></i></div>' + arLigne(arS.camps[0], 0) + '</fieldset>';
+    $('arPariTitre').textContent = reste > 0 ? 'Essai ' + (o.e.length + 1) + ' sur ' + JOUR_ESSAIS : 'Tes trois essais sont joués. Tu peux continuer pour le plaisir.';
+    $('arPari').innerHTML = '<button type="button" class="primary" data-pari="0"' + (trop ? ' disabled' : '') + '>' + (trop ? 'Trop cher de ' + (cout - d.budget) + ' pièces' : 'Lancer l\'assaut') + '</button>';
+  }
   function arLance(pari) {
     unlockAudio();
+    if (arS.jour) {
+      // L'essai compte dès le départ : quitter en plein combat, c'est l'avoir perdu.
+      const d = JOUR.def, o = jourLit(d.n), c = arBudget(arS.camps[0]);
+      if (c > d.budget) return;
+      JOUR.essai = o.e.length < JOUR_ESSAIS ? o.e.length : -1;
+      if (JOUR.essai >= 0) { o.e.push({ ok: false, c }); jourEcrit(o); }
+    }
     arSetup(arS);
     ARENE.pari = pari;
     document.documentElement.classList.add('arene');
@@ -10429,18 +10545,26 @@
       const ok = A.fin && A.camps.indexOf(A.fin) === A.pari;
       $('arFinTitre').textContent = A.fin ? (ok ? 'Pari gagné !' : 'Pari perdu') : 'Match nul';
       $('arFinTxt').textContent = A.fin ? A.fin.nom + ' l\'emporte en ' + Math.round(A.finT) + ' secondes, avec ' + A.reste + (A.reste > 1 ? ' survivants' : ' survivant') + ' sur ' + A.fin.n0 + '.' : 'Plus personne debout.';
-      $('arLien').value = ''; $('arLien').hidden = true;
+      $('arLien').value = ''; $('arLien').hidden = true; $('arCopie').textContent = '';
+      $('arDefi').textContent = arS.jour ? 'Partager mon résultat' : 'Défier un ami avec cette bataille';
+      $('arRevanche').textContent = arS.jour ? 'Retenter avec la même armée' : 'Revanche : la même bataille';
+      if (arS.jour) {
+        const d = JOUR.def, o = jourLit(d.n), c = arBudget(arS.camps[0]);
+        if (ok && JOUR.essai >= 0) { o.e[JOUR.essai].ok = true; jourEcrit(o); }
+        $('arFinTitre').textContent = ok ? 'Gagné ! ' + '★'.repeat(jourEtoiles(d.n, c, d.budget)) + '☆'.repeat(3 - jourEtoiles(d.n, c, d.budget)) : A.fin ? 'Raté' : 'Match nul';
+        const par = JOUR_PAR[d.n - 1];
+        $('arFinTxt').textContent = (ok ? 'Tu as dépensé ' + c + ' pièces sur ' + d.budget + '.' : 'Il restait ' + A.reste + ' ennemi' + (A.reste > 1 ? 's' : '') + ' debout.') + (par ? ' Le Chroniqueur y arrive avec ' + par + '.' : '') + (o.e.length < JOUR_ESSAIS ? ' Il te reste ' + (JOUR_ESSAIS - o.e.length) + ' essai' + (JOUR_ESSAIS - o.e.length > 1 ? 's' : '') + '.' : '');
+      } else if (arS.ami >= 0 && A.fin) $('arFinTxt').textContent += A.camps.indexOf(A.fin) === arS.ami ? ' La personne qui te défiait avait vu juste.' : ' La personne qui te défiait s\'est trompée : dis-le-lui.';
       paused = true;
       showOverlay('areneFin');
     }
   }
-  const arLien = () => {
-    const base = window.self === window.top && /^https?:/.test(location.protocol) ? location.href.split('#')[0] : LIEN_PUBLIC;
-    return base ? base + '#/arene/' + arTexte(arS) : '';
-  };
+  const arBase = () => (window.self === window.top && /^https?:/.test(location.protocol) ? location.href.split('#')[0] : LIEN_PUBLIC);
+  const arLien = () => { const base = arBase(); return base ? base + '#/arene/' + arTexte(arS) + (ARENE && ARENE.pari >= 0 ? '~p' + ARENE.pari : '') + creaSuite() : ''; };
   async function arPartage() {
     const lien = arLien(), noms = arS.camps.length > 2 ? 'Les géants de Rixe Nations' : arS.camps.map(arNom).join(' contre ');
-    const txt = noms + ' : qui gagne, d\'après toi ?' + (lien ? ' ' + lien : ' Code de l\'arène : ' + arTexte(arS));
+    const mien = ARENE && ARENE.pari >= 0 && arS.camps.length === 2 ? ' Moi, j\'ai parié sur ' + arNom(arS.camps[ARENE.pari]) + '.' : '';
+    const txt = arS.jour ? jourTexte() : noms + ' : qui gagne, d\'après toi ?' + mien + (lien ? ' ' + lien : ' Code de l\'arène : ' + arTexte(arS));
     try { if (navigator.share && matchMedia('(pointer: coarse)').matches) { await navigator.share({ text: txt }); return; } } catch (err) { if (err && err.name === 'AbortError') return; }
     $('arLien').hidden = false; $('arLien').value = txt;
     try { await navigator.clipboard.writeText(txt); $('arCopie').textContent = 'Défi copié : colle-le où tu veux.'; }
@@ -10449,16 +10573,24 @@
   $('arIdees').innerHTML = AR_IDEES.map(([t], i) => '<button type="button" data-idee="' + i + '">' + esc(t) + '</button>').join('');
   // Hors de claude.ai, la coop en ligne n'existe pas : on n'en propose pas le bouton.
   if (!window.claude) $('btnCoop').hidden = true;
-  $('btnArene').addEventListener('click', () => { unlockAudio(); arRender(); showOverlay('arene'); });
+  $('btnArene').addEventListener('click', () => { unlockAudio(); if (arS.jour) arS = arParse(AR_IDEES[3][1]); arRender(); showOverlay('arene'); });
+  $('btnJour').addEventListener('click', jourOuvre);
+  $('jourNum').textContent = 'n° ' + jourN() + ', la même armée à battre pour tout le monde';
+  $('creaOk').addEventListener('click', async () => {
+    const t = $('creaCode').value;
+    if (await fondateurCode(t)) { $('creaCode').value = ''; $('creaTxt').textContent = 'Merci, fondateur ! Couronne et socles dorés sont à toi.'; return; }
+    if (creaPose(t, true)) { $('creaCode').value = ''; return; }
+    $('creaTxt').textContent = 'Ce code n\'existe pas. Vérifie les lettres.';
+  });
   $('arene').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     if (b.dataset.idee) arS = arParse(AR_IDEES[+b.dataset.idee][1]);
     else if (b.dataset.sol) arS.sol = b.dataset.sol;
     else if (b.dataset.pari) { arLance(+b.dataset.pari); return; }
-    else if (b.dataset.ar === 'plus') arS.camps[+b.dataset.i].push([arUnites(arFaction(arS.camps[+b.dataset.i][0][0]))[0], 5]);
+    else if (b.dataset.ar === 'plus') arS.camps[+b.dataset.i].push([arUnites(arFaction(arS.camps[+b.dataset.i][0][0]))[0], arS.jour ? 1 : 5]);
     else if (b.dataset.ar === 'moins') arS.camps[+b.dataset.i].splice(+b.dataset.j, 1);
-    else if (b.dataset.ar === 'duel') arS = { camps: arS.camps.slice(0, 2), sol: arS.sol };
+    else if (b.dataset.ar === 'duel') arS = { camps: arS.camps.slice(0, 2), sol: arS.sol, ami: -1, code: '' };
     else if (b.id === 'arEgal') {
       // Même valeur des deux côtés : on ajuste l'effectif du second camp.
       const [a, c] = arS.camps, k = arBudget(a) / arBudget(c);
@@ -10470,6 +10602,7 @@
     const t = e.target, ref = t.dataset.f || t.dataset.u || t.dataset.n;
     if (!ref) return;
     const [i, j] = ref.split('.').map(Number), l = arS.camps[i][j];
+    arS.ami = -1;
     if (t.dataset.f) l[0] = arUnites(t.value)[0];
     else if (t.dataset.u) l[0] = t.value;
     else l[1] = Math.max(1, Math.min(AR_MAX, Math.round(+t.value) || 1));
@@ -10484,12 +10617,17 @@
   $('arOuvrir').addEventListener('click', () => {
     const m = /([a-z-]+\.\d+[a-z0-9.+_%~-]*)\s*$/i.exec($('arRecu').value), S = m && arParse(m[1]);
     $('arRecuTxt').textContent = S ? '' : 'Je ne reconnais pas ce défi. Colle le message entier.';
-    if (S) { arS = S; $('arRecu').value = ''; arRender(); $('arene').scrollTop = 0; }
+    if (S) { if (S.code) creaPose(S.code); arS = S; $('arRecu').value = ''; arRender(); $('arene').scrollTop = 0; }
   });
   // Un défi reçu par lien ouvre directement l'arène, camps déjà composés : il ne reste qu'à parier.
   function arDepuisLien() {
+    const j = /^#\/?jour(?:~c-([A-Za-z0-9]+))?$/.exec(location.hash);
+    if (j && !running) { if (j[1]) creaPose(j[1]); jourOuvre(); return; }
+    const seul = /^#\/?code-([A-Za-z0-9]+)$/.exec(location.hash);
+    if (seul) { creaPose(seul[1]); return; }
     const m = /^#\/?arene[/=](.+)$/.exec(location.hash), S = m && arParse(m[1]);
     if (!S || running) return;
+    if (S.code) creaPose(S.code);
     arS = S; arRender(); showOverlay('arene');
   }
   window.addEventListener('hashchange', arDepuisLien);
@@ -10526,6 +10664,7 @@
   newBattle();
   requestAnimationFrame(frame);
   arDepuisLien();
+  creaMontre();
   // Accès de test (outil de vérification automatique) : lecture seule de l'état.
   const dumpMap = (i, k) => {
     const c = typeof i === 'number' ? D.CARTES[i] : i, d = dimOf(c), cv = newCanvas(d.w * k, d.h * k), t0 = performance.now();
@@ -10537,6 +10676,7 @@
     on(v) { tournage = v !== false; journalSons = tournage ? [] : null; }, sons() { const l = journalSons; journalSons = []; return l; },
     arene(txt) { arSetup(arParse(txt)); running = true; }, get A() { return ARENE; }, n: () => ARENE.camps.map(arN), pv: () => ARENE.camps.map((c) => Math.round(arPV(c))),
     pas(dt, k) { for (let i = 0; i < (k || 1); i++) update(dt); }, dessine: draw, get monde() { return [WORLD_W, WORLD_H]; }, prix: arPrix, marge: arMarge, cam, budget: (t) => arParse(t).camps.map(arBudget), get corps() { return corpses.length; },
+    jour: jourCree, etoiles: jourEtoiles, texte: (S) => S.map((c) => c.map(([k, n]) => k + '.' + n).join('+')).join('_'),
     // Combien de fois chaque camp gagne-t-il ? La même bataille, rejouée n fois sans dessin.
     cent(txt, n) {
       const S = arParse(txt), g = S.camps.map(() => 0), d = [], survie = [];

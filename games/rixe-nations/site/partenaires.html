@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partenaires Rixe Nations</title>
+<meta name="claude:search" content="Page du programme partenaires du jeu Rixe Nations : un code par créateur, 25 % sur chaque Pack Fondateur vendu, sept capitaines pour sept peuples, un calculateur de gains, les règles et comment candidater. Page illustrée corail, violette et jaune.">
+<meta name="description" content="Deviens capitaine d'un peuple de Rixe Nations : ton code, 25 % sur chaque vente, ta bannière dans le jeu."><link rel="icon" href="favicon.png">
+<meta property="og:title" content="Rixe Nations cherche ses Sept Capitaines"><meta property="og:image" content="partage.jpg">
+<style>
+@font-face{font-family:Lilita;src:url(lilita-one.woff2);font-display:swap}@font-face{font-family:Nunito;src:url(nunito.woff2);font-weight:400 800;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffd45c,#231a38);--ink:light-dark(#21182f,#fff3d0);--carte:light-dark(#fff6da,#33274f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lilita,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}h1{font-size:clamp(38px,7vw,68px)}h2{font-size:clamp(28px,4vw,42px);margin-bottom:18px}h3{font-size:23px}
+p{margin:0 0 12px;max-width:66ch}img{max-width:100%;display:block}a{color:inherit}
+.band{padding-block:clamp(36px,5vw,68px);padding-inline:max(5vw,16px)}.in{max-width:1180px;margin:auto}.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+header{background:#ff5b3a;color:#21100b}header a{font-weight:800;text-decoration:none}header .in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:24px 48px;align-items:end}header nav{grid-column:1/-1}header img{max-height:330px;justify-self:end}
+.bt{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border:0;border-radius:14px;background:#5b32b4;color:#fff;font:800 18px/1.15 Nunito,sans-serif;text-decoration:none;box-shadow:0 5px 0 #341a70;cursor:pointer}:focus-visible{outline:4px solid #2aa7ff;outline-offset:3px}
+ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;counter-reset:n}ol li{background:var(--carte);border-radius:18px;padding:18px 20px;counter-increment:n}ol li::before{content:counter(n);font:44px/1 Lilita;color:#ff5b3a;display:block;margin-bottom:6px}
+.v{background:#5b32b4;color:#fff}.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,60px);align-items:center}label{display:block;font-weight:800;margin-bottom:18px}input[type=range]{display:block;width:100%;height:44px;accent-color:#ffd45c}output{font-weight:800}
+.gain{font:clamp(54px,9vw,104px)/1 Lilita;margin:0;color:#ffd45c}
+.cap{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,235px),1fr));gap:18px}.cap figure{margin:0;border-radius:20px;padding:16px;color:#fff;background:var(--c);display:flex;flex-direction:column}.cap img{height:150px;width:100%;object-fit:contain;margin-bottom:10px;filter:drop-shadow(0 8px 0 #0003)}.cap small{font-size:15px;margin-top:auto;font-weight:800}
+.n{background:#21182f;color:#fff3d0}ul{padding-left:22px;margin:0}ul li{margin-bottom:8px;max-width:68ch}textarea{width:100%;min-height:220px;font:16px/1.5 Nunito,sans-serif;padding:16px;border-radius:14px;border:0;background:#fff6da;color:#21182f}
+@media(max-width:760px){header .in,.calc{grid-template-columns:minmax(0,1fr)}header img{display:none}}
+</style></head><body>
+<header class="band"><div class="in"><nav><a href="./">← Rixe Nations</a></nav><div><h1>Sept peuples cherchent leur capitaine</h1><p style="margin-top:14px;font-size:19px">Tu fais des vidéos, tu streames ou tu animes une communauté ? Prends la tête d'un peuple. Tu reçois un code, et tu gagnes <b data-part>25</b> % sur chaque Pack Fondateur vendu grâce à lui.</p><div class="row"><a class="bt" href="#candidater">Devenir capitaine</a></div></div><img src="img/colosse-dore.webp" alt="Un géant couronné"></div></header>
+<section class="band"><div class="in"><h2>Comment ça marche</h2><ol>
+<li><h3>Tu choisis ton peuple</h3><p>Un seul capitaine par peuple et par saison d'un mois. Premier arrivé, premier servi.</p></li>
+<li><h3>Tu reçois ton code</h3><p>Il donne <b data-remise>20</b> % de réduction sur le pack, et ta bannière dans l'Arène à tous ceux qui l'entrent, même gratuitement.</p></li>
+<li><h3>Il voyage tout seul</h3><p>Quand un joueur venu de toi partage un défi, ton code part avec. Ses amis arrivent sous ta bannière.</p></li>
+<li><h3>Tu es payé chaque mois</h3><p><b data-part>25</b> % du prix hors taxe, dès 20 € de gains, avec le détail des ventes.</p></li></ol></div></section>
+<section class="band v"><div class="in calc"><div><h2>Combien je gagnerais ?</h2><label>Vues par mois : <output id="oV"></output><input type="range" id="vues" min="3" max="6" step="0.05" value="4.7"></label><label>Spectateurs qui achètent avec ton code : <output id="oT"></output><input type="range" id="taux" min="1" max="50" step="1" value="5"></label><p>C'est une simulation, pas une promesse : la plupart des spectateurs regardent sans acheter. Commence par un taux bas.</p></div><div><p style="font-weight:800;margin:0">Par mois, environ</p><p class="gain" id="gain" aria-live="polite"></p><p id="detail"></p></div></div></section>
+<section class="band"><div class="in"><h2>Les Sept Capitaines</h2><div class="cap" id="cap"></div></div></section>
+<section class="band n"><div class="in"><h2>Les règles, en clair</h2><ul>
+<li><b>Signale le partenariat.</b> Chaque vidéo ou publication avec ton code porte la mention « Publicité » ou « Collaboration commerciale », visible tout du long. C'est la loi.</li>
+<li><b>Dis ce que tu penses.</b> Tu peux critiquer le jeu. On ne relit pas tes vidéos et on n'exige rien.</li>
+<li><b>Pas de triche.</b> Pas de spam, de faux comptes, d'achats sur ton propre code ni de publicité payée sur le nom du jeu. Une vente remboursée ne rapporte rien.</li>
+<li><b>Un accord écrit dès le départ.</b> Il devient obligatoire à partir de 1 000 € hors taxe par an.</li>
+<li><b>Moins de 18 ans ?</b> Il faut l'accord écrit de tes parents, et ce sont eux qui signent.</li>
+<li><b>Tu arrêtes quand tu veux.</b> Tes gains déjà acquis te sont versés.</li></ul></div></section>
+<section class="band" id="candidater"><div class="in"><h2>Candidater en deux minutes</h2><p id="ou"></p><textarea id="msg" aria-label="Message de candidature">Bonjour, je veux devenir capitaine.
+
+Mon nom ou pseudo :
+Mon compte (lien) :
+Mon peuple préféré, et le deuxième si le premier est pris :
+Le code que j'aimerais (3 à 16 lettres) :
+La première bataille que je veux filmer :
+J'ai plus de 18 ans : oui / non</textarea><div class="row"><button class="bt" id="copier" type="button">Copier le message</button></div><p id="ok" role="status" style="margin-top:12px"></p></div></section>
+<script src="reglages.js"></script><script>{
+const R=window.REGLAGES,B=R.boutique||{},$=(i)=>document.getElementById(i),esc=(s)=>String(s).replace(/[&<>"']/g,(c)=>'&#'+c.charCodeAt(0)+';'),part=+B.part||25,remise=+B.remise||20,prix=parseFloat(String(B.prix||'5,99').replace(',','.'))||5.99;
+for(const e of document.querySelectorAll('[data-part]'))e.textContent=part;for(const e of document.querySelectorAll('[data-remise]'))e.textContent=remise;
+// Gain par vente : prix réduit, TVA de 20 % retirée, puis la part du partenaire.
+const parVente=prix*(1-remise/100)/1.2*part/100,f=(n,d)=>n.toLocaleString('fr-FR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0});
+function calc(){const v=Math.round(10**+$('vues').value/100)*100,t=+$('taux').value,n=Math.round(v*t/10000);$('oV').textContent=f(v);$('oT').textContent=f(t)+' sur 10 000';$('gain').textContent=f(n*parVente)+' €';$('detail').textContent=f(n)+' vente'+(n>1?'s':'')+' × '+f(parVente,2)+' € pour toi, sur un pack vendu '+f(prix*(1-remise/100),2)+' € avec ton code.';}
+$('vues').addEventListener('input',calc);$('taux').addEventListener('input',calc);calc();
+const P=[['royaume','Royaume','#a14f73'],['reptiliens','Reptiliens','#a8452c'],['mecanique','Horde mécanique','#59616b'],['abysses','Peuple des abysses','#1f7a81'],['syndicat','Syndicat des profondeurs','#33713e'],['militaires','Militaires','#2f6da3'],['passepartout','Compagnie Passepartout','#8a5a28']],E=Object.entries(R.partenaires||{});
+$('cap').innerHTML=P.map(([k,n,c])=>{const e=E.find(([,p])=>p.peuple===k),l=e&&/^https:\/\//.test(e[1].lien||'')?e[1].lien:'';return '<figure style="--c:'+c+'"><img src="img/'+k+'.webp" alt="" loading="lazy"><h3>'+n+'</h3><small>'+(e?'Capitaine : '+(l?'<a href="'+esc(l)+'">'+esc(e[1].nom)+'</a>':esc(e[1].nom))+', code '+esc(e[0]):'Place libre')+'</small></figure>';}).join('');
+$('ou').textContent=R.contact?'Complète ce message et envoie-le à '+R.contact+'. Réponse sous une semaine.':'Complète ce message. L\'adresse où l\'envoyer arrive avec l\'ouverture du site.';
+$('copier').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').value);$('ok').textContent='Message copié.';}catch(x){$('msg').select();$('ok').textContent='Sélectionné : copie-le à la main.';}});
+}</script></body></html>

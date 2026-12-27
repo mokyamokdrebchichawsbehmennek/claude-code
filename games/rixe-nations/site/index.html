@@ -40,8 +40,12 @@ details summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;alig
 footer{background:#21182f;color:#fff3d0;font-size:15px}footer .in{display:grid;gap:12px}footer p{max-width:80ch}
 @media(max-width:860px){#quiz .in{grid-template-columns:minmax(0,1fr)}#quiz .art{display:none}.arbre{grid-template-columns:minmax(0,1fr)}nav .c{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style></head><body>
-<header><nav><b>Rixe Nations</b><a class="c" href="#quiz">Le quiz</a><a class="c" href="#arene">L'Arène</a><a class="c" href="#tournoi">Le tournoi</a><a data-jeu href="jeu/">Jouer</a></nav>
+.jour{background:#21182f;color:#fff3d0}.jour .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,5vw,64px);align-items:center}.carres{background:#fff6da;color:#21182f;border-radius:22px;padding:22px 26px;font-size:19px;line-height:1.6;white-space:pre-line;font-weight:700}.carres b{display:block;font:30px Lilita;letter-spacing:4px}
+#code{max-width:none;background:#1f7a81;color:#fff;padding:14px max(5vw,16px);font-weight:800;text-align:center}#code[hidden]{display:none}
+#pack .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}#pack img{max-height:420px;margin:auto;filter:drop-shadow(0 12px 0 #0002)}#pack li{margin-bottom:8px}#pack ul{padding-left:22px}.prix{font:clamp(40px,6vw,64px)/1 Lilita;margin:18px 0}
+@media(max-width:860px){.jour .in,#pack .in{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><p id="code" hidden></p>
+<header><nav><b>Rixe Nations</b><a class="c" href="#quiz">Le quiz</a><a class="c" href="#arene">L'Arène</a><a class="c" href="#tournoi">Le tournoi</a><a class="c" href="#pack">Le pack</a><a data-jeu href="jeu/">Jouer</a></nav>
 <video id="fond" src="bataille.mp4" poster="bataille.jpg" autoplay muted loop playsinline aria-label="Bataille filmée dans le jeu"></video>
 <div class="band"><div class="in"><h1>Sept peuples, une arène.<br>Qui gagne ?</h1><p>Un jeu de stratégie gratuit, dans le navigateur, sur téléphone et ordinateur. Pas de compte à créer.</p>
 <div class="row"><a class="bt" data-jeu href="jeu/">Jouer maintenant</a><a class="bt clair" href="#quiz">Quel peuple es-tu ?</a></div></div></div></header>
@@ -50,13 +54,19 @@ footer{background:#21182f;color:#fff3d0;font-size:15px}footer .in{display:grid;g
 <div class="art" aria-hidden="true"><img src="img/mecanique.webp" alt="" style="left:0;bottom:0;width:46%"><img src="img/abysses.webp" alt="" style="right:4%;bottom:14%;width:48%"><img src="img/reptiliens.webp" alt="" style="left:30%;bottom:-6%;width:40%"></div></div>
 <div class="q" id="boite" aria-live="polite"></div></div></section>
 
+<section class="band jour" id="jour"><div class="in"><div><h2>Le défi du jour</h2><p style="margin:14px 0 22px">Chaque jour, une armée à battre, la même pour tout le monde. Trois essais, un budget, et une seule question : qui gagne en dépensant le moins ? Partage tes carrés, sans révéler ta solution.</p><a class="bt" id="btJour" href="jeu/">Jouer le défi du jour</a></div><div class="carres" aria-label="Exemple de résultat partagé">Rixe Nations, défi n° 12
+<b>🟥🟩⬛ ⭐⭐</b>Gagné pour 640 pièces sur 1 100.
+Tu fais mieux ?</div></div></section>
+
 <section class="band" id="arene"><div class="in"><h2>Fais ton pronostic</h2><p style="margin-top:12px">Chaque affiche a été rejouée 100 fois par l'ordinateur. Parie d'abord, regarde les chiffres ensuite, puis lance la bataille toi-même : elle n'est jamais deux fois la même.</p><div class="aff" id="affiches"></div></div></section>
 
 <section class="band" id="tournoi"><div class="in"><h2>La Guerre des Sept</h2><p style="margin-top:12px">Un match par vidéo. Tu votes en commentaire avant la fin, et le peuple qui reçoit le plus de voix entre dans son match suivant avec un renfort. Sept peuples, donc un exempté : les Militaires attendent en demi-finale.</p><div class="arbre" id="arbre"></div></div></section>
 
 <section class="band"><div class="in"><h2>Choisis ton camp</h2><div class="peuples" id="peuples"></div><div class="row" style="margin-top:34px"><a class="bt" data-jeu href="jeu/">Jouer gratuitement</a><span id="comptes" class="row"></span></div></div></section>
 
-<footer class="band"><div class="in"><p><b>Comment c'est fait.</b> Rixe Nations est un petit jeu indépendant. Le code, une partie des images et la musique ont été créés avec l'aide d'une intelligence artificielle ; les décors et certains sons viennent de bibliothèques libres (CC0). La liste complète est dans les crédits du jeu.</p><p>Les vidéos montrent de vraies batailles du jeu, parfois accélérées, jamais truquées. Ce site ne dépose aucun cookie et ne collecte rien : le quiz reste dans ton navigateur.</p><p><a href="presse.html">Presse et créateurs de vidéos</a></p><p id="editeur"></p></div></footer>
+<section class="band" id="pack" style="background:var(--violet);color:#fff"><div class="in"><img src="img/colosse-dore.webp" alt="Un géant couronné, socle doré" loading="lazy"><div><h2>Le Pack Fondateur</h2><p style="margin:14px 0">Le jeu est gratuit et le restera. Si tu veux l'aider à grandir, ce pack paie la suite et les créateurs qui en parlent.</p><ul><li>La couronne et les socles dorés dans le jeu. Du décor : payer ne rend jamais plus fort.</li><li>L'album des 14 musiques originales, en MP3.</li><li>Huit fonds d'écran pour ton téléphone.</li><li>Ton nom dans la liste des fondateurs, si tu le souhaites.</li></ul><p class="prix" id="prix"></p><div class="row" id="achat"></div><p id="fond" style="margin-top:18px"></p></div></div></section>
+
+<footer class="band"><div class="in"><p><b>Comment c'est fait.</b> Rixe Nations est un petit jeu indépendant. Le code, une partie des images et la musique ont été créés avec l'aide d'une intelligence artificielle ; les décors et certains sons viennent de bibliothèques libres (CC0). La liste complète est dans les crédits du jeu.</p><p>Les vidéos montrent de vraies batailles du jeu, parfois accélérées, jamais truquées. Ce site ne dépose aucun cookie et ne collecte rien : le quiz reste dans ton navigateur. Le code d'un créateur ne voyage que dans l'adresse des liens.</p><p><a href="partenaires.html">Devenir partenaire</a> · <a href="presse.html">Presse et créateurs de vidéos</a></p><p id="editeur"></p></div></footer>
 
 <script src="reglages.js"></script>
 <script>{
@@ -69,7 +79,7 @@ const P={
  abysses:['Peuple des abysses','#1f7a81','Requins, murènes et mères-tortues. La marée est avec eux.','La marée monte toujours.','Ondin des Courants','Calme en surface, un requin en dessous. On te sous-estime une fois, pas deux.'],
  mecanique:['Horde mécanique','#59616b','Des robots qui réparent des robots qui frappent très fort.','VOTRE NATION EST INEFFICACE. CORRECTION EN COURS.','MÈRE-IA','Tu optimises ta tournée de courses. Tu as raison, et c\'est agaçant.'],
  syndicat:['Syndicat des profondeurs','#33713e','Scaphandres, torpilles et crocodiles syndiqués.','Tout se négocie, sauf votre reddition : elle est déjà signée.','Amirale Brück','Tu lis les petites lignes. Personne ne t\'a jamais fait payer le supplément.'],
- passepartout:['Compagnie Passepartout','#8a5a28','Ferrailleurs voyageurs. Tout roule, rien n\'est d\'origine.','Chouette coin ! Dommage qu\'on doive le raser, hein ?','Caporal Rouillard','Tu répares tout avec du scotch et de l\'optimisme. Ton sac contient toujours l\'objet qu\'il faut.']};
+ passepartout:['Compagnie Passepartout','#8a5a28','Ferrailleurs voyageurs. Tout roule, rien n\'est d\'origine, même le gorille.','Chouette coin ! Dommage qu\'on doive le raser, hein ?','Caporal Rouillard','Tu répares tout avec du scotch et de l\'optimisme. Ton sac contient toujours l\'objet qu\'il faut.']};
 const DIEUX={aurel:['Aurel, le Forgeron d\'Aube','Ce qui est bien forgé ne rompt pas.'],brannoc:['Brannoc, le Poing Rouge','Frappe d\'abord, prie ensuite.'],ilyse:['Ilyse, la Source Claire','Nulle blessure n\'est éternelle.'],vesper:['Vesper, l\'Œil des Cimes','Qui voit loin frappe juste.'],mordax:['Mordax, l\'Ombre Rieuse','On ne frappe pas ce qu\'on ne voit pas.'],orlo:['Orlo, le Sablier','Chaque seconde est une arme.'],pile:['Dame Pile, la Joueuse','Le sort sourit aux audacieux.']};
 // Chaque réponse donne des points à un ou deux peuples ; la dernière question choisit aussi le dieu.
 const Q=[
@@ -83,6 +93,8 @@ let n=0,pts={},dieux=[],rep=[];
 function pose(){const [t,...r]=Q[n];$('boite').innerHTML='<div class="jauge"><i style="width:'+n/Q.length*100+'%"></i></div><h3 tabindex="-1">'+esc(t)+'</h3>'+r.map((x,i)=>'<button class="r" data-r="'+i+'">'+esc(x[0])+'</button>').join('');}
 function verdict(rep){const s={};rep.forEach((i,k)=>{for(const [p,v] of Object.entries(Q[k][i+1][1]))s[p]=(s[p]||0)+v;});const m=Math.max(...Object.values(s)),e=Object.keys(P).filter((p)=>s[p]===m),h=rep.reduce((a,v,i)=>a+v*(i+1),0),d=Q[5][rep[5]+1][2];return [e[h%e.length],d[h%d.length]];}
 window.verdictRixe=verdict;
+// Code d'un créateur, reçu dans l'adresse (#code-LEA). Il n'est jamais enregistré : il suit seulement les liens vers le jeu et la boutique.
+const B=R.boutique||{},PA=R.partenaires||{},code=((/#code-([A-Za-z0-9]{3,16})$/.exec(location.hash)||[])[1]||'').toUpperCase(),C=Object.prototype.hasOwnProperty.call(PA,code)?PA[code]:null,suite=C?'~c-'+code:'',ancre=C?'#code-'+code:'#quiz';
 const charge=(src)=>new Promise((ok)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src;});
 let carte=null,moi='';
 async function resultat(){const [p,d]=verdict(rep),[nom,col,,cri,chef,txt]=P[p];moi=nom;
@@ -100,20 +112,25 @@ async function resultat(){const [p,d]=verdict(rep),[nom,col,,cri,chef,txt]=P[p];
 $('boite').addEventListener('click',async(e)=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.r){rep.push(+b.dataset.r);n++;if(n<Q.length){pose();$('boite').querySelector('h3').focus();}else resultat();}
  else if(b.id==='encore'){n=0;rep=[];pose();}
- else if(b.id==='part'&&carte){const f=new File([carte],'mon-peuple.jpg',{type:'image/jpeg'}),txt='Mon peuple dans Rixe Nations : '+moi+'. Et le tien ? '+(/claude/.test(location.host)?'':location.href.split('#')[0]+'#quiz');
+ else if(b.id==='part'&&carte){const f=new File([carte],'mon-peuple.jpg',{type:'image/jpeg'}),txt='Mon peuple dans Rixe Nations : '+moi+'. Et le tien ? '+(/claude/.test(location.host)?'':location.href.split('#')[0]+ancre);
   try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt});return;}}catch(x){if(x.name==='AbortError')return;}
   try{const a=document.createElement('a');a.href=URL.createObjectURL(carte);a.download='mon-peuple.jpg';a.click();}catch(x){}
   $('dit').textContent='Image enregistrée. Si rien ne s\'est passé, garde le doigt appuyé sur la carte ou fais une capture d\'écran.';}});
 pose();
 // Affiches : résultat de 100 simulations de la même bataille (outil film.cent du jeu).
-const A=[['100 chevaliers contre le Dévoreur','devoreur.webp','royaume.webp','chaos-devoreur.1_roy-chevalier.100~steppe',100,0,'Le Dévoreur','Les chevaliers'],['Un colosse contre 27 archers','royaume.webp','archer.webp','roy-gardien.1_aby-archer.27~marais',39,61,'Le colosse','Les archers'],['Un char contre 4 fantassins','char.svg','fantassin.webp','mil-char.1_roy-fantassin.4',81,19,'Le char','Les fantassins'],['3 titans contre 74 kamikazes','titan.webp','kamikaze.webp','mec-titan.3_syn-kamikaze.74~casse',41,59,'Les titans','Les kamikazes'],['10 crocodiles contre 17 raptors','syndicat.webp','reptiliens.webp','syn-crocodile.10_rep-raptor.17~steppe',58,42,'Les crocodiles','Les raptors'],['Royaume contre Reptiliens, même budget','royaume.webp','reptiliens.webp','roy-chevalier.8+roy-arbaletrier.10_rep-raptor.7+rep-krok.4+rep-archer.6',40,60,'Le Royaume','Les Reptiliens']];
-const lien=(a)=>R.jeu+(R.defis?'#/arene/'+a:'');
+const A=[['100 chevaliers contre le Dévoreur','devoreur.webp','royaume.webp','chaos-devoreur.1_roy-chevalier.100~steppe',100,0,'Le Dévoreur','Les chevaliers'],['Un colosse contre 27 archers','royaume.webp','archer.webp','roy-gardien.1_aby-archer.27~marais',39,61,'Le colosse','Les archers'],['Un char contre 4 fantassins','char.webp','fantassin.webp','mil-char.1_roy-fantassin.4',81,19,'Le char','Les fantassins'],['3 titans contre 74 kamikazes','titan.webp','kamikaze.webp','mec-titan.3_syn-kamikaze.74~casse',41,59,'Les titans','Les kamikazes'],['10 crocodiles contre 17 raptors','syndicat.webp','reptiliens.webp','syn-crocodile.10_rep-raptor.17~steppe',58,42,'Les crocodiles','Les raptors'],['Royaume contre Reptiliens, même budget','royaume.webp','reptiliens.webp','roy-chevalier.8+roy-arbaletrier.10_rep-raptor.7+rep-krok.4+rep-archer.6',40,60,'Le Royaume','Les Reptiliens']];
+const lien=(a)=>R.jeu+(R.defis?'#/arene/'+a+suite:'');
 $('affiches').innerHTML=A.map(([t,a,b,s,x,y,n1,n2])=>'<article><div class="duo"><img src="img/'+a+'" alt="" loading="lazy"><b>VS</b><img src="img/'+b+'" alt="" loading="lazy"></div><h3>'+esc(t)+'</h3><details><summary>Voir qui gagne sur 100 batailles</summary><div class="cote" aria-hidden="true">'+(x?'<span style="flex:'+x+'">'+x+'</span>':'')+(y?'<span style="flex:'+y+'">'+y+'</span>':'<span hidden></span>')+'</div><p>'+n1+' : '+x+' victoires. '+n2+' : '+y+'.</p></details><a class="bt" href="'+esc(lien(s))+'">Lancer la bataille</a></article>').join('');
 const M=R.tournoi.map((m)=>'<div class="m"><small>'+esc(m.nom)+(m.gagnant===null?', à venir':'')+'</small>'+m.camps.map((c,i)=>c?'<p class="'+(m.gagnant!==null&&m.gagnant!==i?'non':'')+'"><img src="img/'+c+'.webp" alt="">'+esc(P[c][0])+'</p>':'<p class="vide">Vainqueur à venir</p>').join('')+'</div>');
 $('arbre').innerHTML='<div>'+M.slice(0,3).join('')+'</div><div>'+M.slice(3,5).join('')+'</div><div>'+M[5]+'</div>';
 $('peuples').innerHTML=Object.entries(P).map(([k,[nom,c,t,cri,chef]])=>'<figure style="--c:'+c+'"><img src="img/'+k+'.webp" alt="" loading="lazy"><h3>'+nom+'</h3><p>'+t+'</p><q>'+esc(cri)+'</q><small>'+chef+'</small></figure>').join('')+'<figure style="--c:#4a2a86"><img src="img/devoreur.webp" alt="" loading="lazy"><h3>Le Dévoreur</h3><p>Lui, personne ne le choisit. Il sort de la Faille quand ça lui chante, et les sept peuples doivent s\'unir ou finir en dessert.</p></figure>';
 $('comptes').innerHTML=Object.entries(R.comptes).filter(([,u])=>/^https:\/\//.test(u)).map(([n,u])=>'<a class="bt clair" href="'+esc(u)+'">'+esc(n)+'</a>').join('');
 $('editeur').textContent=R.editeur;
-for(const a of document.querySelectorAll('[data-jeu]'))a.href=R.jeu;
+for(const a of document.querySelectorAll('[data-jeu]'))a.href=R.jeu+(C&&R.defis?'#/code-'+code:'');
+$('btJour').href=R.jeu+(R.defis?'#/jour'+suite:'');
+if(C){$('code').hidden=false;$('code').textContent='Tu viens de la part de '+C.nom+(C.peuple&&P[C.peuple]?', capitaine du camp '+P[C.peuple][0]:'')+' : −'+(B.remise||20)+' % sur le Pack Fondateur avec le code '+code+'.';}
+const achat=/^https:\/\//.test(B.lien||'')?(C&&B.lienCode?B.lienCode.replace('{CODE}',code):B.lien):'';
+$('prix').textContent=B.prix||'';$('achat').innerHTML=achat?'<a class="bt" href="'+esc(achat)+'">Prendre le pack'+(C?' avec le code '+code:'')+'</a>':'<p><b>Il arrive avec l\'ouverture du jeu.</b></p>';
+$('fond').textContent=(R.fondateurs||[]).length?'Les fondateurs : '+R.fondateurs.join(', ')+'.':'';
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)$('fond').pause();
 }</script></body></html>

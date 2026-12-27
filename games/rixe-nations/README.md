@@ -17,6 +17,18 @@ Jeu de stratégie en temps réel jouable dans le navigateur (téléphone et ordi
 
 ## Derniers changements
 
+### Défi du jour, codes de créateurs, figurines refaites
+
+- **Défi du jour** : la même armée à battre pour tout le monde, trois essais, un budget. Résultat à partager en carrés (`#/jour`). Les étoiles
+  se comparent à la meilleure armée trouvée par l'ordinateur (`outils/defis/calculer.js`, 92 jours calculés ; à refaire si un prix change).
+- **Le pari voyage** : un lien de défi porte le pari de la personne qui l'envoie (`~p1`).
+- **Codes de créateurs** (`~c-LEA`) : la bannière du créateur s'affiche, et le code suit chaque défi partagé. Partenaires et boutique se règlent
+  dans `site/reglages.js`. Un code reçu par lien n'est pas enregistré dans l'appareil.
+- **Pack Fondateur** : un code débloque un filet doré et une couronne pour les géants. Décor seulement. Le jeu ne contient que l'empreinte du code.
+- **101 figurines refaites** (`img/bibliotheque/retouches/`, recettes dans `outils/figurines/`) : dessins à plat remplacés, têtes coupées
+  refermées, faux fond en damier effacé, socles peints pour le Syndicat (eau) et Passepartout (ferraille). Seules l'image et la hauteur à
+  l'écran changent.
+
 ### Arène, shorts et site
 
 - **Mode Arène** (menu principal) : deux armées composées librement, un pari, un combat sans base ni économie. « Défier un ami » donne un

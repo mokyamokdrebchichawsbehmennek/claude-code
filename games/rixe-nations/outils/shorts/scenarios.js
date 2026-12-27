@@ -4,7 +4,7 @@ const GEANTS = 'mil-gardien.1_rep-gardien.1_roy-gardien.1_aby-gardien.1_mec-tita
 // Adresse du site, écrite sous le nom du jeu dans chaque vidéo (vide : rien). Exemple : 'rixe-nations.pages.dev'.
 const ADRESSE = '';
 // Bande-annonce : figurines agrandies par outils/kit/agrandir.sh, servies dans up/ à côté du jeu.
-const PEUPLES = [['up/militaires.png', 'MILITAIRES', '#2f6da3'], ['up/reptiliens.png', 'REPTILIENS', '#a8452c'], ['up/royaume.png', 'ROYAUME', '#a14f73'], ['up/abysses.png', 'PEUPLE DES\nABYSSES', '#1f7a81'], ['up/mecanique.png', 'HORDE\nMÉCANIQUE', '#59616b'], ['up/syndicat.png', 'SYNDICAT DES\nPROFONDEURS', '#33713e', 330], ['up/passepartout.png', 'COMPAGNIE\nPASSEPARTOUT', '#8a5a28', 560]];
+const PEUPLES = [['up/militaires.png', 'MILITAIRES', '#2f6da3'], ['up/reptiliens.png', 'REPTILIENS', '#a8452c'], ['up/royaume.png', 'ROYAUME', '#a14f73'], ['up/abysses.png', 'PEUPLE DES\nABYSSES', '#1f7a81'], ['up/mecanique.png', 'HORDE\nMÉCANIQUE', '#59616b'], ['up/syndicat.png', 'SYNDICAT DES\nPROFONDEURS', '#33713e', 470], ['up/passepartout.png', 'COMPAGNIE\nPASSEPARTOUT', '#8a5a28']];
 module.exports = [
   { id: 'bande-annonce', large: true, finesse: 2, musique: 'rixe', suite: [
     { genre: 'bande', a: 'chaos-devoreur.1_roy-chevalier.100~steppe', debut: 1.7, vitesse: 1.6, duree: 3.4, z: 0.92, haut: 190, vedette: 'chaos-devoreur', mots: [[0, '*100 chevaliers.*'], [1.7, 'Un seul *monstre.*']] },
@@ -38,7 +38,7 @@ module.exports = [
     { genre: 'carton', titre: 'DEMAIN\n*match n° 2*', duel: ['mec-brute', 'syn-crocodile'], noms: ['HORDE\nMÉCANIQUE', 'SYNDICAT DES\nPROFONDEURS'], appel: 'Le peuple le plus voté\nreçoit un *renfort*', duree: 3.6 } ] },
   { id: '06-guerre-des-sept-match-2', musique: 'rixe', debutMusique: 14, suite: [
     { a: 'mec-brute.8+mec-soldat.11_syn-crocodile.5+syn-harpon.9+syn-crabe.4~casse', titre: 'LA GUERRE DES *SEPT*\nROBOTS ou CROCODILES ?', taille: 78, question: 'Vote *avant* la fin !', pose: 1.9, duree: 14, resultat: 2.6 },
-    { genre: 'carton', titre: 'DEMAIN\n*match n° 3*', duel: ['aby-requin', 'pas-chien'], noms: ['PEUPLE DES\nABYSSES', 'COMPAGNIE\nPASSEPARTOUT'], appel: 'Le peuple le plus voté\nreçoit un *renfort*', duree: 3.6 } ] },
+    { genre: 'carton', titre: 'DEMAIN\n*match n° 3*', duel: ['aby-requin', 'pas-colosse'], noms: ['PEUPLE DES\nABYSSES', 'COMPAGNIE\nPASSEPARTOUT'], appel: 'Le peuple le plus voté\nreçoit un *renfort*', duree: 3.6 } ] },
   { id: '07-mets-pause', musique: 'rouages', debutMusique: 4, suite: [
     { genre: 'pause', duree: 13, titre: 'METS *PAUSE*\nc\'est ton champion', peuples: ['militaires', 'reptiliens', 'royaume', 'abysses', 'mecanique', 'syndicat', 'passepartout'],
       couleurs: { militaires: '#2f6da3', reptiliens: '#a8452c', royaume: '#a85a7c', abysses: '#26888f', mecanique: '#6c747d', syndicat: '#3d7c47', passepartout: '#8f602f' },

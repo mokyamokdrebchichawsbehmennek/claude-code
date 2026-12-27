@@ -1,0 +1,507 @@
+{
+ "mil-char": {
+  "img": "img/unites/char.svg",
+  "avant": 50,
+  "h": 46
+ },
+ "mil-mortier": {
+  "img": "img/unites/mortier.svg",
+  "avant": 46,
+  "h": 38
+ },
+ "mil-exo": {
+  "img": "img/unites/exo.svg",
+  "avant": 52,
+  "h": 62
+ },
+ "mil-garde": {
+  "img": "img/unites/garde.svg",
+  "avant": 52,
+  "h": 56
+ },
+ "mil-plongeur": {
+  "img": "img/unites/plongeur.svg",
+  "avant": 48,
+  "h": 50
+ },
+ "mil-general": {
+  "img": "img/bibliotheque/nouvelles-recrues/garde-frontiere.webp",
+  "avant": 52,
+  "h": 54
+ },
+ "mil-moto": {
+  "img": "img/bibliotheque/planche-technique/eclaireur-a-moto.webp",
+  "avant": 44,
+  "h": 46
+ },
+ "pas-moto": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/moto-sauteuse-rouillee.webp",
+  "avant": 50,
+  "h": 48
+ },
+ "mil-amphibie": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/infanterie-amphibie.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "mil-volant": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/infanterie-volante.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "pas-exo": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/exosquelette-de-fortune.webp",
+  "avant": 50,
+  "h": 60
+ },
+ "pas-colosse": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/colosse-de-decharge.webp",
+  "avant": 50,
+  "h": 62
+ },
+ "pas-gardien": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/colosse-de-decharge.webp",
+  "avant": 90,
+  "h": 108
+ },
+ "pas-briseur": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/briseur-de-ligne.webp",
+  "avant": 50,
+  "h": 54
+ },
+ "rep-behemoth": {
+  "img": "img/bibliotheque/planche-technique/behemoth-de-siege.webp",
+  "avant": 60,
+  "h": 60
+ },
+ "rep-coureur": {
+  "img": "img/bibliotheque/planche-technique/coureur-des-marais.webp",
+  "avant": 44,
+  "h": 46
+ },
+ "rep-cracheur": {
+  "img": "img/bibliotheque/planche-technique/cracheur-d-acide.webp",
+  "avant": 46,
+  "h": 50
+ },
+ "rep-batisseur": {
+  "img": "img/bibliotheque/planche-technique/artilleur-kobold.webp",
+  "avant": 44,
+  "h": 48
+ },
+ "rep-general": {
+  "img": "img/bibliotheque/planche-technique/guerrier-saurien.webp",
+  "avant": 52,
+  "h": 58
+ },
+ "rep-renseignement": {
+  "img": "img/bibliotheque/planche-technique/maitre-des-serpents.webp",
+  "avant": 50,
+  "h": 46
+ },
+ "rep-archer": {
+  "img": "img/bibliotheque/reptiliens/archer-geckonide.webp",
+  "avant": 46,
+  "h": 46
+ },
+ "roy-arbaletrier": {
+  "img": "img/bibliotheque/humains/arbaletrier.webp",
+  "avant": 48,
+  "h": 48
+ },
+ "roy-guerisseur": {
+  "img": "img/bibliotheque/humains/guerisseur.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "roy-mage": {
+  "img": "img/bibliotheque/humains/mage-de-guerre.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "mec-sniper": {
+  "img": "img/bibliotheque/robots/sniper-robot.webp",
+  "avant": 46,
+  "h": 46
+ },
+ "mec-gardien": {
+  "img": "img/bibliotheque/robots/gardien-lourd.webp",
+  "avant": 56,
+  "h": 56
+ },
+ "mec-titan": {
+  "img": "img/bibliotheque/robots/gardien-lourd.webp",
+  "avant": 101,
+  "h": 101
+ },
+ "mec-androide": {
+  "img": "img/bibliotheque/robots/androide-d-infiltration.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "aby-merfolk": {
+  "img": "img/bibliotheque/aquatiques/eclaireur-merfolk.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "aby-lancier": {
+  "img": "img/bibliotheque/aquatiques/lancier-marin.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "aby-archer": {
+  "img": "img/bibliotheque/aquatiques/archer-poisson.webp",
+  "avant": 44,
+  "h": 44
+ },
+ "aby-requin": {
+  "img": "img/bibliotheque/aquatiques/brute-requin.webp",
+  "avant": 54,
+  "h": 54
+ },
+ "mec-cavalier": {
+  "img": "img/bibliotheque/robots/cavalier-meca.webp",
+  "avant": 56,
+  "h": 56
+ },
+ "mec-ingenieur": {
+  "img": "img/bibliotheque/robots/ingenieur-de-maintenance.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "aby-shaman": {
+  "img": "img/bibliotheque/aquatiques/shaman-des-abysses.webp",
+  "avant": 52,
+  "h": 52
+ },
+ "rep-kobold": {
+  "img": "img/bibliotheque/reptiliens/artilleur-kobold.webp",
+  "avant": 44,
+  "h": 44
+ },
+ "mil-genie": {
+  "img": "img/bibliotheque/militaires/soldat-du-genie.webp",
+  "avant": 48,
+  "h": 48
+ },
+ "aby-tortue": {
+  "img": "img/bibliotheque/aquatiques/mere-tortue.webp",
+  "avant": 60,
+  "h": 66
+ },
+ "mec-mere": {
+  "img": "img/bibliotheque/robots/mere-ia.webp",
+  "avant": 60,
+  "h": 66
+ },
+ "aby-courants": {
+  "img": "img/bibliotheque/aquatiques/maitre-des-courants.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "mec-eclaireur": {
+  "img": "img/bibliotheque/robots/drone-de-reconnaissance.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "mec-forgeron": {
+  "img": "img/bibliotheque/horde-mecanique/forgeron-automate.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "mec-cyborg": {
+  "img": "img/bibliotheque/horde-mecanique/cyborg-d-assaut-lourd.webp",
+  "avant": 54,
+  "h": 60
+ },
+ "mec-siege": {
+  "img": "img/bibliotheque/horde-mecanique/automate-de-siege-lourd.webp",
+  "avant": 58,
+  "h": 66
+ },
+ "mec-araignee": {
+  "img": "img/bibliotheque/horde-mecanique/araignee-mine.webp",
+  "avant": 36,
+  "h": 36
+ },
+ "mec-belier": {
+  "img": "img/bibliotheque/horde-mecanique/unite-de-demolition-belier.webp",
+  "avant": 56,
+  "h": 56
+ },
+ "mec-meute": {
+  "img": "img/bibliotheque/horde-mecanique/chef-de-meute-mecanique.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "syn-scaphandrier": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/scaphandrier-a-valve.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "syn-commandant": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/commandant-d-abime.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "syn-kamikaze": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/plongeur-kamikaze.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "syn-ingenieur": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/ingenieur-de-sas.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "syn-saumure": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/elementaire-de-saumure.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "syn-oracle": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/oracle-des-abimes.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "syn-harpon": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/harpounneur-des-fonds.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "syn-torpille": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/artilleur-de-torpille.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "syn-ancre": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/sentinelle-ancre.webp",
+  "avant": 50,
+  "h": 58
+ },
+ "syn-meduse": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/meduse-de-combat.webp",
+  "avant": 50,
+  "h": 58
+ },
+ "syn-trepied": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/trepied-oceanique.webp",
+  "avant": 50,
+  "h": 58
+ },
+ "syn-corail": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/constructeur-de-corail.webp",
+  "avant": 50,
+  "h": 54
+ },
+ "syn-leviathan": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/leviathan-de-poche.webp",
+  "avant": 50,
+  "h": 54
+ },
+ "syn-crabe": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/meca-crabe.webp",
+  "avant": 50,
+  "h": 52
+ },
+ "syn-requin": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/requin-scie-cyber.webp",
+  "avant": 50,
+  "h": 54
+ },
+ "syn-mousse": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/nageur-de-combat.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "syn-raie": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/raie-electrique.webp",
+  "avant": 50,
+  "h": 52
+ },
+ "syn-crocodile": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/crocodile-des-vases.webp",
+  "avant": 50,
+  "h": 54
+ },
+ "syn-barge": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/barge-de-debarquement.webp",
+  "avant": 50,
+  "h": 54
+ },
+ "syn-seigneur": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/seigneur-des-profondeurs.webp",
+  "avant": 50,
+  "h": 58
+ },
+ "syn-gardien": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/seigneur-des-profondeurs.webp",
+  "avant": 90,
+  "h": 104
+ },
+ "syn-chasseur": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/chasseur-de-coques.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "syn-canon": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/canon-de-cote-automatique.webp",
+  "avant": 50,
+  "h": 52
+ },
+ "syn-amiral": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/amiral-de-la-flotte.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "syn-speeder": {
+  "img": "img/bibliotheque/syndicat-des-profondeurs/eclaireur-rapide.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "pas-ramasseur": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/ramasseur-de-dechets.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "pas-bricoleur": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/bricoleur-de-tranchee.webp",
+  "avant": 50,
+  "h": 54
+ },
+ "pas-manivelle": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/mitrailleur-a-manivelle.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "pas-flammes": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/lance-flammes-de-recup.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "pas-pyromane": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/pyromane-des-fosses.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "pas-caporal": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/caporal-rouille.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "pas-seigneur": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/seigneur-de-la-ferraille.webp",
+  "avant": 50,
+  "h": 60
+ },
+ "pas-betes": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/seigneur-des-betes.webp",
+  "avant": 50,
+  "h": 60
+ },
+ "pas-chien": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/chien-robot-a-scie.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "pas-scarabee": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/meca-scarabee.webp",
+  "avant": 50,
+  "h": 52
+ },
+ "pas-tuyaux": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/lance-roquettes-a-tuyaux.webp",
+  "avant": 50,
+  "h": 56
+ },
+ "pas-antichar": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/infanterie-anti-char.webp",
+  "avant": 50,
+  "h": 54
+ },
+ "pas-flute": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/tireur-de-flute.webp",
+  "avant": 50,
+  "h": 58
+ },
+ "pas-taupe": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/mole-machine.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "pas-tracteur": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/artilleur-sur-tracteur.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "pas-charrette": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/charrette-de-siege.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "pas-toits": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/sniper-des-toits.webp",
+  "avant": 50,
+  "h": 50
+ },
+ "pas-corbeau": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/drone-corbeau.webp",
+  "avant": 50,
+  "h": 52
+ },
+ "pas-ornithoptere": {
+  "img": "img/bibliotheque/ordre-de-la-rouille/eclaireur-aerien.webp",
+  "avant": 50,
+  "h": 52
+ },
+ "civ-police-humain": {
+  "img": "img/vie/policier-humain.svg",
+  "avant": 42,
+  "h": 44
+ },
+ "civ-milice-humain": {
+  "img": "img/vie/milicien-humain.svg",
+  "avant": 44,
+  "h": 44
+ },
+ "civ-police-marin": {
+  "img": "img/vie/policier-marin.svg",
+  "avant": 42,
+  "h": 44
+ },
+ "civ-milice-marin": {
+  "img": "img/vie/milicien-marin.svg",
+  "avant": 44,
+  "h": 44
+ },
+ "civ-police-reptile": {
+  "img": "img/vie/policier-reptile.svg",
+  "avant": 42,
+  "h": 44
+ },
+ "civ-milice-reptile": {
+  "img": "img/vie/milicien-reptile.svg",
+  "avant": 44,
+  "h": 44
+ },
+ "civ-police-robot": {
+  "img": "img/vie/policier-robot.svg",
+  "avant": 42,
+  "h": 44
+ },
+ "civ-milice-robot": {
+  "img": "img/vie/milicien-robot.svg",
+  "avant": 44,
+  "h": 44
+ },
+ "roy-chevalier": {
+  "img": "img/bibliotheque/humains/chevalier-lourd.webp",
+  "avant": 54,
+  "h": 54
+ },
+ "roy-gardien": {
+  "img": "img/bibliotheque/humains/chevalier-lourd.webp",
+  "avant": 97,
+  "h": 97
+ }
+}
