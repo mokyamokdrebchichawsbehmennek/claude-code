@@ -4015,7 +4015,7 @@
     "mil-ferme": {
       "faction": "militaires",
       "nom": "Ferme hydroponique",
-      "img": "img/bibliotheque/planche-technique/ferme-hydroponique.webp",
+      "img": "img/bibliotheque/retouches/mil-ferme.webp",
       "pv": 420,
       "h": 84,
       "r": 38,
@@ -4029,7 +4029,7 @@
     "mil-scierie": {
       "faction": "militaires",
       "nom": "Scierie",
-      "img": "img/bibliotheque/planche-technique/scierie.webp",
+      "img": "img/bibliotheque/retouches/mil-scierie.webp",
       "pv": 450,
       "h": 82,
       "r": 36,
@@ -4043,7 +4043,7 @@
     "mil-carriere": {
       "faction": "militaires",
       "nom": "Carrière",
-      "img": "img/bibliotheque/planche-technique/carriere.webp",
+      "img": "img/bibliotheque/retouches/mil-carriere.webp",
       "pv": 450,
       "h": 80,
       "r": 36,
@@ -4071,7 +4071,7 @@
     "mil-pompe": {
       "faction": "militaires",
       "nom": "Station de pompage",
-      "img": "img/bibliotheque/planche-technique/station-de-pompage.webp",
+      "img": "img/bibliotheque/retouches/mil-pompe.webp",
       "pv": 420,
       "h": 88,
       "r": 34,
@@ -4113,7 +4113,7 @@
     "rep-scierie": {
       "faction": "reptiliens",
       "nom": "Abattis",
-      "img": "img/batiments/rep-scierie.svg",
+      "img": "img/bibliotheque/retouches/rep-scierie.webp",
       "pv": 450,
       "h": 82,
       "r": 36,
@@ -4127,7 +4127,7 @@
     "rep-carriere": {
       "faction": "reptiliens",
       "nom": "Taille de pierre",
-      "img": "img/batiments/rep-carriere.svg",
+      "img": "img/bibliotheque/retouches/rep-carriere.webp",
       "pv": 450,
       "h": 80,
       "r": 36,
@@ -4141,7 +4141,7 @@
     "rep-mine": {
       "faction": "reptiliens",
       "nom": "Fosse à minerai",
-      "img": "img/batiments/rep-mine.svg",
+      "img": "img/bibliotheque/retouches/rep-mine.webp",
       "pv": 500,
       "h": 82,
       "r": 36,
@@ -4169,7 +4169,7 @@
     "rep-habitat": {
       "faction": "reptiliens",
       "nom": "Huttes de couvée",
-      "img": "img/batiments/rep-habitat.svg",
+      "img": "img/bibliotheque/retouches/rep-habitat.webp",
       "pv": 500,
       "h": 86,
       "r": 34,
