@@ -27,7 +27,9 @@ from dataclasses import dataclass
 
 AGENT = "Mozilla/5.0 (compatible; detecteur-sites/1.0)"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
-OVERPASS = "https://overpass-api.de/api/interpreter"
+# Serveur principal, puis miroir public s'il est injoignable ou saturé.
+OVERPASS = ("https://overpass-api.de/api/interpreter",
+            "https://maps.mail.ru/osm/tools/overpass/api/interpreter")
 TEMOINS = ("https://www.openstreetmap.org", "https://www.wikipedia.org", "https://pypi.org")
 TAILLE_MAX = 600_000
 
@@ -388,19 +390,19 @@ def evaluer(e, delai=12, deviner=True, controle=verifier_adresse_publique, pause
 
 # ------------------------------------------------------------------- Sources
 
-def appeler_api(url, donnees=None, delai=60):
+def appeler_api(url, donnees=None, delai=60, essais=3):
     corps = urllib.parse.urlencode(donnees).encode() if donnees else None
     requete = urllib.request.Request(url, corps, {"User-Agent": "detecteur-sites/1.0"})
     hote = urllib.parse.urlsplit(url).hostname
-    for essai in range(3):
+    for essai in range(essais):
         try:
             with urllib.request.urlopen(requete, timeout=delai) as flux:
                 return json.load(flux)
         except urllib.error.HTTPError as erreur:
-            if erreur.code not in (429, 502, 503, 504) or essai == 2:
+            if erreur.code not in (429, 502, 503, 504) or essai == essais - 1:
                 raise ErreurOutil(f"{hote} a répondu {erreur.code}. Réessayez plus tard.")
         except (OSError, http.client.HTTPException, ValueError) as erreur:
-            if essai == 2:
+            if essai == essais - 1:
                 raise ErreurOutil(f"{hote} est injoignable : {erreur}")
         time.sleep(5 * (essai + 1))
 
@@ -419,7 +421,14 @@ def depuis_osm(ville, pays, categories, chaines, nominatim, overpass):
     filtres = "".join(f'nwr{s}["name"](area.z);' for c in categories for s in CATEGORIES[c])
     requete = (f"[out:json][timeout:180];area({3_600_000_000 + int(lieu['osm_id'])})->.z;"
                f"({filtres});out center tags;")
-    reponse = appeler_api(overpass, {"data": requete}, delai=200)
+    for i, serveur in enumerate(overpass):
+        try:
+            reponse = appeler_api(serveur, {"data": requete}, delai=200, essais=1)
+            break
+        except ErreurOutil as erreur:
+            if i == len(overpass) - 1:
+                raise
+            print(f"{erreur} Essai d'un autre serveur…", file=sys.stderr)
     if reponse.get("remark"):
         raise ErreurOutil(f"Réponse OpenStreetMap incomplète ({reponse['remark']}). "
                           "Réduisez la zone ou les catégories.")
@@ -591,7 +600,7 @@ def main(argv=None):
     p.add_argument("--paralleles", type=int, default=16, help="vérifications simultanées (défaut : 16)")
     p.add_argument("--sortie", default="resultats", help="préfixe des fichiers produits (défaut : resultats)")
     p.add_argument("--nominatim-url", default=NOMINATIM, help=argparse.SUPPRESS)
-    p.add_argument("--overpass-url", default=OVERPASS, help=argparse.SUPPRESS)
+    p.add_argument("--overpass-url", nargs="+", default=OVERPASS, help=argparse.SUPPRESS)
     a = p.parse_args(argv)
     if a.paralleles < 1 or a.delai <= 0 or (a.limite is not None and a.limite < 1):
         p.error("--paralleles, --delai et --limite doivent être positifs")

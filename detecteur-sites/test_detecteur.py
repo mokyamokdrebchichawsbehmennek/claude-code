@@ -162,7 +162,7 @@ class Tests(unittest.TestCase):
             prefixe = os.path.join(t, "r")
             self.assertEqual(d.main(["--ville", "Testville", "--sans-deviner", "--sortie", prefixe,
                                      "--nominatim-url", self.base + "/nominatim",
-                                     "--overpass-url", self.base + "/overpass"]), 0)
+                                     "--overpass-url", "http://127.0.0.1:1/", self.base + "/overpass"]), 0)
             with open(prefixe + ".csv", encoding="utf-8-sig", newline="") as f:
                 lignes = list(csv.DictReader(f, delimiter=";"))
             with open(prefixe + ".html", encoding="utf-8") as f:
