@@ -23,10 +23,10 @@ Le CSV d'entrée doit avoir une colonne `nom` ; sont aussi reconnues `site`,
 | Statut | Signification |
 | --- | --- |
 | `sans_site` | Aucun site dans la fiche, ni aux adresses probables |
-| `site_hs` | Domaine disparu, serveur muet, erreur HTTP, certificat invalide, domaine à vendre, page vide ou en construction |
+| `site_hs` | Domaine disparu, connexion refusée, erreur HTTP, certificat invalide, domaine à vendre, page vide ou en construction |
 | `reseaux_seulement` | Uniquement une page Facebook, Instagram, Planity, etc. |
 | `site_degrade` | En ligne, mais sans HTTPS, non adapté aux mobiles ou très ancien |
-| `a_verifier` | Résultat incertain, souvent un site qui bloque les robots |
+| `a_verifier` | Résultat incertain, souvent un site qui bloque les robots ou ne répond pas |
 | `ok` | Fonctionnel ; affiché seulement avec `--tout` |
 
 ## Limites

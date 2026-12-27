@@ -84,7 +84,7 @@ class Tests(unittest.TestCase):
         attendus = {"/vendre": ("site_hs", "vendre"), "/nginx": ("site_hs", "défaut"),
                     "/travaux": ("site_hs", "construction"), "/vide": ("site_hs", "vide"),
                     "/panne": ("site_hs", "500"), "/interdit": ("a_verifier", "403"),
-                    "/coupe": ("site_hs", "coupe"), "/vieux": ("site_degrade", "2009"),
+                    "/coupe": ("a_verifier", "coupe"), "/vieux": ("site_degrade", "2009"),
                     "/": ("site_degrade", "HTTPS"), "/appli": ("site_degrade", "HTTPS"),
                     "/disparu": ("site_degrade", "périmé")}
         for chemin, (statut, extrait) in attendus.items():

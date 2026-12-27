@@ -344,9 +344,12 @@ def diagnostiquer(url, delai=12, controle=verifier_adresse_publique, pause=2):
                 if genre != "dns" and statut in ("ok", "site_degrade"):
                     statut, detail2 = "site_degrade", detail + (f", {detail2}" if detail2 else "")
                 return statut, detail2, rep2
+        # Délai dépassé et connexion coupée : panne, ou pare-feu qui rejette les robots.
+        if genre == "connexion" and "refusée" not in detail:
+            return "a_verifier", detail + " : panne ou blocage des robots", None
         return ("a_verifier" if genre == "incertain" else "site_hs"), detail, None
 
-    if rep.code in (401, 403, 405, 406, 429, 451, 503) or rep.code == 999:
+    if rep.code in (401, 402, 403, 405, 406, 418, 421, 423, 429, 451, 503, 999):
         return "a_verifier", f"code {rep.code} : accès refusé au robot ou service indisponible", rep
     if rep.code in (502, 504) and urllib.request.getproxies().get("https"):
         # Ce code peut venir du proxy et non du site.
