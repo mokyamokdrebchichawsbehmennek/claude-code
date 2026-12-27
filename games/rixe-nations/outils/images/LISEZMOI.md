@@ -9,3 +9,7 @@ Les habitants et les animaux (`img/vie/`) viennent de **FLUX.2 klein 4B** (Apach
    (Q4_K_M, `qwen3-4b-q4.gguf`), `Comfy-Org/Flux-2-Klein-4B` (`flux2-vae.safetensors`, `vae.safetensors`).
 3. `TRAVAIL=dossier SD_CLI=chemin/sd-cli ./planches.sh` : une planche par peuple. L'image de référence (`-r`) donne le style : une figurine du jeu sur fond blanc.
 4. Regarder chaque planche (têtes, bras, outils en double), puis `TRAVAIL=dossier python3 finir.py` et `autres.py` : détourage, socle, taille finale.
+5. Bâtiments : `batiments.sh`, `batiments2.sh` et `carriere.sh` puis `batiments.py`. Icônes et tas de ressources : `icones.sh`, `depots.sh` puis `icones.py`.
+6. Toujours regarder le résultat **dans une partie** : les planches ne montrent ni une couleur trop vive à côté du reste, ni un bâtiment qu'on confond avec un autre.
+
+`tour_abysses.py` a servi à retirer un damier gris resté dans une ancienne image.
