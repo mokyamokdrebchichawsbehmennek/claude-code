@@ -587,6 +587,10 @@ def ecrire_html(entreprises, chemin):
             return esc(url)
         return f'<a href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(texte)}</a>'
 
+    def appel(numero):
+        premier = re.sub(r"[^\d+]", "", re.split(r"[;,/]", numero)[0].replace("(0)", ""))
+        return f'<a href="tel:{premier}">{esc(numero)}</a>' if premier else esc(numero)
+
     lignes = []
     for e in entreprises:
         recherche = "https://www.google.com/search?" + urllib.parse.urlencode({"q": f"{e.nom} {e.ville}"})
@@ -597,7 +601,7 @@ def ecrire_html(entreprises, chemin):
         lignes.append(
             f'<tr data-s="{e.statut}"><td><span class="b {e.statut}">{STATUTS[e.statut]}</span>'
             f'<small>{esc(e.detail)}</small></td><td><strong>{esc(e.nom)}</strong>'
-            f'<small>{esc(e.categorie)}</small></td><td>{esc(e.telephone)}<small>{esc(e.email)}</small></td>'
+            f'<small>{esc(e.categorie)}</small></td><td>{appel(e.telephone)}<small>{esc(e.email)}</small></td>'
             f'<td>{esc(adresse)}</td><td>{" · ".join(filter(None, liens))}</td></tr>')
     options = "".join(
         f'<option value="{s}">{l} ({sum(e.statut == s for e in entreprises)})</option>'
@@ -614,6 +618,8 @@ small{{display:block;opacity:.75}}.b{{font-weight:600;white-space:nowrap}}
 .sans_site,.site_hs{{color:light-dark(#b42318,#ff9a8f)}}
 .reseaux_seulement,.site_degrade{{color:light-dark(#8a5300,#f2bd6b)}}
 .ok{{color:light-dark(#1b7041,#7dd6a4)}}
+@media(max-width:700px){{thead{{display:none}}tr:not([hidden]),td{{display:block}}td{{border:0;padding:.15rem 0}}
+tr{{border-bottom:1px solid #8886;padding:.7rem 0}}td:empty{{display:none}}a{{display:inline-block;padding:.3rem 0}}}}
 </style></head><body><h1>Entreprises sans site ou au site défaillant</h1>
 <p>« Aucun site trouvé » ne prouve pas l'absence de site : utilisez « rechercher » avant de contacter l'entreprise.</p>
 <div class="f"><select id="s" aria-label="Statut"><option value="">Tous les statuts ({len(entreprises)})</option>{options}</select>
