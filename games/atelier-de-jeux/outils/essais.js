@@ -1,0 +1,43 @@
+#!/usr/bin/env node
+// Essais sans image : node outils/essais.js [rallye|ciel|bataille0|bataille1|bataille2|bataille|recettes]   (sans argument : tout, quatre à la fois)
+// Chaque essai rejoue des parties entières avec le pilote automatique et vérifie qu'elles finissent, qu'elles se répètent et qu'elles sont justes.
+'use strict';
+const { spawn } = require('child_process'), path = require('path'), quoi = process.argv[2];
+if (!quoi) {
+  const L = ['bataille0', 'bataille1', 'bataille2', 'ciel', 'rallye', 'recettes', 'bataille']; let mal = 0;
+  const suite = () => new Promise((ok) => { const n = L.shift(); if (!n) return ok(); let s = ''; const p = spawn(process.execPath, [__filename, n]); for (const f of [p.stdout, p.stderr]) f.on('data', (d) => { s += d; }); p.on('close', (c) => { mal |= c ? 1 : 0; console.log(`== ${n} ${c ? 'ÉCHEC' : 'ok'}\n${s}`); ok(suite()); }); });
+  Promise.all(Array.from({ length: Math.min(4, require('os').cpus().length) }, suite)).then(() => process.exit(mal));
+} else {
+  const D = path.join(__dirname, '..'); require(D + '/moteur.js'); for (const j of ['rallye', 'ciel', 'bataille']) require(`${D}/jeux/${j}.js`);
+  const A = globalThis.Atelier; let echecs = 0; const verifie = (v, m) => { if (!v) { echecs++; console.log('  ✗ ' + m); } };
+  // Toutes les valeurs de chaque réglage passent au moins une fois.
+  const variantes = (def) => { const d = A.defauts(def), l = [d]; for (const x of def.reglages) x.choix.forEach((_, i) => { if (i !== d[x.id]) l.push({ ...d, [x.id]: i }); }); return l; };
+  const signe = (s) => JSON.stringify([s.t, s.fin && s.fin.score, s.x && s.x.length ? Array.from(s.x.slice(0, 20)) : s.x]);
+  if (quoi === 'rallye') {
+    for (const r of variantes(A.jeux.rallye)) { let ch = 0, pe = 0, t = []; for (let g = 1; g <= 8; g++) { const s = A.simule('rallye', g, r, 400); verifie(s.chrono > 20 && s.chrono < 260, `spéciale ${g} ${JSON.stringify(r)} : ${s.chrono}`); ch += s.chocs; pe += s.penalite; t.push(Math.round(s.chrono)); } console.log(JSON.stringify(r), 'temps', t.join(' '), 'chocs', ch, 'pénalités', pe); }
+    verifie(signe(A.simule('rallye', 5, A.defauts(A.jeux.rallye))) === signe(A.simule('rallye', 5, A.defauts(A.jeux.rallye))), 'même graine, même course');
+  }
+  if (quoi === 'ciel') {
+    for (let niveau = 0; niveau < 3; niveau++) for (const ailiers of [0, 1]) for (let epoque = 0; epoque < 3; epoque++) { let w = 0, n = 10; for (let g = 1; g <= n; g++) { const s = A.simule('ciel', g, { epoque, ciel: 0, ennemis: 1, ailiers, niveau }, 500); w += !!s.gagne; verifie(s.fin, `combat ${g} sans fin`); } console.log('niveau', niveau, 'ailiers', ailiers * 2, 'époque', epoque, 'victoires du pilote automatique', w + '/' + n); if (!niveau && ailiers) verifie(w >= n * 0.8, 'le niveau facile doit être gagnable'); }
+    const r = A.defauts(A.jeux.ciel); verifie(signe(A.simule('ciel', 3, r)) === signe(A.simule('ciel', 3, r)), 'même graine, même combat');
+  }
+  if (/^bataille/.test(quoi)) {
+    const def = A.jeux.bataille, sans = (r, g) => { const s = def.cree(r, g); while (!s.fin && s.t < 300) s.pas(def.pas, { b: {} }); return s; };
+    if (quoi !== 'bataille') {
+      const epoque = +quoi.slice(-1), n = 60; let w = 0, d = 0;
+      for (let g = 1; g <= n; g++) { const s = sans({ ...A.defauts(def), epoque, taille: 0, compo: g % 4, forme: g % 3, terrain: 0, miroir: 1 }, g); w += !!s.gagne; d += s.t; verifie(s.t < 255, 'bataille ' + g + ' trop longue'); }
+      console.log('époque', epoque, 'armées en miroir :', w + '/' + n, 'durée', Math.round(d / n) + ' s'); verifie(w >= 20 && w <= 40, 'le miroir doit rester proche de la moitié');
+      const l = []; for (let c = 0; c < 4; c++) { let v = 0; for (let g = 1; g <= 16; g++) v += !!sans({ ...A.defauts(def), epoque, taille: 0, compo: c }, g).gagne; l.push(v); } console.log('victoires sur 16 (équilibrée, mur, pluie, charge) :', l.join(' '));
+    } else {
+    const r = A.defauts(def); verifie(signe(A.simule('bataille', 3, r)) === signe(A.simule('bataille', 3, r)), 'même graine, même bataille');
+    const t0 = Date.now(), s = def.cree({ ...r, taille: 3 }, 2); let k = 0; for (; k < 1200 && !s.fin; k++) s.pas(def.pas, { b: {} }); const ms = (Date.now() - t0) / k; console.log(s.N, 'soldats :', ms.toFixed(2), 'ms par pas'); verifie(ms < 12, 'trop lent');
+    }
+  }
+  if (quoi === 'recettes') {
+    for (const id of A.ordre) for (const r of variantes(A.jeux[id])) { const c = A.code(id, 77, r), l = A.lire('https://exemple.test/#' + c); verifie(l && A.code(l.id, l.graine, l.r) === c, 'code ' + c); }
+    for (const x of ['', 'x-1', 'rallye', 'rallye--3', '__proto__-1-2', 'constructor-1', 'rallye-5-99-99']) { const l = A.lire(x); verifie(!l || A.jeux[l.id] && l.r.sol === 0, 'code douteux ' + x); }
+    for (let n = 1; n <= 60; n++) { const d = A.defi(n), s = A.simule(d.id, d.graine, d.r, 500); verifie(s.fin || s.chrono, 'défi ' + n + ' jouable'); }
+    console.log('codes et 60 défis du jour vérifiés');
+  }
+  process.exit(echecs ? 1 : 0);
+}
