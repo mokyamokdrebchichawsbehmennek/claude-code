@@ -6,7 +6,7 @@ const [,, id = 'tous', sortie = 'shorts', adresse = 'http://localhost:8765/index
 const SC = require('./scenarios.js'), ici = __dirname;
 async function tourne(sc) {
   fs.mkdirSync(sortie, { recursive: true });
-  const nav = await chromium.launch(), page = await nav.newPage({ viewport: sc.large ? { width: 960, height: 540 } : { width: 540, height: 960 }, deviceScaleFactor: sc.large ? 4 / 3 : 2 });
+  const nav = await chromium.launch(), page = await nav.newPage({ viewport: sc.large ? { width: 960, height: 540 } : { width: 540, height: 960 }, deviceScaleFactor: sc.large ? sc.finesse || 4 / 3 : 2 });
   page.on('pageerror', (e) => console.log('ERREUR', sc.id, e.message));
   await page.goto(adresse); await page.waitForTimeout(1500);
   const police = fs.readFileSync(path.join(ici, 'lilita-one.woff2')).toString('base64');

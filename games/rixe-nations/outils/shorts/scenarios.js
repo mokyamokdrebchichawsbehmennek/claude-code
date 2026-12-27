@@ -3,7 +3,19 @@
 const GEANTS = 'mil-gardien.1_rep-gardien.1_roy-gardien.1_aby-gardien.1_mec-titan.1_syn-gardien.1_pas-gardien.1';
 // Adresse du site, écrite sous le nom du jeu dans chaque vidéo (vide : rien). Exemple : 'rixe-nations.pages.dev'.
 const ADRESSE = '';
+// Bande-annonce : figurines agrandies par outils/kit/agrandir.sh, servies dans up/ à côté du jeu.
+const PEUPLES = [['up/militaires.png', 'MILITAIRES', '#2f6da3'], ['up/reptiliens.png', 'REPTILIENS', '#a8452c'], ['up/royaume.png', 'ROYAUME', '#a14f73'], ['up/abysses.png', 'PEUPLE DES\nABYSSES', '#1f7a81'], ['up/mecanique.png', 'HORDE\nMÉCANIQUE', '#59616b'], ['up/syndicat.png', 'SYNDICAT DES\nPROFONDEURS', '#33713e', 330], ['up/passepartout.png', 'COMPAGNIE\nPASSEPARTOUT', '#8a5a28', 560]];
 module.exports = [
+  { id: 'bande-annonce', large: true, finesse: 2, musique: 'rixe', suite: [
+    { genre: 'bande', a: 'chaos-devoreur.1_roy-chevalier.100~steppe', debut: 1.7, vitesse: 1.6, duree: 3.4, z: 0.92, haut: 190, vedette: 'chaos-devoreur', mots: [[0, '*100 chevaliers.*'], [1.7, 'Un seul *monstre.*']] },
+    { genre: 'bande', a: 'chaos-devoreur.1_roy-chevalier.100~steppe', debut: 24, vitesse: 1.4, duree: 2.4, z: 1.35, mots: [[0, 'Ça se passe *mal.*']] },
+    { genre: 'bande', ville: 4, duree: 4.4, mots: [[0, '*Bâtis* ta ville']] },
+    { genre: 'bande', peuples: PEUPLES, duree: 4.9 },
+    { genre: 'bande', a: 'roy-chevalier.10+roy-fantassin.14+roy-arbaletrier.10_rep-raptor.9+rep-krok.7+rep-archer.8+rep-saurien.8~automne', debut: 5, vitesse: 1.3, duree: 3.6, z: 1.2, mots: [[0, 'Commande ton *armée*']] },
+    { genre: 'bande', a: 'mec-titan.3_syn-kamikaze.74~casse', debut: 7, vitesse: 1.6, duree: 3, z: 1.25, mots: [[0, 'Teste des *idées idiotes*']] },
+    { genre: 'bande', a: 'syn-crocodile.10_rep-raptor.17~neige', debut: 5, vitesse: 1.4, duree: 3, z: 1.35, mots: [[0, 'Défie tes *amis*']] },
+    { genre: 'bande', a: 'chaos-devoreur.1_roy-chevalier.100~steppe', debut: 46, vitesse: 1.2, duree: 2.6, z: 1.5, mots: [[0, 'Tu paries sur *qui ?*']] },
+    { genre: 'bande', fin: [['up/devoreur.png', 330, 480], ['up/royaume.png', 1560, 430, true], ['up/reptiliens.png', 730, 330], ['up/mecanique.png', 1190, 360, true]], phrase: 'Jeu de stratégie *gratuit*, dans ton navigateur', duree: 4.6 } ] },
   { id: 'accueil-site', large: true, musique: 'conteur', suite: [{ genre: 'nu', a: 'roy-chevalier.10+roy-fantassin.14+roy-arbaletrier.10_rep-raptor.9+rep-krok.7+rep-archer.8+rep-saurien.8~automne', debut: 4, duree: 14, bas: 200 }] },
   { id: '01-devoreur-100-chevaliers', musique: 'devoreur', debutMusique: 8, suite: [
     { a: 'chaos-devoreur.1_roy-chevalier.100~steppe', titre: '*100 CHEVALIERS*\ncontre UN monstre', question: 'Tu paries sur *qui* ?', duree: 15, resultat: 2.4,

@@ -107,6 +107,42 @@
     combat = suite(q.graine || 1); joue(() => F.arene(q.a)); F.marge.haut = 30; F.marge.bas = q.bas || 60; F.marge.zMax = 1.5; let sim = 0;
     return { total: q.duree, image(t) { const but = (q.debut || 0) + t; joue(() => { while (sim < but) { F.pas(PAS); sim += PAS; } }); F.sons(); if (cv.width !== jeu.width) { cv.width = jeu.width; cv.height = jeu.height; } F.dessine(); g.drawImage(jeu, 0, 0); } };
   }
+  // Bande-annonce en paysage : des plans courts (arène, ville, peuples, carton final) avec un mot fort par plan.
+  function bande(q, sons, t0) {
+    const L = 1920, l = 1080; let sim = q.debut || 0, pret = false, cx = 0, cy = 0;
+    const soleil = (c, y = 560) => { g.fillStyle = c; g.fillRect(0, 0, L, l); g.fillStyle = 'rgba(255,255,255,.08)'; for (let i = 0; i < 20; i++) { const a = i * Math.PI / 10; g.beginPath(); g.moveTo(960, y); g.lineTo(960 + Math.cos(a) * 2400, y + Math.sin(a) * 2400); g.lineTo(960 + Math.cos(a + 0.157) * 2400, y + Math.sin(a + 0.157) * 2400); g.fill(); } };
+    const figure = (src, x, y, h, k = 1, miroir) => { const m = img(src); if (!m.naturalWidth) return; const w = h * m.naturalWidth / m.naturalHeight; g.save(); g.translate(x, y); g.scale((miroir ? -1 : 1) * k, k); g.imageSmoothingQuality = 'high'; g.drawImage(m, -w / 2, -h, w, h); g.restore(); };
+    const mots = (t) => { const m = (q.mots || []).filter(([d]) => t >= d).pop(); if (m) texte(m[1], 960, m[2] || 900, m[3] || 150, { max: 1760, k: pop(t - m[0] + 0.05) }); };
+    const joueSons = (t) => { for (const x of F.sons()) sons.push([t0 + t, x[1], x[3], x[4]]); };
+    return { total: q.duree, attend: (q.peuples || q.fin || []).map((x) => img(x[0])), image(t) {
+      if (cv.width !== L) { cv.width = L; cv.height = l; }
+      if (!t) sons.push([t0, 0, 'clap', 1]);
+      if (q.a) {
+        if (!pret) { pret = true; combat = suite(q.graine || 1); joue(() => { F.arene(q.a); for (let s = 0; s < (q.debut || 0); s += PAS) F.pas(PAS); }); F.sons(); }
+        const but = (q.debut || 0) + t * (q.vitesse || 1); joue(() => { while (sim < but) { F.pas(PAS); sim += PAS; } }); joueSons(t);
+        const V = G.units.filter((u) => u.alive), mx = V.reduce((n, u) => n + u.x, 0) / (V.length || 1), my = V.reduce((n, u) => n + u.y, 0) / (V.length || 1);
+        // « vedette » : la caméra garde aussi ce personnage dans le cadre.
+        const v = q.vedette && V.find((u) => u.key === q.vedette), tx = v ? (mx + v.x) / 2 : mx, ty = v ? (my + v.y) / 2 : my;
+        if (!cx) { cx = tx; cy = ty; } cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+        const z = (q.z || 1.1) * (1 + 0.05 * t); G.cam.z = z; G.cam.x = cx - 480 / z; G.cam.y = cy - (q.haut || 235) / z; F.dessine(); g.drawImage(jeu, 0, 0, L, l);
+      } else if (q.ville) {
+        if (!pret) { pret = true; sim = 0; combat = suite(3); if (F.A) document.getElementById('arQuitter').click(); joue(() => { document.getElementById('btnPlay').click(); G.loadMap(D.CARTES[q.ville]); document.querySelector('[data-depart="camp"]').click(); document.getElementById('btnStart').click(); G.mode = 'economie'; }); F.sons(); }
+        const but = 215 * Math.min(1, t / (q.duree - 0.4)); joue(() => { while (sim < but && G.running) { F.pas(1 / 20); sim += 1 / 20; } }); F.sons();
+        const b = G.buildings.find((o) => o.team === 'blue' && o.def.qg), n = G.buildings.filter((o) => o.team === 'blue' && o.state === 'pret').length; if (n !== q.vu) { if (q.vu) sons.push([t0 + t, 0, 'bois', 0.9]); q.vu = n; }
+        const z = 1.15 - 0.07 * t; G.cam.z = z; G.cam.x = b.x - 480 / z; G.cam.y = b.y - 250 / z; F.dessine(); g.drawImage(jeu, 0, 0, L, l);
+      } else if (q.peuples) {
+        const d = q.duree / q.peuples.length, i = Math.min(q.peuples.length - 1, Math.floor(t / d)), [src, nom, c, h] = q.peuples[i], k = t - i * d;
+        if (i !== q.vu) { q.vu = i; if (i) sons.push([t0 + t, 0, 'clap', 0.9]); }
+        soleil(c); figure(src, 1390, 960, h || 780, pop(k + 0.14)); texte('*' + nom.replace('\n', '*\n*') + '*', 520, 560, 150, { max: 800, k: pop(k + 0.1) }); texte((i + 1) + ' / 7', 520, 330, 70);
+      } else if (q.fin) {
+        soleil('#5b32b4', 460); q.fin.forEach(([src, x, h, m], i) => figure(src, x, 1010, h, pop(t - 0.12 * i + 0.1) || 0.001, m));
+        texte('*RIXE*', 960, 235, 260, { k: pop(t + 0.1), a: -0.04 }); texte('NATIONS', 960, 420, 150, { k: pop(t), a: -0.04 }); texte(q.phrase, 960, 590, 74, { k: pop(t - 0.5) || 0.001 });
+        const a = window.studio.sc.sc.adresse; if (a) texte(a, 960, 690, 64, { c: '#cfe6ff', k: pop(t - 0.8) || 0.001 });
+      }
+      if (q.a || q.ville) { const b = g.createLinearGradient(0, 640, 0, l); b.addColorStop(0, 'rgba(10,15,19,0)'); b.addColorStop(1, 'rgba(10,15,19,.75)'); g.fillStyle = b; g.fillRect(0, 640, L, 440); }
+      mots(t);
+    } };
+  }
   // Carton de fin : la question à laquelle on répond en commentaire.
   function carton(c, sons, t0) {
     let fond = null; sons.push([t0, 0, 'cymbale', 1]);
@@ -159,9 +195,10 @@
       const s = Math.floor(sim); texte(Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'), 540, 1330, 110); texte(c.sous, 540, 1430, 50, { max: 860 }); marque();
     } };
   }
-  const GENRES = { arene, nu, carton, pause, ville };
+  const GENRES = { arene, nu, bande, carton, pause, ville };
   window.studio = {
     async prepare(sc) {
+      await Promise.all(sc.suite.flatMap((q) => (q.peuples || q.fin || []).map((x) => img(x[0]).decode())));
       await document.fonts.load('80px Lilita'); F.on(true);
       Object.assign(F.marge, { haut: 285, bas: 215, zMax: sc.zMax || 1.3 });
       const sons = [], parts = []; let t0 = 0;

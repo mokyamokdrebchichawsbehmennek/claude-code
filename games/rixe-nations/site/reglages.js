@@ -8,6 +8,8 @@ window.REGLAGES = {
   comptes: { TikTok: '', 'YouTube Shorts': '', Instagram: '', Discord: '', 'itch.io': '' },
   // Qui publie ce site (obligatoire en France) : ton nom ou ton pseudo avec l'hébergeur, et un contact.
   editeur: '',
+  // Adresse où la presse et les créateurs peuvent t'écrire. Crée une adresse réservée au jeu : elle sera publique.
+  contact: '',
   // La Guerre des Sept. gagnant : null tant que la vidéo n'est pas sortie, puis 0 (premier camp) ou 1 (second).
   tournoi: [
     { nom: 'Match 1', camps: ['royaume', 'reptiliens'], arene: 'roy-chevalier.8+roy-arbaletrier.10_rep-raptor.7+rep-krok.4+rep-archer.6', gagnant: null },

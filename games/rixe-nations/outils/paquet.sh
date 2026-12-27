@@ -1,5 +1,5 @@
 #!/bin/sh
-# Fabrique les deux archives à mettre en ligne : outils/paquet.sh <dossier img du jeu> <dossier de sortie> [dossier des vidéos]
+# Fabrique les deux archives à mettre en ligne : outils/paquet.sh <dossier img du jeu> <dossier de sortie> [dossier presse]
 #   rixe-nations-site.zip : le site avec le jeu dans jeu/ (Cloudflare Pages, Netlify, GitHub Pages…)
 #   rixe-nations-itch.zip : le jeu seul, index.html à la racine (itch.io)
 set -e
@@ -11,6 +11,8 @@ cp "$R/unites.json" "$R/CREDITS.md" "$T/jeu/"; cp -rL "$IMG" "$T/jeu/img"; mkdir
 rm -f "$S/rixe-nations-itch.zip" "$S/rixe-nations-site.zip"
 (cd "$T/jeu" && zip -qr9 "$S/rixe-nations-itch.zip" .)
 mkdir "$T/site"; cp -r "$R/site/." "$T/site/"; mv "$T/jeu" "$T/site/jeu"
+# Dossier de presse téléchargeable depuis presse.html (logos, captures, PDF : voir outils/kit).
+if [ -n "$3" ]; then (cd "$3" && zip -qr9 "$T/site/presse.zip" .); else echo "attention : pas de dossier presse, le lien de presse.html sera vide"; fi
 (cd "$T/site" && zip -qr9 "$S/rixe-nations-site.zip" .)
 for z in itch site; do echo "$z : $(unzip -l "$S/rixe-nations-$z.zip" | tail -1), plus gros fichier $(unzip -l "$S/rixe-nations-$z.zip" | awk 'NR>3{print $1}' | sort -n | tail -2 | head -1) octets"; done
 rm -rf "$T"

@@ -24,7 +24,8 @@ Jeu de stratégie en temps réel jouable dans le navigateur (téléphone et ordi
 - Le combat avance par pas fixe d'un soixantième de seconde, avec une disposition et un ordre de passage neutres : les chances sont les
   mêmes sur tous les écrans et pour les deux camps (vérifié sur des batailles miroir).
 - **Usine à shorts** : `outils/shorts/` filme de vraies batailles en vidéos verticales, avec titres, musique et bruitages.
-- **Site** : `site/`, une page avec quiz et image à partager, affiches, tournoi. `outils/paquet.sh` prépare les archives à mettre en ligne.
+- **Kit de communication** : `outils/kit/` fabrique logo, bannières, couvertures, publications, stories, captures et dossier de presse.
+- **Site** : `site/`, une page avec quiz et image à partager, affiches, tournoi, et une page Presse avec la bande-annonce. `outils/paquet.sh` prépare les archives à mettre en ligne.
 - Un géant touché sans arrêt ne clignote presque plus.
 - À savoir : à valeur égale, les armées des Militaires et des Reptiliens perdent souvent contre les cinq autres peuples. Les prix sont à revoir.
 
