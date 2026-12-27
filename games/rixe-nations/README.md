@@ -17,6 +17,15 @@ Jeu de stratégie en temps réel jouable dans le navigateur (téléphone et ordi
 
 ## Derniers changements
 
+### Coups reçus redessinés
+
+- Les impacts (lame, griffes, choc, balle) sont dessinés au trait par `drawImpact`, sans image : l'ancienne image du coup d'épée contenait un
+  faux fond transparent en damier gris et blanc.
+- Une cible touchée se teinte par à-coups (rouge pour la chair, ambre pour le métal et la pierre) et recule un peu, au lieu de devenir blanche.
+  Le socle garde ses couleurs. Avec « mouvements calmes », la teinte est plus légère et le recul disparaît.
+- Les figurines tombées sont assombries une fois par image, sans filtre à chaque image : environ deux fois moins de calcul dans une grosse mêlée.
+- Rien ne change dans les combats : mêmes graines, mêmes résultats.
+
 ### Défi du jour, codes de créateurs, figurines refaites
 
 - **Défi du jour** : la même armée à battre pour tout le monde, trois essais, un budget. Résultat à partager en carrés (`#/jour`). Les étoiles
