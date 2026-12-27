@@ -52,7 +52,7 @@ module.exports = [
     { genre: 'carton', titre: 'Tu avais choisi\n*quoi* ?', centre: 'rep-saurien', appel: 'Dis-le *honnêtement*', duree: 2.4 } ] },
   { id: '10-le-roi-est-encercle', musique: 'sable', debutMusique: 6, suite: [
     { a: 'roy-commandant.1+roy-chevalier.6_rep-raptor.16~automne', titre: 'Le chef et *6 chevaliers.*\n*16 raptors* arrivent.', taille: 80, question: 'Ils *tiennent* ou pas ?', pose: 1.7, duree: 15, resultat: 2.4 },
-    { genre: 'carton', titre: 'Avec *17 raptors*,\nils perdent.', centre: 'rep-raptor', appel: '20 batailles, *20 défaites*.\nTu ajoutes qui pour les sauver ?', duree: 3.6 } ] },
+    { genre: 'carton', titre: 'Avec *18 raptors*,\nils perdent.', centre: 'rep-raptor', appel: '100 batailles, *99 défaites*.\nTu ajoutes qui pour les sauver ?', duree: 3.6 } ] },
   { id: '08-une-ville-en-20-secondes', musique: 'chaudron', suite: [
     { genre: 'ville', titre: 'Je *ne touche à rien.*\nMa ville se bâtit seule', taille: 84, sous: 'temps de jeu', duree: 19, minutes: 3.7, carte: 4, depart: 'camp', mode: 'economie' },
     { genre: 'carton', titre: 'Et si tu\nla *défendais* ?', centre: 'mil-genie', appel: 'Jeu *gratuit*, dans le navigateur.\nCherche *Rixe Nations*', duree: 3 } ] },

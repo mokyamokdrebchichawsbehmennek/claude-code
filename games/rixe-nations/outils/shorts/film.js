@@ -198,7 +198,7 @@
   const GENRES = { arene, nu, bande, carton, pause, ville };
   window.studio = {
     async prepare(sc) {
-      await Promise.all(sc.suite.flatMap((q) => (q.peuples || q.fin || []).map((x) => img(x[0]).decode())));
+      await Promise.all(sc.suite.flatMap((q) => (q.peuples || q.fin || []).filter(Array.isArray).map((x) => img(x[0]).decode())));
       await document.fonts.load('80px Lilita'); F.on(true);
       Object.assign(F.marge, { haut: 285, bas: 215, zMax: sc.zMax || 1.3 });
       const sons = [], parts = []; let t0 = 0;

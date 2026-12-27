@@ -12,5 +12,8 @@ node outils/shorts/tourner.js bande-annonce sortie                # figurines se
 ```
 
 - `visuels.js <figurines> <sortie> tournoi` ne refait que les visuels dont le nom contient « tournoi ».
+- Les figurines en grand viennent aussi de `HAUTEUR=640 SORTIE=dossier python3 outils/figurines/refaire.py <img> <clés>` ; `dore.py` fait le chevalier
+  du Pack Fondateur.
+- Chaque partenaire inscrit dans `site/reglages.js` reçoit sa story `10-partenaires/codes/<CODE>-story.png`.
 - Couleurs : violet `#5B32B4`, jaune `#FFD45C`, corail `#FF5B3A`, encre `#21182F`. Polices : Lilita One et Nunito (OFL).
 - Les captures montrent le vrai jeu, interface comprise. La bande-annonce ne contient que des scènes du jeu et des cartons.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 150" width="130" height="150">
+<path d="M8 136 L8 142 A57 14.8 0 0 0 122 142 L122 136 Z" fill="#584529" stroke="#1b1410" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<ellipse cx="65" cy="136" rx="57" ry="14.8" fill="#7f6a44" stroke="#1b1410" stroke-width="3.4"/>
+<ellipse cx="33.6" cy="136.3" rx="17.1" ry="4" fill="#5f8a3a" fill-opacity="0.6"/>
+<ellipse cx="70.7" cy="135.8" rx="14.2" ry="4" fill="#5f8a3a" fill-opacity="0.6"/>
+<ellipse cx="93.5" cy="135.5" rx="12.5" ry="4" fill="#5f8a3a" fill-opacity="0.6"/>
+<path d="M44 96 Q20 100 6 86 Q22 92 42 88 Z" fill="#4f8a3a" stroke="#1b1410" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 104 L40 132 L50 132 L62 106 Z" fill="#3b6d2c" stroke="#1b1410" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M70 102 L84 130 L94 130 L78 100 Z" fill="#3b6d2c" stroke="#1b1410" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40 96 Q48 64 80 62 Q96 64 92 84 Q84 104 56 106 Q44 106 40 96 Z" fill="#4f8a3a" stroke="#1b1410" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M58 98 Q72 96 84 84" fill="none" stroke="#1b1410" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 76 Q62 68 76 68" fill="none" stroke="#7cb35a" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M78 66 Q86 46 106 48 Q120 52 116 60 Q108 66 92 68 Z" fill="#4f8a3a" stroke="#1b1410" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="100" cy="54" r="2.6" fill="#f0c75a" stroke="#1b1410" stroke-width="1.6"/>
+<line x1="96" y1="64" x2="126" y2="72" stroke="#8b5a2b" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M80 74 L100 70" fill="none" stroke="#1b1410" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60 64 L64 54 L70 62 L76 52 L80 62" fill="#d9b866" stroke="#1b1410" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
