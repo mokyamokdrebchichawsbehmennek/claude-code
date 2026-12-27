@@ -51,3 +51,8 @@ Modifications : silences coupés aux extrémités, volume égalisé (−19 LUFS)
 
 - Polices Lilita One (Juan Montoreano) et Nunito (Vernon Adams et contributeurs), licence SIL Open Font License 1.1.
 - Bruitages des vidéos (`outils/shorts/bruits/`) : courts extraits de VCSL et VSCO 2 Community Edition, CC0.
+
+## Habitants et animaux (`img/vie/*.webp`)
+
+- Images fabriquées par IA avec FLUX.2 klein 4B (Black Forest Labs, licence Apache 2.0), à partir de figurines du jeu comme modèle de style,
+  puis détourées et retouchées. Méthode : `outils/images/LISEZMOI.md`.

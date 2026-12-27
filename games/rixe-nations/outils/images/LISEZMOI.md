@@ -1,0 +1,11 @@
+# Fabriquer des images avec un générateur local
+
+Les habitants et les animaux (`img/vie/`) viennent de **FLUX.2 klein 4B** (Apache 2.0, usage commercial autorisé), lancé sans carte graphique avec
+[stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp). Il faut environ 8 Go de mémoire, 7 Go de disque et 5 à 14 minutes par image.
+
+1. Compiler : `cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DSD_WEBM=OFF -DSD_OPENSSL=OFF && cmake --build build --target sd-cli`
+   (sous-modules `ggml` et `thirdparty/libwebp`).
+2. Télécharger dans `models/` depuis Hugging Face : `leejet/FLUX.2-klein-4B-GGUF` (Q8_0, renommé `klein-q8.gguf`), `unsloth/Qwen3-4B-GGUF`
+   (Q4_K_M, `qwen3-4b-q4.gguf`), `Comfy-Org/Flux-2-Klein-4B` (`flux2-vae.safetensors`, `vae.safetensors`).
+3. `TRAVAIL=dossier SD_CLI=chemin/sd-cli ./planches.sh` : une planche par peuple. L'image de référence (`-r`) donne le style : une figurine du jeu sur fond blanc.
+4. Regarder chaque planche (têtes, bras, outils en double), puis `TRAVAIL=dossier python3 finir.py` et `autres.py` : détourage, socle, taille finale.

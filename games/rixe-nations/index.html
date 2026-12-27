@@ -2694,7 +2694,7 @@
       for (let i = 0; i < n; i++) {
         const type = pickWeighted(Object.entries(C.types));
         const a = Math.random() * TAU, r = 60 + Math.random() * 120;
-        ambient.push({ kind: 'civil', type, team, img: ambImage('img/vie/' + type + '-' + peupleOf(team) + '.svg'),
+        ambient.push({ kind: 'civil', type, team, img: ambImage('img/vie/' + type + '-' + peupleOf(team) + '.webp'),
           h: type === 'enfant' ? 24 : 32, x: q.x + Math.cos(a) * r, y: q.y + 50 + Math.sin(a) * r * 0.6, tx: null, ty: 0,
           wait: Math.random() * 4, sp: type === 'enfant' ? 52 : type === 'ancien' ? 20 : 34, hp: C.pv, inside: null, dir: 1,
           phase: Math.random() * 6, seen: team === 'blue', hurt: 0 });
@@ -2708,7 +2708,7 @@
         const sp = spots.length ? spots[Math.floor(Math.random() * spots.length)] : { x: 200 + Math.random() * (WORLD_W - 400), y: 200 + Math.random() * (WORLD_H - 400) };
         const a = Math.random() * TAU, r = (sp.r || sp.def && sp.def.r || 40) + 30 + Math.random() * 60;
         const x = Math.max(20, Math.min(WORLD_W - 20, sp.x + Math.cos(a) * r)), y = Math.max(40, Math.min(WORLD_H - 20, sp.y + Math.sin(a) * r * 0.7));
-        ambient.push({ kind: 'animal', type: kind, team: null, img: ambImage('img/vie/' + kind + '.svg'), h: A.h, x, y, hx: x, hy: y,
+        ambient.push({ kind: 'animal', type: kind, team: null, img: ambImage('img/vie/' + kind + '.webp'), h: A.h, x, y, hx: x, hy: y,
           tx: null, ty: 0, wait: Math.random() * 5, sp: kind === 'poule' ? 22 : kind === 'cerf' ? 40 : 28, dir: 1, phase: Math.random() * 6,
           seen: false, scan: Math.random() });
       }
