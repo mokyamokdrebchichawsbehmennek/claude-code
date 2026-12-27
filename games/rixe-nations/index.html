@@ -1080,11 +1080,8 @@
     resIcons[k] = new Image(); resIcons[k].src = 'img/icones/' + D.RESSOURCES[k].icone + '.svg';
     depots[k] = new Image(); depots[k].src = D.RESSOURCES[k].depot;
   }
-  const VFX = {
-    balle: { src: 'img/bibliotheque/vfx/impact-balle.webp', h: 18, life: 0.35 },
-    melee: { src: 'img/bibliotheque/vfx/impact-melee.webp', h: 24, life: 0.3 },
-  };
-  for (const k of Object.keys(VFX)) { VFX[k].img = new Image(); VFX[k].img.src = VFX[k].src; }
+  // Impacts dessinés par drawImpact : durée à l'écran, en secondes.
+  const VFX = { balle: { life: 0.26 }, coupe: { life: 0.3 }, griffe: { life: 0.32 }, choc: { life: 0.3 } };
 
   // ---------- Terrain ----------
   // Carte choisie à l'accueil : image peinte et zones d'eau (mares) décrites dans les données.
@@ -2241,7 +2238,7 @@
     }
     if (o.poison && !target.isBuilding) target.poison = { dps: o.poison.dps, t: o.poison.duree };
     if (o.ralentit && !target.isBuilding) { target.slowT = 1.6; target.slowF = Math.max(target.slowF, o.ralentit); }
-    hitEffect(target, dtype);
+    hitEffect(target, dtype, attacker);
     if (attacker && attacker.team === 'blue') relationsOnHit(target, dmg);
     if (target.hp <= 0) { creditKill(attacker, target); onKilled(target, attacker); sagaKill(target, attacker ? attacker.team : o.by); kill(target); }
   }
@@ -6902,16 +6899,23 @@
       sound(a === 'arc' ? 500 : 900, 0.05, 'triangle', 0.02);
     }
   }
-  function hitEffect(target, dtype) {
+  let impactN = 0; // alterne les variantes sans toucher au hasard du combat
+  function hitEffect(target, dtype, attacker) {
     if (journalSons && (dtype === 'tranchant' || dtype === 'contondant')) journalSons.push([time, 1, 0, dtype, 0.03]);
     const y = target.y + target.def.r * 0.5 - target.def.h * 0.45;
+    const impact = (kind) => {
+      const dx = attacker ? target.x - attacker.x : 1, dy = attacker ? target.y - attacker.y : 0, d = Math.hypot(dx, dy) || 1;
+      const bord = Math.min(target.def.r * 0.6, 14); // l'impact se pose du côté d'où vient le coup
+      effects.push({ kind, x: target.x - dx / d * bord, y: y - dy / d * bord * 0.5, t: 0, flip: Math.random() < 0.5,
+        a: Math.atan2(dy, dx), n: impactN++ % 5, s: Math.max(0.85, Math.min(1.9, target.def.h / 48)) });
+    };
     if (dtype === 'balle' || dtype === 'perforant') {
-      if (effects.length < 80) effects.push({ kind: 'balle', x: target.x, y, t: 0, flip: Math.random() < 0.5 });
+      if (effects.length < 80) impact('balle');
       // Sur un blindé ou un bâtiment, la balle ricoche : étincelles (et éclats de pierre sur un bâtiment).
       if (target.isBuilding || target.def.armure === 'lourd' || target.def.marche === 'vehicule') sparks(target.x + (Math.random() - 0.5) * 10, y, 4);
       if (target.isBuilding) chips(target.x + (Math.random() - 0.5) * 16, y, 2);
     } else if (dtype === 'tranchant' || dtype === 'contondant') {
-      if (effects.length < 80) effects.push({ kind: 'melee', x: target.x, y, t: 0, flip: Math.random() < 0.5 });
+      if (effects.length < 80) impact(dtype === 'contondant' ? 'choc' : attacker && attacker.def.anim === 'morsure' ? 'griffe' : 'coupe');
       if (target.isBuilding) chips(target.x, y, 3);
       else if (dtype === 'contondant') burstDust(target.x, target.y + target.def.r * 0.5, 2, '170,150,110');
     } else if (dtype === 'feu') {
@@ -7267,6 +7271,93 @@
     return c;
   }
 
+  // Unité ou bâtiment touché : l'image se teinte (rouge pour la chair, ambre pour le métal et la pierre) au lieu de blanchir.
+  // Le socle garde ses couleurs : la teinte s'efface vers le bas des figurines.
+  const toucheCache = new Map(), chuteCache = new Map();
+  function teinte(cache, cle, img, couleur, socle) {
+    let c = cache.get(cle);
+    if (c) return c;
+    c = document.createElement('canvas');
+    c.width = img.naturalWidth || img.width; c.height = img.naturalHeight || img.height;
+    const g = c.getContext('2d');
+    g.drawImage(img, 0, 0);
+    g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = couleur;
+    g.fillRect(0, 0, c.width, c.height);
+    if (socle) {
+      const f = g.createLinearGradient(0, c.height * 0.6, 0, c.height * 0.82);
+      f.addColorStop(0, '#000'); f.addColorStop(1, 'rgba(0,0,0,0)');
+      g.globalCompositeOperation = 'destination-in';
+      g.fillStyle = f;
+      g.fillRect(0, 0, c.width, c.height);
+    }
+    cache.set(cle, c);
+    return c;
+  }
+  const estMetal = (o) => !!o.isBuilding || o.def.marche === 'vehicule' || o.def.faction === 'mecanique';
+  const toucheOf = (img, o) => teinte(toucheCache, img, img, estMetal(o) ? 'rgba(255,196,96,0.4)' : 'rgba(255,66,36,0.42)', !o.isBuilding && o.def.marche !== 'vehicule');
+  // Figurine tombée, épave ou ruine : assombrie dans un brun chaud, calculée une fois par image.
+  const chuteOf = (img, force) => teinte(chuteCache, img.src + force, img, 'rgba(34,25,18,' + force + ')');
+  // Force de la réaction, de 1 à 0. Une cible frappée sans arrêt réagit par à-coups, elle ne reste pas teintée.
+  function coupK(o) {
+    if (o.flash > 0 && !(time >= o.coupT && time - o.coupT < 0.34)) o.coupT = time;
+    const k = 1 - (time - o.coupT) / 0.2;
+    return k > 0 && k <= 1 ? k : 0;
+  }
+  // Croissant effilé entre deux angles : la trace d'une lame ou d'une griffe.
+  function croissant(r, a0, a1, ep, couleur) {
+    const N = 12;
+    ctx.beginPath();
+    for (let i = 0; i <= N; i++) { const a = a0 + (a1 - a0) * i / N; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+    for (let i = N; i >= 0; i--) { const a = a0 + (a1 - a0) * i / N, q = r - ep * Math.sin(Math.PI * i / N); ctx.lineTo(Math.cos(a) * q, Math.sin(a) * q); }
+    ctx.closePath();
+    ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.stroke();
+    ctx.fillStyle = couleur; ctx.fill();
+  }
+  function eclatEtoile(r, pointes, couleur, coeur, a) {
+    for (const [q, c] of [[r, couleur], [r * 0.5, coeur]]) {
+      ctx.beginPath();
+      for (let i = 0; i < pointes * 2; i++) { const b = a + i * Math.PI / pointes, l = i % 2 ? q * 0.45 : q * (i % 4 ? 0.78 : 1); ctx.lineTo(Math.cos(b) * l, Math.sin(b) * l); }
+      ctx.closePath();
+      if (q === r) { ctx.lineJoin = 'round'; ctx.strokeStyle = INK; ctx.lineWidth = 1.6; ctx.stroke(); }
+      ctx.fillStyle = c; ctx.fill();
+    }
+  }
+  // Impacts encrés, dessinés au trait : nets à tous les zooms, sans image ni fond.
+  function drawImpact(e) {
+    const k = e.t / VFX[e.kind].life, vite = 1 - (1 - Math.min(1, k * 1.8)) ** 3, s = e.s || 1;
+    ctx.save();
+    ctx.translate(e.x, e.y);
+    ctx.scale(s, s);
+    ctx.globalAlpha = k < 0.55 ? 1 : Math.max(0, 1 - (k - 0.55) / 0.45);
+    if (e.kind === 'coupe') {
+      ctx.scale(e.flip ? -1 : 1, 0.86);
+      ctx.rotate(-0.35 + e.n * 0.22);
+      const fuite = Math.max(0, k - 0.35) * 1.3;
+      croissant(17, -2.5 + 2.9 * fuite, -2.5 + 2.9 * vite, 6.5 * (1 - k * 0.6), '#fff6e0');
+      if (k > 0.2) for (let i = 0; i < 3; i++) { const a = 0.1 + i * 0.45, d = 15 + 9 * k; inkLine(Math.cos(a) * d, Math.sin(a) * d, Math.cos(a) * (d + 4 * (1 - k)), Math.sin(a) * (d + 4 * (1 - k)), DS.tirMilitaire, 1.2); }
+    } else if (e.kind === 'griffe') {
+      ctx.scale(e.flip ? -1 : 1, 1);
+      ctx.rotate(0.3 + e.n * 0.12);
+      for (let i = -1; i <= 1; i++) {
+        const part = Math.max(0, Math.min(1, vite * 1.25 - (i + 1) * 0.12));
+        if (part <= 0) continue;
+        ctx.save(); ctx.translate(i * 6.5 - 16, Math.abs(i) * 1.5);
+        croissant(18, -0.55, -0.55 + 1.1 * part, 3.6 * (1 - k * 0.5), i ? '#ffd9b8' : '#fff1dc');
+        ctx.restore();
+      }
+    } else if (e.kind === 'choc') {
+      eclatEtoile(5 + 9 * vite * (1 - k * 0.35), 7, DS.tirMilitaire, '#fffaf0', e.n * 0.5);
+      for (let i = 0; i < 5; i++) { const a = e.n + i * TAU / 5, d = 12 + 10 * vite; inkLine(Math.cos(a) * d, Math.sin(a) * d * 0.8, Math.cos(a) * (d + 5 * (1 - k)), Math.sin(a) * (d + 5 * (1 - k)) * 0.8, '#fff1dc', 1.3); }
+    } else {
+      // Balle, flèche ou carreau : petit éclat, et deux bouffées de poussière qui repartent vers le tireur.
+      ctx.fillStyle = 'rgba(214,190,146,' + 0.55 * (1 - k) + ')';
+      for (const d of [-0.6, 0.6]) { ctx.beginPath(); ctx.arc(-Math.cos(e.a + d) * 8 * vite, -Math.sin(e.a + d) * 6 * vite - 2 * k, 2 + 3 * vite, 0, TAU); ctx.fill(); }
+      if (k < 0.7) eclatEtoile((3.5 + 3.5 * vite) * (1 - k * 0.6), 4, DS.tirMilitaire, '#fffaf0', e.a + 0.4);
+    }
+    ctx.restore();
+  }
+
   function drawUnit(u) {
     if (!ARENE && !visibleTo(u, 'blue')) return;
     const def = u.def, color = COLORS[u.team], W = WALK[def.marche];
@@ -7352,14 +7443,16 @@
       if (u.hidden) ctx.globalAlpha = 0.4 + 0.1 * Math.sin(time * 6);
       // Le socle dessiné occupe le bas de l'image : on l'abaisse pour que son centre touche le sol.
       ctx.translate(x, foot + box.h * 0.07 + bob + (pose.lift || 0));
-      ctx.rotate((sway + tilt + lean) * flip);
+      const coup = coupK(u), geant = def.pv > 400, recul = OPT.calme || !coup ? 0 : coup * (geant ? 0.25 : 1);
+      ctx.rotate((sway + tilt + lean) * flip + Math.sign(u.kx) * 0.08 * recul);
       const pop = popScale(u);
-      ctx.scale(flip * turn * sx * pop, sy * pop);
+      ctx.scale(flip * turn * sx * pop * (1 + 0.05 * recul), sy * pop * (1 - 0.06 * recul));
       // Créatures de la Faille : teinte violette.
-      ctx.drawImage(u.team === 'chaos' ? chaosOf(img) : img, -box.w / 2, -box.h, box.w, box.h);
-      if (u.flash > 0) {
-        ctx.globalAlpha = Math.min(1, u.flash / 0.12) * (def.pv > 400 ? 0.22 : 0.75); // un géant touché sans arrêt ne doit pas clignoter
-        ctx.drawImage(whiteOf(img), -box.w / 2, -box.h, box.w, box.h);
+      const peau = u.team === 'chaos' ? chaosOf(img) : img;
+      ctx.drawImage(peau, -box.w / 2, -box.h, box.w, box.h);
+      if (coup) {
+        ctx.globalAlpha *= coup * (geant || OPT.calme ? 0.45 : 0.9);
+        ctx.drawImage(toucheOf(peau, u), -box.w / 2, -box.h, box.w, box.h);
       }
       ctx.restore();
     }
@@ -7514,9 +7607,7 @@
         // Ruine : le bâtiment noirci, écrasé, qui s'efface.
         const def = D.BATIMENTS[c.key], w = def.h * img.naturalWidth / img.naturalHeight;
         ctx.globalAlpha = Math.max(0, 1 - c.t / 30) * 0.8;
-        ctx.filter = 'grayscale(1) brightness(0.35)';
-        ctx.drawImage(img, c.x - w / 2, c.y + def.r * 0.55 - def.h * 0.45, w, def.h * 0.45);
-        ctx.filter = 'none';
+        ctx.drawImage(chuteOf(img, 0.78), c.x - w / 2, c.y + def.r * 0.55 - def.h * 0.45, w, def.h * 0.45);
         continue;
       }
       const def = D.UNITES[c.key], h = def.h, w = h * img.naturalWidth / img.naturalHeight;
@@ -7527,11 +7618,9 @@
       ctx.translate(c.x, foot);
       ctx.rotate(-c.dir * fall * Math.PI / 2 * (1 - 0.12 * fall));
       ctx.scale(c.dir, 1);
-      ctx.filter = c.vehicle ? 'grayscale(0.8) brightness(0.45)' : 'grayscale(0.6) brightness(0.8)';
-      ctx.drawImage(img, -w / 2, -h, w, h);
+      ctx.drawImage(chuteOf(img, c.vehicle ? 0.68 : 0.42), -w / 2, -h, w, h);
       ctx.restore();
     }
-    ctx.filter = 'none';
     ctx.globalAlpha = 1;
     drawWounded();
     for (const u of selectedUnits()) {
@@ -7573,17 +7662,7 @@
     drawGhost();
     drawBeams();
     drawParticles();
-    for (const e of effects) {
-      const v = VFX[e.kind];
-      if (!v.img.naturalWidth) continue;
-      const k = e.t / v.life, w = v.h * v.img.naturalWidth / v.img.naturalHeight;
-      ctx.globalAlpha = 1 - k;
-      ctx.save();
-      ctx.translate(e.x, e.y);
-      if (e.flip) ctx.scale(-1, 1);
-      ctx.drawImage(v.img, -w / 2, -v.h / 2 - k * 6, w, v.h);
-      ctx.restore();
-    }
+    for (const e of effects) drawImpact(e);
     ctx.globalAlpha = 1;
     drawProjectiles();
     for (const m of markers) {
@@ -7677,9 +7756,10 @@
       ctx.translate(b.x, foot + 4);
       ctx.scale(b.flip || 1, 1);
       ctx.drawImage(img, 0, img.naturalHeight * (1 - k), img.naturalWidth, img.naturalHeight * k, -sw / 2, -sh * k, sw, sh * k);
-      if (b.flash > 0) {
-        ctx.globalAlpha = Math.min(1, b.flash * 4) * 0.6;
-        ctx.drawImage(whiteOf(img), -sw / 2, -sh, sw, sh);
+      const coup = coupK(b);
+      if (coup) {
+        ctx.globalAlpha = coup * 0.6;
+        ctx.drawImage(toucheOf(img, b), -sw / 2, -sh, sw, sh);
       }
       ctx.restore();
       ctx.globalAlpha = 1;
@@ -7729,7 +7809,7 @@
     ctx.fillRect(b.x - 14, foot - hh - 6, 28, 1.5);
     ctx.globalAlpha = 1;
     if (b.flash > 0) {
-      ctx.fillStyle = 'rgba(255,255,255,' + b.flash * 3 + ')';
+      ctx.fillStyle = 'rgba(255,206,120,' + b.flash * 3 + ')';
       ctx.fillRect(b.x - 14, foot - hh - 5, 28, hh + 5);
     }
     if (b.hp < pvMax(b) && b.state === 'pret') {
@@ -7809,9 +7889,10 @@
       ctx.beginPath(); ctx.moveTo(b.x - w * 0.4, foot - def.h * 0.35); ctx.lineTo(b.x + w * 0.4, foot - def.h * 0.35); ctx.stroke();
     } else {
       ctx.drawImage(img, b.x - w / 2, foot - def.h, w, def.h);
-      if (b.flash > 0) {
-        ctx.globalAlpha = 0.5 * b.flash / 0.12;
-        ctx.drawImage(whiteOf(img), b.x - w / 2, foot - def.h, w, def.h);
+      const coup = coupK(b);
+      if (coup) {
+        ctx.globalAlpha = 0.5 * coup;
+        ctx.drawImage(toucheOf(img, b), b.x - w / 2, foot - def.h, w, def.h);
         ctx.globalAlpha = 1;
       }
     }
