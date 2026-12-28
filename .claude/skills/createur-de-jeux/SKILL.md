@@ -46,6 +46,13 @@ Point de départ : `games/atelier-de-jeux/`. Lire son `README.md`, puis `moteur.
 - Respecter « mouvements réduits » : pas de secousse, pas de roulis, pas de caméra qui tourne.
 - Noter chaque image, police ou son repris dans un fichier de crédits, avec sa licence.
 
+- Demander un effet par son nom technique, jamais « plus beau » : bruit d'érosion (montagnes), matières physiques, vagues calculées, diffusion atmosphérique, nuages en volume, flou de mouvement et étalonnage. Tout est prêt dans `image.js` ; un jeu l'obtient par `A.scene(canvas, { ..., air: {...}, nuages: {...}, flou })`.
+- Après un changement d'image, vérifier que l'on distingue toujours la route, les cibles et les textes. Figer la partie avant la capture : sans joueur, la voiture sort de la route.
+
+**Portails (CrazyGames…)**
+- Langue anglaise, premier geste appris en jouant, moins de 20 Mo, aucun lien ni publicité extérieurs. `outils/portail.js` fabrique l'archive, `outils/couvertures.js` les images.
+- Ne cocher une exigence que si elle est vraie : une partie complète par une autre personne et un essai sur un vrai téléphone ne se remplacent pas par un essai automatique.
+
 **Viralité**
 - Une partie tient dans un code court (`rallye-42-1-0-0-1-0`), avec un défi du jour identique pour tous.
 - Le résultat se copie en une ligne, sans dévoiler la solution.

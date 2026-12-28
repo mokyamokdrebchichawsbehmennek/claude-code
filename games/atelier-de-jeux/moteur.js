@@ -66,7 +66,6 @@
     for (const [geo, couleur, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0] of morceaux) {
       const g = geo.index ? geo.toNonIndexed() : geo.clone();
       g.applyMatrix4(new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(1, 1, 1)));
-      g.computeVertexNormals();
       const p = g.attributes.position.array, n = g.attributes.normal.array;
       c.set(couleur);
       for (let i = 0; i < p.length; i += 3) { P.push(p[i], p[i + 1], p[i + 2]); N.push(n[i], n[i + 1], n[i + 2]); C.push(c.r, c.g, c.b); }
@@ -97,9 +96,9 @@
     const pos = new Float32Array(N * 3), tei = new Float32Array(N * 4), tai = new Float32Array(N), v = new Float32Array(N * 3), age = new Float32Array(N).fill(9), vie = new Float32Array(N).fill(1), t0 = new Float32Array(N), t1 = new Float32Array(N), al = new Float32Array(N);
     const g = new T.BufferGeometry();
     g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('teinte', new T.BufferAttribute(tei, 4)); g.setAttribute('taille', new T.BufferAttribute(tai, 1));
-    const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ech: { value: 500 } },
+    const m = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ech: { value: 500 }, lin: { value: 0 }, jour: { value: 1 } },
       vertexShader: 'attribute vec4 teinte;attribute float taille;varying vec4 c;uniform float ech;void main(){c=teinte;vec4 p=modelViewMatrix*vec4(position,1.);gl_PointSize=min(taille*ech/max(1.,-p.z),260.);gl_Position=projectionMatrix*p;}',
-      fragmentShader: 'varying vec4 c;void main(){float d=length(gl_PointCoord-.5)*2.;float a=c.a*smoothstep(1.,.35,d);if(a<.01)discard;gl_FragColor=vec4(c.rgb,a);}' });
+      fragmentShader: 'varying vec4 c;uniform float lin,jour;void main(){float d=length(gl_PointCoord-.5)*2.;float a=c.a*smoothstep(1.,.35,d);if(a<.01)discard;vec3 k=c.rgb;if(lin>.5)k=pow(k,vec3(2.2))*(k.r>.95&&k.b<.75?5.:1.1*jour);gl_FragColor=vec4(k,a);}' });
     const pts = new T.Points(g, m); pts.frustumCulled = false; pts.renderOrder = 5; scene.add(pts);
     let k = 0; const c = new T.Color();
     return {
@@ -154,7 +153,7 @@
   A.mesure = (ms, V) => {
     if (ms > 250) return; cumul += ms; if (++nb < 50) return;
     const moy = cumul / nb; cumul = nb = 0; A.ips = Math.round(1000 / moy);
-    if (moy > 23 && qualite > 0.45) { qualite *= 0.82; if (qualite < 0.75 && ombres) { ombres = false; V.ombres(false); } V.taille(); }
+    if (moy > 23 && V.allege && V.allege()) return; if (moy > 23 && qualite > 0.45) { qualite *= 0.82; if (qualite < 0.75 && ombres) { ombres = false; V.ombres(false); } V.taille(); }
   };
 
   // ==================== Son : tout est fabriqué, aucun fichier ====================

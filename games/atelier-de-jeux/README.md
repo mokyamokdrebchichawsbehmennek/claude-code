@@ -15,6 +15,8 @@ python3 -m http.server 8799                 # puis ouvrir http://localhost:8799/
 node outils/essais.js                       # parties entières sans image, quatre à la fois
 node outils/equilibre.js 0                  # victoires de chaque armée, par époque (0, 1, 2)
 node outils/navigateur.js                   # clavier, doigt, pause, fin, codes (Playwright)
+node outils/portail.js sortie               # ace-epochs.zip pour CrazyGames ; s'arrête si un texte n'est pas traduit
+node outils/couvertures.js <adresse> <sortie> paysage|portrait|carre
 ```
 
 ## Fichiers
@@ -23,11 +25,13 @@ node outils/navigateur.js                   # clavier, doigt, pause, fin, codes 
 | --- | --- |
 | `moteur.js` | Hasard à graine, codes, défi du jour, parties sans image, puis affichage, particules, son, qualité adaptative |
 | `jeux/*.js` | Un jeu par fichier : `cree` (règles), `ia` (pilote automatique), `vue` (affichage) |
+| `image.js` | Image « cinéma » : ciel par diffusion, matières physiques, mer, nuages en volume, flou, étalonnage. Le relief érodé est dans `jeux/ciel.js` |
+| `portail/` | Version CrazyGames en anglais, « Ace Epochs » : missions, traductions, liaison avec leur SDK |
 | `page.js` | Accueil, commandes, boucle, fin de partie |
 | `idees.js` | Dix idées de jeux et leurs sources |
 | `lib/three.min.js` | Three.js r128, licence MIT (`lib/three-LICENSE.txt`) |
 
-Polices Saira et Saira Condensed (OFL), chargées depuis Google Fonts ; sans réseau, le jeu utilise celles de l'appareil.
+Polices Saira et Saira Condensed (OFL), dans `polices/`.
 
 ## Ajouter un jeu
 
@@ -37,5 +41,6 @@ Changer l'ordre des réglages ou de leurs choix casse les codes déjà partagés
 
 ## À savoir
 
+- L'image « cinéma » baisse seule par paliers si l'appareil peine ; « Légère » se choisit à l'accueil. Les règles et les codes sont les mêmes.
 - Sans donner d'ordre, l'armée « Mur » perd le plus souvent face à la poudre (époques 1 et 2).
 - La fluidité a été vérifiée côté calcul (moins de 2 ms par pas pour 1 700 soldats sur la machine d'essai), pas sur un vrai téléphone.

@@ -1,0 +1,14 @@
+#!/usr/bin/env node
+// Fabrique la version CrazyGames : node outils/portail.js [dossier de sortie]   → ace-epochs/ et ace-epochs.zip
+// Chaque texte du dictionnaire doit exister, sinon la fabrication s'arrête : une phrase oubliée ne part pas en français.
+'use strict';
+const fs = require('fs'), path = require('path'), { execFileSync } = require('child_process'), R = path.join(__dirname, '..'), S = path.resolve(process.argv[2] || path.join(R, 'sortie')), D = path.join(S, 'ace-epochs'), dico = JSON.parse(fs.readFileSync(R + '/portail/anglais.json', 'utf8'));
+fs.rmSync(D, { recursive: true, force: true }); for (const d of ['jeux', 'lib', 'polices']) fs.mkdirSync(path.join(D, d), { recursive: true });
+let mal = 0; const lit = (f) => { let t = fs.readFileSync(path.join(R, f), 'utf8'); for (const [a, b] of Object.entries(dico[f] || {})) { if (!t.includes(a)) { console.log('texte introuvable', f, a); mal = 1; } t = t.split(a).join(b); } return t; };
+let h = lit('index.html'); h = h.replace(/<meta name="claude:search"[^>]*>\n/, '').replace(/<script src="jeux\/(rallye|bataille)\.js"><\/script>\n/g, '').replace('<script src="idees.js"></script>', '<script src="portail/crazygames.js"></script>').replace('<script src="lib/three', '<script src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>\n<script src="lib/three');
+h = h.replace(/<section id="idees"[\s\S]*?<\/section>/, '<section id="idees" hidden><button id="fermer">Back</button><div id="liste"></div></section>').replace(/<form id="fcode"[\s\S]*?<\/form>/, '<form id="fcode" hidden><input id="code"><button>Open</button></form>').replace(/<div class="rang atelier">[\s\S]*?<\/div>/, '<div hidden><button id="hasard"></button><button id="copier"></button></div>').replace(/(id="voirIdees"[^>]*>)[^<]*/, '$1').replace(/(id="partager"[^>]*>)[^<]*/, '$1');
+// La liaison doit exister avant les jeux : ils lisent la langue du clavier.
+const liaison = '<script src="portail/crazygames.js"></script>'; h = h.replace(liaison + '\n', '').replace('<script src="jeux/ciel.js">', liaison + '\n<script src="jeux/ciel.js">');
+fs.mkdirSync(D + '/portail'); fs.writeFileSync(D + '/index.html', h); for (const f of ['moteur.js', 'image.js', 'page.js', 'jeux/ciel.js', 'portail/crazygames.js']) fs.writeFileSync(path.join(D, f), lit(f).replace(/^\s*\/\/.*\n/gm, '')); for (const d of ['lib', 'polices']) for (const f of fs.readdirSync(path.join(R, d))) fs.copyFileSync(path.join(R, d, f), path.join(D, d, f));
+const reste = h.replace(/<style>[\s\S]*?<\/style>/, '').match(/[^<>"]*[éèàçêùôî][^<>"]*/g); if (reste) { console.log('français restant :', reste); mal = 1; } if (mal) process.exit(1);
+const z = D + '.zip'; fs.rmSync(z, { force: true }); execFileSync('zip', ['-qr9', z, '.'], { cwd: D }); console.log('ok', z, Math.round(fs.statSync(z).size / 1024) + ' Ko');

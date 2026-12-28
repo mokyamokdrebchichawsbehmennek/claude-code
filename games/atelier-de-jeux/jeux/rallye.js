@@ -4,8 +4,8 @@
   const { borne, mix } = A, DS = 4;
   const SOLS = [
     { nom: 'Terre', mu: 0.86, route: '#a8764a', bord: '#8a6a3c', herbe: ['#6f8a3a', '#86973f'], arbre: ['#c4702a', '#d99a33', '#8f9a3b'], poussiere: '#c39a6c', haut: '#5fa8dc', brume: '#d9e2dc', densite: 1 },
-    { nom: 'Neige', mu: 0.56, route: '#dfe9f1', bord: '#c3d2de', herbe: ['#f3f8fb', '#dde8ef'], arbre: ['#3f6b5b', '#4d7a68', '#eef5f8'], poussiere: '#ffffff', haut: '#6ea6d2', brume: '#e6eef4', densite: 1.1 },
-    { nom: 'Désert', mu: 0.72, route: '#cf9a5f', bord: '#d9ab70', herbe: ['#dfb277', '#d29d62'], arbre: ['#6f8d4a', '#7d9a52', '#5e7c40'], poussiere: '#e6bf8a', haut: '#4c9fd6', brume: '#f0dcbb', densite: 0.35 },
+    { nom: 'Neige', mu: 0.56, route: '#8fa3b5', bord: '#c3d2de', herbe: ['#f3f8fb', '#dde8ef'], arbre: ['#3f6b5b', '#4d7a68', '#eef5f8'], poussiere: '#ffffff', haut: '#6ea6d2', brume: '#e6eef4', densite: 1.1 },
+    { nom: 'Désert', mu: 0.72, route: '#9c6538', bord: '#c08a52', herbe: ['#dfb277', '#d29d62'], arbre: ['#6f8d4a', '#7d9a52', '#5e7c40'], poussiere: '#e6bf8a', haut: '#4c9fd6', brume: '#f0dcbb', densite: 0.35 },
     { nom: 'Asphalte', mu: 1.12, route: '#54565c', bord: '#b9b7ae', herbe: ['#5f8f45', '#75a052'], arbre: ['#2f6242', '#3a7049', '#4a7d4c'], poussiere: '#d5d8da', haut: '#4c9be0', brume: '#d3e4ee', densite: 0.9 },
   ];
   const HEURES = ['Jour', 'Crépuscule', 'Nuit'], LONG = [1300, 2200, 3600];
@@ -123,7 +123,7 @@
     return P;
   }
   function modele(c1, c2, opt = {}) {
-    const g = new THREE.Group(), caisse = new THREE.Mesh(A.fusion(voiture(c1, c2)), A.matiere(opt)); g.add(caisse); g.roues = [];
+    const g = new THREE.Group(), caisse = new THREE.Mesh(A.fusion(voiture(c1, c2)), A.matiere({ metal: 0.25, rugueux: 0.3, ...opt })); g.add(caisse); g.roues = [];
     const geo = () => A.fusion([[A.tube(0.36, 0.36, 0.26, 12), '#1b1b1d', 0, 0, 0, 0, 0, 1.5708], [A.tube(0.2, 0.2, 0.28, 6), '#e8e8e4', 0, 0, 0, 0, 0, 1.5708]]);
     for (const [x, z] of [[0.8, 1.28], [-0.8, 1.28], [0.8, -1.25], [-0.8, -1.25]]) { const p = new THREE.Group(), w = new THREE.Mesh(geo(), A.matiere(opt)); p.position.set(x, 0.36, z); p.add(w); g.add(p); g.roues.push([p, w]); }
     g.rotation.order = 'YXZ'; if (!opt.transparent) g.traverse((m) => { if (m.isMesh) m.castShadow = true; }); g.caisse = caisse; return g;
@@ -131,9 +131,9 @@
 
   function vue(s, canvas) {
     const T = s.T, S = T.S, nuit = s.r.heure === 2, soir = s.r.heure === 1;
-    const V = A.scene(canvas, nuit ? { brume: '#0d1a2b', haut: '#04070f', soleil: [0.4, 0.7, 0.6], teinte: '#8fb0e8', force: 0.34, ambiance: 0.5, sol: '#1c2430', lueur: '#5f7090', loin: 420, pres: 30 } : soir ? { brume: '#f0a878', haut: '#5a5f9e', soleil: [0.75, 0.28, 0.6], teinte: '#ffc089', force: 1.15, ambiance: 0.6, sol: '#7a5548', lueur: '#ffd9a0', loin: 520, pres: 70 } : { brume: S.brume, haut: S.haut, soleil: [0.55, 0.75, -0.25], loin: 560, pres: 90, sol: S.bord });
+    const V = A.scene(canvas, nuit ? { brume: '#0d1a2b', haut: '#04070f', soleil: [0.4, 0.7, 0.6], teinte: '#8fb0e8', force: 0.34, ambiance: 0.5, sol: '#1c2430', lueur: '#5f7090', loin: 420, pres: 30, flou: 0.8, pres2: 13, air: { densite: 0.0022, force: 0.02, voile: 0.5, soleil: 0.16, teinte: [0.6, 0.8, 1.3], disque: 1, etoiles: 0.5, expo: 1.5, fumee: 0.12, ambiance: 0.01 } } : soir ? { brume: '#f0a878', haut: '#5a5f9e', soleil: [0.75, 0.28, 0.6], teinte: '#ffc089', force: 1.15, ambiance: 0.6, sol: '#7a5548', lueur: '#ffd9a0', loin: 520, pres: 70, flou: 0.8, pres2: 13, air: { densite: 0.0011, brume: 0.8, force: 1, soleil: 4.2, expo: 0.72, gamme: [1.25, 0.72, 0.85], fumee: 0.6 } } : { brume: S.brume, haut: S.haut, soleil: [0.55, 0.75, -0.25], loin: 560, pres: 90, sol: S.bord, flou: 0.8, pres2: 13, air: { densite: 0.0011, expo: 0.72, chaud: 0.7, soleil: s.r.sol === 1 ? 2 : 2.8 } });
     const c = new THREE.Color(), BLOC = 50, blocs = [], q = new THREE.Matrix4(), pos = new THREE.Vector3(), qt = new THREE.Quaternion(), ec = new THREE.Vector3(), eul = new THREE.Euler(), R = A.hasard(5), B = A.bruit(77);
-    const mat = A.matiere({ flatShading: true }), geoA = s.r.sol === 2
+    const mat = A.matiere({ flatShading: true }), matSol = V.belle ? A.matiere({ detail: 'grain', rugueux: s.r.sol === 1 ? 0.55 : 0.92 }) : mat, geoA = s.r.sol === 2
       ? A.fusion([[A.tube(0.3, 0.36, 2.6, 7), '#ffffff', 0, 1.3], [A.tube(0.18, 0.18, 0.9, 6), '#ffffff', 0.55, 1.5, 0, 0, 0, 1.2], [A.tube(0.17, 0.17, 0.9, 6), '#ffffff', 0.9, 2.0]])
       : s.r.sol === 0 ? A.fusion([[A.tube(0.16, 0.26, 2.2, 6), '#5b4433', 0, 1.1], [A.boule(1.55, 1), '#ffffff', 0, 3.4], [A.boule(1.05, 1), '#e9e9e9', 0.9, 2.8, 0.4], [A.boule(0.95, 1), '#f4f4f4', -0.8, 2.9, -0.4]])
         : A.fusion([[A.tube(0.18, 0.26, 1.4, 6), '#5b4433', 0, 0.7], [A.cone(1.7, 2.6), '#d8d8d8', 0, 2.2], [A.cone(1.35, 2.3), '#ececec', 0, 3.5], [A.cone(0.95, 2.0), '#ffffff', 0, 4.8]]);
@@ -148,7 +148,7 @@
       }
       for (let a = 0; a < L - 1; a++) for (let k = 0; k < T.m - 1; k++) { const p = a * T.m + k; I.push(p, p + T.m, p + 1, p + 1, p + T.m, p + T.m + 1); }
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); geo.setIndex(I); geo.computeVertexNormals();
-      const sol = new THREE.Mesh(geo, mat); sol.receiveShadow = true; g.add(sol);
+      const sol = new THREE.Mesh(geo, matSol); sol.receiveShadow = true; g.add(sol);
       const D = T.deco.filter((d) => d.a >= a0 && d.a < a1);
       [geoA, geoR, geoP].forEach((ge, t) => {
         const l = D.filter((d) => d.t === t); if (!l.length) return; const im = new THREE.InstancedMesh(ge, mat, l.length); im.frustumCulled = false; im.castShadow = t !== 1;
@@ -157,6 +157,8 @@
       V.scene.add(g); blocs.push(g);
     }
     function ec2(h) { return new THREE.Color(h); }
+    // Piquets rouges et blancs au bord de la route : elle reste lisible sur la neige, le sable et la nuit.
+    { const l = []; for (let a = 4; a < T.n - 4; a += 5) for (const c of [-1, 1]) l.push([a, c * (T.hw + 1)]); const pi = new THREE.InstancedMesh(A.fusion([[A.boite(0.12, 0.75, 0.12), '#d9241a', 0, 0.37], [A.boite(0.13, 0.4, 0.13), '#ffffff', 0, 0.92]]), A.matiere(), l.length); pi.frustumCulled = false; l.forEach(([a, d], i) => { const x = T.x[a] + d / Math.cos(T.cap[a]); q.compose(pos.set(x, hauteur(T, x, T.z[a], a).y, T.z[a]), qt.setFromEuler(eul.set(0, T.cap[a], 0)), ec.set(1, 1, 1)); pi.setMatrixAt(i, q); }); V.scene.add(pi); }
     // Portiques de départ et d'arrivée, avec un damier.
     for (const [a, coul] of [[T.depart + 3, '#e0281b'], [T.arrivee, '#141414']]) {
       const M = [], w = T.hw + 1.2; for (const x of [-w, w]) M.push([A.boite(0.5, 5, 0.5), '#f4f4f0', x, 2.5]);
