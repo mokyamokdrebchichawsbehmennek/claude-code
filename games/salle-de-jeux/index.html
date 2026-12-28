@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>Salle de jeux</title>
+<meta name="claude:search" content="Salle d'arcade qui réunit six jeux de navigateur : stratégie, puzzle, arcade, rallye, combat aérien et bataille. Chaque jeu est une borne illustrée qu'on lance d'un bouton, avec les défis du jour à cocher, les records et un comparatif. Portail ou launcher de jeux, bornes colorées sur fond pétrole.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Outfit:wght@400;600;700&display=swap">
+<style>
+/* Une salle d'arcade : mur pétrole, bornes de la couleur de chaque jeu, damier au sol. Même palette de jour et de nuit. */
+:root{color-scheme:dark;--mur:#0c5a5e;--sol:#073b40;--nuit:#062a2e;--jaune:#ffd23e;--clair:#fdf6e3;--t:"Bowlby One",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--mur);color:var(--clair);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font:400 24px/1.08 var(--t);margin:0;text-wrap:balance}p{margin:0;max-width:62ch}
+h1{font-size:clamp(34px,6vw,52px);color:var(--jaune)}h2{font-size:clamp(26px,4vw,38px)}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}.in{max-width:1200px;margin:auto}
+header.band{padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:20px}header p{margin-top:8px;font-size:17px}
+a.b,button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:6px 18px;border:0;border-radius:23px;background:var(--jaune);color:#21180a;font:700 16px/1.15 Outfit,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #a87a00}
+a.b:active,button:active{transform:translateY(3px);box-shadow:0 1px 0 #a87a00}
+button.s{background:var(--clair);box-shadow:0 4px 0 #a99f83}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#bornes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:30px 26px;padding-bottom:0}
+.borne{display:flex;flex-direction:column;background:var(--c);border-radius:20px 20px 0 0;box-shadow:inset 9px 0 0 #0003,inset -9px 0 0 #0003,0 10px 0 #0004}
+.borne h3{padding:15px 20px 12px;text-align:center;font-size:25px;border-radius:20px 20px 0 0;background:linear-gradient(#ffffff38,#ffffff12);text-shadow:0 2px 0 #0007}
+.ecran{margin:12px 20px 0;padding:9px;background:#0b0d10;border-radius:14px}
+.ecran img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.borne .txt{padding:14px 22px 16px;flex:1}.borne small{display:block;font-size:14px;font-weight:700;color:var(--jaune)}
+.pupitre{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#0005;padding:14px 22px 18px;border-top:4px solid #ffffff2e}
+.pupitre svg{width:34px;height:42px;margin-right:2px}.rec{font-size:14px;margin-left:auto}
+.damier{height:56px;background:repeating-conic-gradient(var(--clair) 0 25%,#1b2a2c 0 50%) 0 0/56px 56px}
+#defis{background:var(--jaune);color:#21180a}#defis button,#defis a.b{background:#21180a;color:#fff;box-shadow:none}
+#ld{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:26px;margin-top:24px}
+#ld>div{display:grid;gap:10px;align-content:start;justify-items:start;border-top:4px solid #21180a;padding-top:14px}
+label{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}input{width:24px;height:24px;accent-color:#21180a}
+#comp{background:var(--sol)}table{width:100%;border-collapse:collapse;margin-top:20px}th,td{text-align:left;padding:13px 10px 13px 0;border-bottom:2px solid #ffffff26;vertical-align:top}thead th{font-size:14px;color:var(--jaune)}tbody th{font-weight:700}
+#chantier{background:var(--nuit)}#lc{display:grid;gap:34px;margin-top:26px}
+#lc article{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:8px 36px}#lc article>div{display:grid;gap:10px;align-content:start;justify-items:start}#lc .e{color:var(--jaune);font-weight:700}#lc img{width:min(230px,100%);border-radius:12px}
+#lc a{color:var(--jaune)}
+#jeu{position:fixed;inset:0;z-index:9;background:#000;display:flex;flex-direction:column}#jeu div{display:flex;align-items:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 5px) 12px 8px;background:var(--nuit)}#jeu b{font:400 18px var(--t)}#jeu button{min-height:44px;box-shadow:none}iframe{flex:1;border:0;width:100%;background:#000}
+@media(max-width:640px){table{font-size:14px}th,td{padding-right:6px}#lc article{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header class="band"><div class="in"><h1>Salle de jeux</h1><p>Six jeux, une seule porte. Choisis une borne et joue.</p></div></header>
+<main>
+<section class="band" id="b" style="padding-top:8px;padding-bottom:0"><div class="in" id="bornes"></div></section>
+<div class="damier"></div>
+<section class="band" id="defis"><div class="in"><h2>Les défis du jour</h2><p style="margin-top:8px">Trois parties qui changent à minuit. Coche-les au fur et à mesure, demain tout repart à zéro.</p><div id="ld"></div></div></section>
+<section class="band" id="comp"><div class="in"><h2>Ce que chaque jeu sait faire</h2>
+<table><thead><tr><th>Jeu</th><th>Défi du jour</th><th>Résultat à copier</th><th>Partie à envoyer</th></tr></thead><tbody>
+<tr><th>Rixe Nations</th><td>Oui</td><td>Oui, en carrés</td><td>Oui, par lien</td></tr>
+<tr><th>Phare</th><td>Oui, avec quiz</td><td>Oui, après le défi</td><td>Non</td></tr>
+<tr><th>Luciole</th><td>Non</td><td>Non</td><td>Non</td></tr>
+<tr><th>Rallye, Combat aérien, Bataille</th><td>Un pour les trois</td><td>Oui</td><td>Oui, par code</td></tr>
+</tbody></table><p style="margin-top:18px">Aucun ne demande de compte. Luciole est le seul sans défi du jour ni partage : c’est la prochaine amélioration à faire.</p></div></section>
+<section class="band" id="chantier" hidden><div class="in"><h2>En chantier</h2><div id="lc"></div></div></section>
+</main>
+<div id="jeu" hidden><div><button id="retour" class="s">Retour</button><b id="titre"></b></div></div>
+<script src="jeux.js"></script><script src="prive.js"></script>
+<script>{
+const $=(i)=>document.getElementById(i),J=window.JEUX,D=window.DEFIS,C=window.CHANTIERS||[],bout=(j,txt)=>j.lien?`<a class="b" href="${j.lien}" target="_blank" rel="noopener">${txt}</a>`:`<button data-va="${j.id}">${txt}</button>`;
+const manche='<svg viewBox="0 0 34 42" aria-hidden="true"><ellipse cx="17" cy="37" rx="15" ry="5" fill="#0b0d10"/><path d="M17 36V14" stroke="#c9ced2" stroke-width="5"/><circle cx="17" cy="11" r="10" fill="#e8372b"/><circle cx="13.5" cy="7.5" r="3" fill="#ffffff90"/></svg>';
+$('bornes').innerHTML=J.map((j)=>`<article class="borne" style="--c:${j.c}"><h3>${j.nom}</h3><div class="ecran"><img src="img/${j.id}.jpg" alt="${j.nom} en cours de partie" width="720" height="480"></div><div class="txt"><small>${j.genre}</small><p>${j.t}</p></div><div class="pupitre">${manche}${bout(j,'Jouer')}<span class="rec" id="rec-${j.id}"></span></div></article>`).join('');
+// Défis cochés : gardés dans ce navigateur, pour la date locale du jour.
+const lit=(k,d)=>{try{return JSON.parse(localStorage.getItem('salle-'+k))??d}catch{return d}},ecrit=(k,v)=>{try{localStorage.setItem('salle-'+k,JSON.stringify(v))}catch{}};
+const jour=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const faits=()=>{const f=lit('defis',{});return f.jour===jour()?f.liste:[]};
+$('ld').innerHTML=D.map((d)=>{const j=J.find((x)=>x.id===d.id)||d;return `<div><h3>${d.nom}</h3><p>${d.t}</p>${j.lien?bout(j,'Ouvrir le jeu'):`<button data-va="${d.id}-defi">Lancer le défi</button>`}<label><input type="checkbox" id="fait-${d.id}">Fait aujourd’hui</label></div>`}).join('');
+const coches=()=>{const f=faits();for(const d of D)$('fait-'+d.id).checked=f.includes(d.id)};coches();
+$('ld').addEventListener('change',()=>ecrit('defis',{jour:jour(),liste:D.filter((d)=>$('fait-'+d.id).checked).map((d)=>d.id)}));
+document.addEventListener('visibilitychange',()=>document.hidden||coches());
+// Records, transmis par pont.js depuis Phare et Luciole.
+const rec=(id,n)=>{if(n>0&&$('rec-'+id))$('rec-'+id).textContent='Record : '+n.toLocaleString('fr-FR')};
+for(const id of['phare','luciole'])rec(id,+lit('rec-'+id,0));
+addEventListener('message',(e)=>{const m=e.data,f=$('jeu').querySelector('iframe');if(!f||e.source!==f.contentWindow||!['phare','luciole'].includes(m?.salle)||!Number.isFinite(m.record))return;if(m.record>+lit('rec-'+m.salle,0))ecrit('rec-'+m.salle,m.record);rec(m.salle,m.record)});
+// Le jeu ouvert suit l'adresse (#phare, #phare-defi) : le bouton Retour du téléphone le ferme.
+let venu=false,depuis=null;
+function route(){const h=location.hash.slice(1),df=h.endsWith('-defi'),id=df?h.slice(0,-5):h,j=(df?D:J).find((x)=>x.id===id),base=j&&(j.page?j:J.find((x)=>x.id===id)),vieux=$('jeu').querySelector('iframe');if(vieux)vieux.remove();
+ const ok=!!(base&&base.page);$('jeu').hidden=!ok;document.body.style.overflow=ok?'hidden':'';document.querySelector('main').inert=ok;
+ if(!ok){venu=false;depuis?.focus({preventScroll:true});depuis=null;return}
+ $('titre').textContent=j.nom+(df?', défi du jour':'');const f=document.createElement('iframe');f.title=j.nom;f.allow='autoplay; fullscreen; clipboard-write';f.src='jeux/'+base.page+'/index.html#'+(df?'defi':j.ancre||'');f.onload=()=>f.focus();$('jeu').append(f)}
+document.addEventListener('click',(e)=>{const b=e.target.closest('[data-va]');if(b){depuis=b;venu=true;location.hash=b.dataset.va}});
+$('retour').onclick=()=>{if(venu)history.back();else location.hash=''};
+addEventListener('hashchange',route);route();
+if(C.length){$('chantier').hidden=false;$('lc').innerHTML=C.map((c)=>`<article><div><h3>${c.nom}</h3><p class="e">${c.etat}</p>${c.img?`<img src="${c.img}" alt="Accueil de ${c.nom}">`:''}</div><div><p>${c.t}</p><p><b>Prochaine étape :</b> ${c.suite}</p>${c.lien?`<a href="${c.lien}" target="_blank" rel="noopener">Lire le plan</a>`:''}</div></article>`).join('')}
+}</script></body></html>

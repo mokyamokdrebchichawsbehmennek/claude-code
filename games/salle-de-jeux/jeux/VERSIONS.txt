@@ -1,0 +1,3 @@
+phare : bdc72d2 (claude/phare-puzzle-game-bg455t)
+luciole : b23076f (claude/jeu-video-creation-4jy247)
+atelier-de-jeux : 58b4e3d (claude/kind-hawking-toub79)
