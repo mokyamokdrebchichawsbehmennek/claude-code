@@ -23,6 +23,16 @@ Tableau de bord : artefact « Usine à jeux ». Son adresse est dans la consigne
 8. **Montrer** : créer ou mettre à jour l'artefact privé du jeu avec le dossier fabriqué, puis écrire `jeux/<id>`.
 9. **Enregistrer** : commit et push sur `claude/usine-jeux`, une ligne par décision dans `JOURNAL.md`, `nuits/<date>` avec `{le, texte}` : ce qui est fait, ce qui ne l'est pas, ce que le propriétaire doit faire.
 
+## Trouver des idées
+
+Quand il reste moins de huit idées, ou une nuit par semaine, consacrer une demi-heure à en chercher, par trois chemins :
+
+- **Un pays vers un autre** : jeu de rue, fête, sport, jeu de café ou genre très joué dans un pays et presque absent ailleurs. Vérifier son importance par une source, puis chercher s'il existe déjà en jeu vidéo à l'étranger. Respecter la tradition : la nommer, ne pas la caricaturer, éviter le sacré.
+- **Rétro** : une règle d'avant 2005 qui tient en un geste, plus une surprise d'aujourd'hui. Reprendre la règle, jamais le nom, les images ni les niveaux.
+- **Tendance** : une mécanique qui monte en ce moment (classements, portails, mini-jeux chinois), transposée dans un décor à nous.
+
+Les meilleures idées croisent deux chemins. Noter chacune de 0 à 2 : se comprend en trois secondes sans le son ; jamais vue telle quelle ; un seul geste ; donne envie de montrer sa partie ; réutilise notre moteur. Garder à partir de 7 sur 10, écrire `jeux/<id>` avec `etat: idee`, `phrase` et `source` (d'où vient l'idée, avec la note). Les idées ajoutées par le propriétaire (`de: toi`) passent devant.
+
 ## Fiche d'un jeu (`jeux/<id>`)
 
 `titre`, `phrase` (français), `etat` (`idee`, `en_cours`, `a_tester`, `a_soumettre`, `en_test`, `publie`, `abandonne`), `rang`, `lien` (artefact), `prochaine` (la prochaine action du propriétaire, en une phrase), `description` et `commandes` (anglais, à copier), `fichier` (chemin de l'archive dans le dépôt : `games/usine/depots/<jeu>/`), `maj` (AAAA-MM-JJ).
