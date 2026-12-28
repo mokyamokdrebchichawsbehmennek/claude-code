@@ -3669,7 +3669,7 @@
     "mil-qg": {
       "faction": "militaires",
       "nom": "QG contemporain",
-      "img": "img/bibliotheque/batiments/qg-contemporain.webp",
+      "img": "img/bibliotheque/retouches/mil-qg.webp",
       "pv": 1600,
       "h": 120,
       "r": 50,
@@ -3699,7 +3699,7 @@
     "mil-caserne": {
       "faction": "militaires",
       "nom": "Caserne",
-      "img": "img/bibliotheque/batiments/caserne-humaine.webp",
+      "img": "img/bibliotheque/retouches/mil-caserne.webp",
       "pv": 750,
       "h": 80,
       "r": 42,
@@ -3713,7 +3713,7 @@
     "mil-atelier": {
       "faction": "militaires",
       "nom": "Atelier mécanique",
-      "img": "img/bibliotheque/batiments/usine-automatisee.webp",
+      "img": "img/bibliotheque/retouches/mil-atelier.webp",
       "pv": 850,
       "h": 86,
       "r": 44,
@@ -3728,7 +3728,7 @@
     "mil-tour": {
       "faction": "militaires",
       "nom": "Tour de guet",
-      "img": "img/bibliotheque/batiments/tour-de-guet.webp",
+      "img": "img/bibliotheque/retouches/mil-tour.webp",
       "pv": 480,
       "h": 92,
       "r": 22,
@@ -3743,9 +3743,9 @@
     "rep-autel": {
       "faction": "reptiliens",
       "nom": "Autel reptilien",
-      "img": "img/bibliotheque/batiments/autel-reptilien.webp",
+      "img": "img/bibliotheque/retouches/rep-autel.webp",
       "pv": 1600,
-      "h": 100,
+      "h": 122,
       "r": 46,
       "qg": true,
       "revenu": {"vivres": 1.5, "bois": 1, "pierre": 0.6, "metal": 1, "eau": 1},
@@ -3768,7 +3768,7 @@
     "rep-fosse": {
       "faction": "reptiliens",
       "nom": "Fosse d'éclosion",
-      "img": "img/bibliotheque/batiments/fosse-d-eclosion.webp",
+      "img": "img/bibliotheque/retouches/rep-fosse.webp",
       "pv": 750,
       "h": 84,
       "r": 44,
@@ -3782,7 +3782,7 @@
     "rep-nid": {
       "faction": "reptiliens",
       "nom": "Nid de couvée",
-      "img": "img/bibliotheque/batiments/mere-ruche-alien.webp",
+      "img": "img/bibliotheque/retouches/rep-nid.webp",
       "pv": 900,
       "h": 86,
       "r": 40,
@@ -5021,7 +5021,7 @@
     "aby-refuge": {
       "faction": "abysses",
       "nom": "Grotte-refuge",
-      "img": "img/bibliotheque/batiments/temple-sous-marin.webp",
+      "img": "img/bibliotheque/retouches/aby-refuge.webp",
       "pv": 900,
       "h": 80,
       "r": 34,
