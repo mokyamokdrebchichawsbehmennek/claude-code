@@ -42,9 +42,9 @@
           if (b.c >= 0 && !b.touche) { b.touche = 1; if (b.g === 'miel') { b.vx = b.vy = b.vz = 0; b.sol = true; } else { const k = b.g === 'glace' ? 0.52 : b.mode ? 0.42 : 0.4; b.vx *= k; b.vz *= k; if (b.g === 'triple') { const v = Math.hypot(b.vx, b.vz) || 1, nx = b.vz / v, nz = -b.vx / v; for (const s of [-1, 1]) { const o = boule(b.c, 'petite', b.x + nx * s * 0.21, b.z + nz * s * 0.21); Object.assign(o, { r: RP, m: 0.55, y: RP, vx: b.vx + nx * s * 0.75, vz: b.vz + nz * s * 0.75, touche: 1, vient: b.vient }); B.push(o); } b.r = b.y = RP; b.m = 0.55; b.g = 'petite'; if (ev) ev.push(['divise', b.x, b.z]); } } }
           if (dur > 1.3 && b.g !== 'miel') b.vy = dur * 0.24; else { b.vy = 0; b.sol = true; }
         }
-      } else {
-        M.H.pente(b.x, b.z, PE); const mu = MU * (b.g === 'glace' ? 0.36 : b.c < 0 ? 1.15 : 1), v = Math.sqrt(v2), px = -G * PE[0] * 0.9, pz = -G * PE[1] * 0.9;
-        if (v < 0.03 && Math.hypot(px, pz) < mu) { b.vx = b.vz = 0; } else { b.vx += px * dt; b.vz += pz * dt; const w = Math.hypot(b.vx, b.vz), f = Math.min(w, mu * dt); if (w > 0) { b.vx -= b.vx / w * f; b.vz -= b.vz / w * f; } }
+      } else if (b.cale && v2 === 0) { /* calée : rien à calculer */ } else {
+        b.cale = false; M.H.pente(b.x, b.z, PE); const mu = MU * (b.g === 'glace' ? 0.36 : b.c < 0 ? 1.15 : 1), v = Math.sqrt(v2), px = -G * PE[0] * 0.9, pz = -G * PE[1] * 0.9;
+        if (v < 0.03 && Math.hypot(px, pz) < mu) { b.vx = b.vz = 0; b.cale = true; } else { b.vx += px * dt; b.vz += pz * dt; const w = Math.hypot(b.vx, b.vz), f = Math.min(w, mu * dt); if (w > 0) { b.vx -= b.vx / w * f; b.vz -= b.vz / w * f; } }
       }
       b.x += b.vx * dt; b.z += b.vz * dt;
       // Les planches du bord.
@@ -85,7 +85,7 @@
       s.t += dt; const g = e.g;
       if (s.phase === 'annonce') { if ((s.attente -= dt) <= 0) { const a = s.camp; suivant(); if (s.mene === 1 && !s.M.b[1]) s.camp = a; } return; }
       if (s.phase === 'vise') {
-        if (s.camp === 1) { if (!s.plan) { if (!s.tete) s.tete = reflechit(s, 1, [0.1, 0.05, 0.018][r.rival], r.rival); const y = s.tete.next(); if (y.done) { s.plan = y.value; s.tete = null; } s.attente -= dt; if (s.plan) s.attente = Math.max(s.attente, 0.45); return; } const q = s.plan; s.mode = q.m; s.main = q.i; const k = Math.min(1, dt * 5); s.a += (q.a - s.a) * k; s.p += (q.p - s.p) * k; if ((s.attente -= dt) <= 0) lance(q.a, q.p, q.m, q.i); return; }
+        if (s.camp === 1) { if (!s.plan) { if (!s.tete) s.tete = reflechit(s, 1, [0.13, 0.055, 0.018][r.rival], r.rival); const y = s.tete.next(); if (y.done) { s.plan = y.value; s.tete = null; } s.attente -= dt; if (s.plan) s.attente = Math.max(s.attente, 0.45); return; } const q = s.plan; s.mode = q.m; s.main = q.i; const k = Math.min(1, dt * 5); s.a += (q.a - s.a) * k; s.p += (q.p - s.p) * k; if ((s.attente -= dt) <= 0) lance(q.a, q.p, q.m, q.i); return; }
         const l = s.reste[0]; if (e.b.mode && !s.bascule) { s.mode = 1 - s.mode; s.evts.push(['mode']); } s.bascule = !!e.b.mode; if (e.b.change && !s.change && l.length > 1) { s.main = (s.main + 1) % l.length; s.evts.push(['change']); } s.change = !!e.b.change;
         if (e.x) s.a = borne(s.a - e.x * dt * 0.32, -0.42, 0.42); if (e.y) s.p = borne(s.p + e.y * dt * 0.42, 0, 1);
         if (g && g.k === 'vise') { s.a = borne(g.a, -0.42, 0.42); s.p = borne(g.p, 0, 1); }
@@ -114,7 +114,7 @@
     s.carte = (g) => g === 'plus' ? PLUS : TYPES[g];
     function finit() {
       const [x, y] = s.points, g = x > y, m = x - y; s.phase = 'fin';
-      s.fin = { gagne: g, score: Math.max(0, x * 100 + (g ? m * 50 : 0) + s.carreaux * 150), texte: x + ' – ' + y, etoiles: !g ? 0 : m >= Math.ceil(but * 0.62) ? 3 : m >= Math.ceil(but * 0.3) ? 2 : 1, titre: g ? (y === 0 ? 'Clean sheet!' : 'You win!') : 'So close…', lignes: [['Rounds', s.mene], ['Carreaux', s.carreaux], ['Closest boule', s.meilleur < 90 ? Math.round(s.meilleur * 100) + ' cm' : '–'], ['3 stars', 'win by ' + Math.ceil(but * 0.62)]] };
+      s.fin = { gagne: g, score: Math.max(0, x * 100 + (g ? m * 50 : 0) + s.carreaux * 150), texte: x + ' – ' + y, etoiles: !g ? 0 : m >= Math.ceil(but * 0.62) ? 3 : m >= Math.ceil(but * 0.3) ? 2 : 1, titre: g ? (y === 0 ? 'Clean sheet!' : 'You win!') : -m > but / 2 ? 'Rival wins' : 'So close!', lignes: [['Rounds', s.mene], ['Carreaux', s.carreaux], ['Closest boule', s.meilleur < 90 ? Math.round(s.meilleur * 100) + ' cm' : '–'], ['3 stars', 'win by ' + Math.ceil(but * 0.62)]] };
     }
     s.libelles = () => ({ mode: s.mode ? 'Roll' : 'Shoot' }); s.actif = () => s.phase === 'vise' && s.camp === 0;
     s.hud = () => [['You', s.points[0]], ['Rival', s.points[1]], ['First to', but]];

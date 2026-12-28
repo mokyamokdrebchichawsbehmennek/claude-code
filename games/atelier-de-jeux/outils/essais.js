@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Essais sans image : node outils/essais.js [medina|rallye|ciel|bataille0|bataille1|bataille2|bataille|recettes]   (sans argument : tout, quatre à la fois)
+// Essais sans image : node outils/essais.js [medina|boules0|boules1|boules2|rallye|ciel|bataille0|bataille1|bataille2|bataille|recettes]   (sans argument : tout, quatre à la fois)
 // Chaque essai rejoue des parties entières avec le pilote automatique et vérifie qu'elles finissent, qu'elles se répètent et qu'elles sont justes.
 'use strict';
 const { spawn } = require('child_process'), path = require('path'), quoi = process.argv[2];
 if (!quoi) {
-  const L = ['bataille0', 'bataille1', 'bataille2', 'ciel', 'rallye', 'recettes', 'bataille', 'medina']; let mal = 0;
+  const L = ['bataille0', 'bataille1', 'bataille2', 'ciel', 'rallye', 'recettes', 'bataille', 'medina', 'boules0', 'boules1', 'boules2']; let mal = 0;
   const suite = () => new Promise((ok) => { const n = L.shift(); if (!n) return ok(); let s = ''; const p = spawn(process.execPath, [__filename, n]); for (const f of [p.stdout, p.stderr]) f.on('data', (d) => { s += d; }); p.on('close', (c) => { mal |= c ? 1 : 0; console.log(`== ${n} ${c ? 'ÉCHEC' : 'ok'}\n${s}`); ok(suite()); }); });
   Promise.all(Array.from({ length: Math.min(4, require('os').cpus().length) }, suite)).then(() => process.exit(mal));
 } else {
@@ -40,6 +40,12 @@ if (!quoi) {
     const maladroit = (l, x) => { const R = A.hasard(x), s = def.cree(l.r, l.graine), q = [], er = {}; let n = 0; while (!s.fin && n++ < 40000) { const e = def.ia(s); q.push(e.x); const c = s.cible(); let lance = false; if (c && !s.appui) { if (er[c.n] == null) er[c.n] = R() < 0.15 ? 9 : (R() + R() + R() + R() - 2) * 0.26; lance = s.ecart(c) / Math.max(3, s.v) >= er[c.n]; } s.pas(def.pas, { x: q.length > 29 ? q.shift() : 0, y: 0, b: { lance, balak: e.b.balak && R() < 0.03 } }); } return s; };
     const M = require(D + '/portail/jeux/medina-express.json').missions, t = M.map(([nom, c]) => { let w = 0; for (let i = 0; i < 10; i++) w += maladroit(A.lire(c), i * 77 + 5).fin.gagne; return [nom, w]; }); console.log('joueur maladroit, victoires sur 10 :', t.map((x) => x.join(' ')).join(', ')); verifie(t[0][1] >= 9 && t[1][1] >= 8, 'les deux premières missions doivent pardonner'); verifie(t[8][1] <= 5, 'la dernière doit résister');
     const r = A.defauts(def); verifie(signe(A.simule('medina', 3, r)) === signe(A.simule('medina', 3, r)), 'même graine, même tournée');
+  }
+  if (/^boules/.test(quoi)) {
+    require(D + '/jeux/boules.js'); const def = A.jeux.boules, rival = +quoi.slice(-1), n = 14; let w = 0, m = 0;
+    for (let g = 1; g <= n; g++) { const s = A.simule('boules', g, { ...A.defauts(def), rival, sol: g % 3, depart: g % 2 }, 900); verifie(s.fin && Math.max(...s.points) >= 7, 'partie ' + g + ' sans vainqueur'); w += !!(s.fin && s.fin.gagne); m += s.mene; for (const b of s.M.b) verifie(b.mort || Math.abs(b.x) <= 2.11 && b.z <= 12.3 && Number.isFinite(b.x + b.y + b.z), 'boule hors du terrain, partie ' + g); }
+    console.log('rival', rival, 'victoires du pilote automatique', w + '/' + n, 'mènes', (m / n).toFixed(1)); verifie(rival === 2 ? w >= 3 && w <= 13 : w >= n * 0.7, 'rival mal réglé');
+    const r = { ...A.defauts(def), rival, depart: 1 }; verifie(signe(A.simule('boules', 3, r)) === signe(A.simule('boules', 3, r)), 'même graine, même partie');
   }
   if (quoi === 'recettes') {
     for (const id of A.ordre) for (const r of variantes(A.jeux[id])) { const c = A.code(id, 77, r), l = A.lire('https://exemple.test/#' + c); verifie(l && A.code(l.id, l.graine, l.r) === c, 'code ' + c); }

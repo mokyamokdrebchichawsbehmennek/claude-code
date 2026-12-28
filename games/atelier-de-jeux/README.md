@@ -30,6 +30,7 @@ node outils/couvertures-medina.js <dossier fabriqué> <sortie> paysage|portrait|
 | `image.js` | Image « cinéma » : ciel par diffusion, matières physiques, mer, nuages en volume, flou, étalonnage. Le relief érodé est dans `jeux/ciel.js` |
 | `portail/` | Version CrazyGames en anglais, « Ace Epochs » : missions, traductions, liaison avec leur SDK |
 | `jeux/medina.js`, `jeux/medina-vue.js` | Medina Express (anglais) : règles, puis image. Seulement en version portail, pas dans l'accueil de l'Atelier |
+| `jeux/boules.js`, `jeux/boules-vue.js` | Wild Boules (anglais) : pétanque et boules spéciales. Seulement en version portail |
 | `page.js` | Accueil, commandes, boucle, fin de partie |
 | `idees.js` | Dix idées de jeux et leurs sources |
 | `lib/three.min.js` | Three.js r128, licence MIT (`lib/three-LICENSE.txt`) |
@@ -37,6 +38,8 @@ node outils/couvertures-medina.js <dossier fabriqué> <sortie> paysage|portrait|
 Polices Saira et Saira Condensed (OFL), dans `polices/`.
 
 ## Ajouter un jeu
+
+Un jeu peut aussi lire un geste sur toute la vue (`geste`), proposer un choix entre deux manches (`sim.choix`) et changer le texte de ses boutons (`sim.libelles`) : voir `jeux/boules.js`.
 
 Copier la forme de `jeux/ciel.js` : `Atelier.jeu({ id, nom, phrase, pas, manette, reglages, boutons, aide, cree, ia, vue })`. L'ajouter dans `index.html` et `outils/essais.js`.
 La méthode complète est dans `.claude/skills/createur-de-jeux/SKILL.md`.
