@@ -27,7 +27,7 @@ Tableau de bord : artefact « Usine à jeux ». Son adresse est dans la consigne
 
 Quand il reste moins de huit idées, ou une nuit par semaine, consacrer une demi-heure à en chercher, par trois chemins :
 
-- **Un pays vers un autre** : jeu de rue, fête, sport, jeu de café ou genre très joué dans un pays et presque absent ailleurs. Vérifier son importance par une source, puis chercher s'il existe déjà en jeu vidéo à l'étranger. Respecter la tradition : la nommer, ne pas la caricaturer, éviter le sacré.
+- **Un pays vers un autre** : jeu de rue, fête, sport, jeu de café ou genre très joué dans un pays et presque absent ailleurs. Vérifier son importance par une source, puis chercher s’il existe déjà en jeu vidéo : App Store, Google Play et itch.io, avec les mots de la langue d’origine. S’il existe, changer le cœur du jeu ou abandonner l’idée. Respecter la tradition : la nommer, ne pas la caricaturer, éviter le sacré.
 - **Rétro** : une règle d'avant 2005 qui tient en un geste, plus une surprise d'aujourd'hui. Reprendre la règle, jamais le nom, les images ni les niveaux.
 - **Tendance** : une mécanique qui monte en ce moment (classements, portails, mini-jeux chinois), transposée dans un décor à nous.
 
