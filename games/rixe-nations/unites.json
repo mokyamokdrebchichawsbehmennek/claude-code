@@ -97,7 +97,7 @@
     "mil-soldat": {
       "faction": "militaires",
       "nom": "Soldat d'infanterie",
-      "img": "img/bibliotheque/militaires/soldat-d-infanterie.webp",
+      "img": "img/bibliotheque/retouches/mil-soldat.webp",
       "role": "tir",
       "pv": 100,
       "armure": "leger",
@@ -114,7 +114,7 @@
     "mil-mitrailleur": {
       "faction": "militaires",
       "nom": "Fusilier-mitrailleur",
-      "img": "img/bibliotheque/militaires/fusilier-mitrailleur.webp",
+      "img": "img/bibliotheque/retouches/mil-mitrailleur.webp",
       "role": "tir",
       "pv": 115,
       "armure": "moyen",
@@ -131,7 +131,7 @@
     "mil-tireur": {
       "faction": "militaires",
       "nom": "Tireur de précision",
-      "img": "img/bibliotheque/militaires/tireur-de-precision.webp",
+      "img": "img/bibliotheque/retouches/mil-tireur.webp",
       "role": "tir",
       "pv": 60,
       "armure": "leger",
@@ -149,7 +149,7 @@
     "mil-radio": {
       "faction": "militaires",
       "nom": "Spécialiste en communications",
-      "img": "img/bibliotheque/militaires/specialiste-en-communications.webp",
+      "img": "img/bibliotheque/retouches/mil-radio.webp",
       "role": "soutien",
       "pv": 75,
       "armure": "leger",
@@ -170,7 +170,7 @@
     "mil-forces": {
       "faction": "militaires",
       "nom": "Opérateur forces spéciales",
-      "img": "img/bibliotheque/militaires/operateur-forces-speciales.webp",
+      "img": "img/bibliotheque/retouches/mil-forces.webp",
       "role": "tir",
       "pv": 125,
       "armure": "moyen",
@@ -206,7 +206,7 @@
     "mil-demineur": {
       "faction": "militaires",
       "nom": "Démineur EOD",
-      "img": "img/bibliotheque/militaires/demineur-eod.webp",
+      "img": "img/bibliotheque/retouches/mil-demineur.webp",
       "role": "front",
       "pv": 240,
       "armure": "lourd",
@@ -244,7 +244,7 @@
     "mil-drone": {
       "faction": "militaires",
       "nom": "Pilote de drone",
-      "img": "img/bibliotheque/militaires/pilote-de-drone.webp",
+      "img": "img/bibliotheque/retouches/mil-drone.webp",
       "role": "artillerie",
       "pv": 55,
       "armure": "leger",
@@ -270,7 +270,7 @@
     "mil-officier": {
       "faction": "militaires",
       "nom": "Officier tactique",
-      "img": "img/bibliotheque/militaires/officier-tactique.webp",
+      "img": "img/bibliotheque/retouches/mil-officier.webp",
       "role": "soutien",
       "pv": 115,
       "armure": "moyen",
@@ -326,7 +326,7 @@
     "mil-ravitailleur": {
       "faction": "militaires",
       "nom": "Ravitailleur",
-      "img": "img/bibliotheque/militaires/ravitailleur.webp",
+      "img": "img/bibliotheque/retouches/mil-ravitailleur.webp",
       "role": "soutien",
       "pv": 125,
       "armure": "moyen",
@@ -345,7 +345,7 @@
     "rep-lancier": {
       "faction": "reptiliens",
       "nom": "Lancier reptilien",
-      "img": "img/bibliotheque/reptiliens/lancier-reptilien.webp",
+      "img": "img/bibliotheque/retouches/rep-lancier.webp",
       "role": "front",
       "pv": 170,
       "armure": "ecailles",
@@ -363,7 +363,7 @@
     "rep-saurien": {
       "faction": "reptiliens",
       "nom": "Guerrier saurien",
-      "img": "img/bibliotheque/reptiliens/guerrier-saurien.webp",
+      "img": "img/bibliotheque/retouches/rep-saurien.webp",
       "role": "front",
       "pv": 200,
       "armure": "ecailles",
@@ -419,7 +419,7 @@
     "rep-cameleon": {
       "faction": "reptiliens",
       "nom": "Éclaireur caméléon",
-      "img": "img/bibliotheque/reptiliens/eclaireur-cameleon.webp",
+      "img": "img/bibliotheque/retouches/rep-cameleon.webp",
       "role": "tir",
       "pv": 65,
       "armure": "leger",
@@ -444,7 +444,7 @@
     "rep-soigneur": {
       "faction": "reptiliens",
       "nom": "Soigneur vénomique",
-      "img": "img/bibliotheque/reptiliens/soigneur-venomique.webp",
+      "img": "img/bibliotheque/retouches/rep-soigneur.webp",
       "role": "soutien",
       "pv": 85,
       "armure": "leger",
@@ -541,7 +541,7 @@
     "rep-pretresse": {
       "faction": "reptiliens",
       "nom": "Prêtresse sifflante",
-      "img": "img/bibliotheque/reptiliens/pretresse-sifflante.webp",
+      "img": "img/bibliotheque/retouches/rep-pretresse.webp",
       "role": "tir",
       "pv": 100,
       "armure": "moyen",
@@ -663,7 +663,7 @@
     "rep-sec-soigneur": {
       "faction": "reptiliens",
       "nom": "Guérisseur (couvée)",
-      "img": "img/bibliotheque/reptiliens/soigneur-venomique.webp",
+      "img": "img/bibliotheque/retouches/rep-soigneur.webp",
       "role": "soutien",
       "pv": 95,
       "armure": "leger",
@@ -739,7 +739,7 @@
     "roy-piquier": {
       "faction": "royaume",
       "nom": "Piquier",
-      "img": "img/bibliotheque/humains/piquier.webp",
+      "img": "img/bibliotheque/retouches/roy-piquier.webp",
       "role": "front",
       "pv": 150,
       "armure": "moyen",
@@ -774,7 +774,7 @@
     "roy-archer": {
       "faction": "royaume",
       "nom": "Archer long",
-      "img": "img/bibliotheque/humains/archer-long.webp",
+      "img": "img/bibliotheque/retouches/roy-archer.webp",
       "role": "tir",
       "pv": 70,
       "armure": "leger",
@@ -992,7 +992,7 @@
     "mec-soldat": {
       "faction": "mecanique",
       "nom": "Soldat synthétique",
-      "img": "img/bibliotheque/robots/soldat-synthetique.webp",
+      "img": "img/bibliotheque/retouches/mec-soldat.webp",
       "role": "tir",
       "pv": 130,
       "armure": "moyen",
@@ -1277,7 +1277,7 @@
     "roy-fantassin": {
       "faction": "royaume",
       "nom": "Fantassin royal",
-      "img": "img/bibliotheque/humains/soldat-d-infanterie.webp",
+      "img": "img/bibliotheque/retouches/roy-fantassin.webp",
       "role": "front",
       "pv": 140,
       "armure": "moyen",
@@ -1294,7 +1294,7 @@
     "roy-etendard": {
       "faction": "royaume",
       "nom": "Porte-étendard",
-      "img": "img/bibliotheque/humains/porte-etendard.webp",
+      "img": "img/bibliotheque/retouches/roy-etendard.webp",
       "role": "soutien",
       "pv": 130,
       "armure": "moyen",
@@ -1312,7 +1312,7 @@
     "roy-mecanicien": {
       "faction": "royaume",
       "nom": "Mécanicien de siège",
-      "img": "img/bibliotheque/humains/mecanicien-de-siege.webp",
+      "img": "img/bibliotheque/retouches/roy-mecanicien.webp",
       "role": "artillerie",
       "pv": 110,
       "armure": "leger",
@@ -1329,7 +1329,7 @@
     "roy-assassin": {
       "faction": "royaume",
       "nom": "Assassin furtif",
-      "img": "img/bibliotheque/humains/assassin-furtif.webp",
+      "img": "img/bibliotheque/retouches/roy-assassin.webp",
       "role": "front",
       "pv": 90,
       "armure": "leger",
@@ -1347,7 +1347,7 @@
     "roy-commandant": {
       "faction": "royaume",
       "nom": "Commandant stratège",
-      "img": "img/bibliotheque/humains/commandant-stratege.webp",
+      "img": "img/bibliotheque/retouches/roy-commandant.webp",
       "role": "soutien",
       "pv": 170,
       "armure": "moyen",
@@ -1438,7 +1438,7 @@
     "aby-nageur": {
       "faction": "abysses",
       "nom": "Nageur de combat",
-      "img": "img/bibliotheque/aquatiques/nageur-de-combat.webp",
+      "img": "img/bibliotheque/retouches/aby-nageur.webp",
       "role": "tir",
       "pv": 100,
       "armure": "leger",
@@ -1600,7 +1600,7 @@
     "mec-matrice": {
       "faction": "mecanique",
       "nom": "Maître de la matrice",
-      "img": "img/bibliotheque/robots/maitre-de-la-matrice.webp",
+      "img": "img/bibliotheque/retouches/mec-matrice.webp",
       "role": "tir",
       "pv": 200,
       "armure": "moyen",
@@ -2783,7 +2783,7 @@
     "roy-macon": {
       "faction": "royaume",
       "nom": "Maître maçon",
-      "img": "img/bibliotheque/humains/mecanicien-de-siege.webp",
+      "img": "img/bibliotheque/retouches/roy-mecanicien.webp",
       "role": "soutien",
       "pv": 95,
       "armure": "leger",
@@ -2819,7 +2819,7 @@
     "mil-gardien": {
       "faction": "militaires",
       "nom": "Fusilier-mitrailleur géant",
-      "img": "img/bibliotheque/militaires/fusilier-mitrailleur.webp",
+      "img": "img/bibliotheque/retouches/mil-mitrailleur.webp",
       "role": "front",
       "pv": 1500,
       "armure": "lourd",

@@ -13,3 +13,5 @@ Les habitants et les animaux (`img/vie/`) viennent de **FLUX.2 klein 4B** (Apach
 6. Toujours regarder le résultat **dans une partie** : les planches ne montrent ni une couleur trop vive à côté du reste, ni un bâtiment qu'on confond avec un autre.
 
 `tour_abysses.py` a servi à retirer un damier gris resté dans une ancienne image.
+`nettoie.py` retire les restes de damier de 45 figurines : les zones sont choisies à l'œil sur un fond rose vif, car un détecteur automatique en rate
+et confond le damier avec les armures. `gisements.sh`, `rochers.sh`, `batiments3.sh` et `figurines2.sh` : dernières images refaites.
