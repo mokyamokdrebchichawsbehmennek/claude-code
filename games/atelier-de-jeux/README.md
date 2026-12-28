@@ -17,7 +17,8 @@ node outils/equilibre.js 0                  # victoires de chaque armée, par é
 node outils/navigateur.js                   # clavier, doigt, pause, fin, codes (Playwright)
 node outils/portail.js ace-epochs           # archive pour CrazyGames ; s'arrête si un texte n'est pas traduit
 node outils/controle.js ace-epochs          # contrôle qualité complet : ACCEPTÉ ou REFUSÉ
-node outils/couvertures.js <adresse> <sortie> paysage|portrait|carre
+node outils/couvertures.js <adresse> <sortie> paysage|portrait|carre   # Ace Epochs
+node outils/couvertures-medina.js <dossier fabriqué> <sortie> paysage|portrait|carre
 ```
 
 ## Fichiers
@@ -28,6 +29,7 @@ node outils/couvertures.js <adresse> <sortie> paysage|portrait|carre
 | `jeux/*.js` | Un jeu par fichier : `cree` (règles), `ia` (pilote automatique), `vue` (affichage) |
 | `image.js` | Image « cinéma » : ciel par diffusion, matières physiques, mer, nuages en volume, flou, étalonnage. Le relief érodé est dans `jeux/ciel.js` |
 | `portail/` | Version CrazyGames en anglais, « Ace Epochs » : missions, traductions, liaison avec leur SDK |
+| `jeux/medina.js`, `jeux/medina-vue.js` | Medina Express (anglais) : règles, puis image. Seulement en version portail, pas dans l'accueil de l'Atelier |
 | `page.js` | Accueil, commandes, boucle, fin de partie |
 | `idees.js` | Dix idées de jeux et leurs sources |
 | `lib/three.min.js` | Three.js r128, licence MIT (`lib/three-LICENSE.txt`) |

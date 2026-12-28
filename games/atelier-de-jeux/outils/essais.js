@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Essais sans image : node outils/essais.js [rallye|ciel|bataille0|bataille1|bataille2|bataille|recettes]   (sans argument : tout, quatre à la fois)
+// Essais sans image : node outils/essais.js [medina|rallye|ciel|bataille0|bataille1|bataille2|bataille|recettes]   (sans argument : tout, quatre à la fois)
 // Chaque essai rejoue des parties entières avec le pilote automatique et vérifie qu'elles finissent, qu'elles se répètent et qu'elles sont justes.
 'use strict';
 const { spawn } = require('child_process'), path = require('path'), quoi = process.argv[2];
 if (!quoi) {
-  const L = ['bataille0', 'bataille1', 'bataille2', 'ciel', 'rallye', 'recettes', 'bataille']; let mal = 0;
+  const L = ['bataille0', 'bataille1', 'bataille2', 'ciel', 'rallye', 'recettes', 'bataille', 'medina']; let mal = 0;
   const suite = () => new Promise((ok) => { const n = L.shift(); if (!n) return ok(); let s = ''; const p = spawn(process.execPath, [__filename, n]); for (const f of [p.stdout, p.stderr]) f.on('data', (d) => { s += d; }); p.on('close', (c) => { mal |= c ? 1 : 0; console.log(`== ${n} ${c ? 'ÉCHEC' : 'ok'}\n${s}`); ok(suite()); }); });
   Promise.all(Array.from({ length: Math.min(4, require('os').cpus().length) }, suite)).then(() => process.exit(mal));
 } else {
@@ -32,6 +32,14 @@ if (!quoi) {
     const r = A.defauts(def); verifie(signe(A.simule('bataille', 3, r)) === signe(A.simule('bataille', 3, r)), 'même graine, même bataille');
     const t0 = Date.now(), s = def.cree({ ...r, taille: 3 }, 2); let k = 0; for (; k < 1200 && !s.fin; k++) s.pas(def.pas, { b: {} }); const ms = (Date.now() - t0) / k; console.log(s.N, 'soldats :', ms.toFixed(2), 'ms par pas'); verifie(ms < 12, 'trop lent');
     }
+  }
+  if (quoi === 'medina') {
+    require(D + '/jeux/medina.js'); const def = A.jeux.medina;
+    for (let niveau = 0; niveau < 3; niveau++) for (let foule = 0; foule < 3; foule++) { let w = 0, ch = 0, n = 20; for (let g = 1; g <= n; g++) { const s = A.simule('medina', g, { ...A.defauts(def), foule, niveau, longueur: g % 3 }, 400); verifie(s.fin, 'tournée ' + g + ' sans fin'); w += !!(s.fin && s.fin.gagne); ch += s.chocs; for (const c of s.T.commandes) verifie(!s.T.objets.some((o) => o.g === 'etal' && Math.sign(o.d0) === c.c && Math.abs(o.s0 - c.s) < 3), 'étal devant une porte, tournée ' + g); } console.log('niveau', niveau, 'foule', foule, 'victoires', w + '/' + n, 'chocs', ch); verifie(w >= n * 0.9, 'tournée trop dure pour le pilote automatique'); }
+    // Un joueur maladroit : ordres en retard d'un tiers de seconde, lancers au hasard à 0,15 s près, 15 % d'oublis. Les missions sont celles du portail.
+    const maladroit = (l, x) => { const R = A.hasard(x), s = def.cree(l.r, l.graine), q = [], er = {}; let n = 0; while (!s.fin && n++ < 40000) { const e = def.ia(s); q.push(e.x); const c = s.cible(); let lance = false; if (c && !s.appui) { if (er[c.n] == null) er[c.n] = R() < 0.15 ? 9 : (R() + R() + R() + R() - 2) * 0.26; lance = s.ecart(c) / Math.max(3, s.v) >= er[c.n]; } s.pas(def.pas, { x: q.length > 29 ? q.shift() : 0, y: 0, b: { lance, balak: e.b.balak && R() < 0.03 } }); } return s; };
+    const M = require(D + '/portail/jeux/medina-express.json').missions, t = M.map(([nom, c]) => { let w = 0; for (let i = 0; i < 10; i++) w += maladroit(A.lire(c), i * 77 + 5).fin.gagne; return [nom, w]; }); console.log('joueur maladroit, victoires sur 10 :', t.map((x) => x.join(' ')).join(', ')); verifie(t[0][1] >= 9 && t[1][1] >= 8, 'les deux premières missions doivent pardonner'); verifie(t[8][1] <= 5, 'la dernière doit résister');
+    const r = A.defauts(def); verifie(signe(A.simule('medina', 3, r)) === signe(A.simule('medina', 3, r)), 'même graine, même tournée');
   }
   if (quoi === 'recettes') {
     for (const id of A.ordre) for (const r of variantes(A.jeux[id])) { const c = A.code(id, 77, r), l = A.lire('https://exemple.test/#' + c); verifie(l && A.code(l.id, l.graine, l.r) === c, 'code ' + c); }

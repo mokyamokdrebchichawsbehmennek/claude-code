@@ -1,0 +1,17 @@
+#!/usr/bin/env node
+// Couvertures de Medina Express, tirées d'une vraie scène du jeu : node outils/couvertures-medina.js <dossier de la version portail> <sortie> <paysage|portrait|carre>
+'use strict';
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), [,, D, O, F = 'paysage'] = process.argv, [L, H, t] = { paysage: [1920, 1080, 250], portrait: [800, 1200, 205], carre: [800, 800, 172] }[F];
+(async () => {
+  const srv = http.createServer((q, r) => { const f = path.join(path.resolve(D), q.url.split(/[?#]/)[0].replace(/\/$/, '/index.html')); if (!f.startsWith(path.resolve(D)) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': { '.html': 'text/html', '.js': 'text/javascript' }[path.extname(f)] || 'application/octet-stream' }); r.end(fs.readFileSync(f)); }); await new Promise((ok) => srv.listen(0, ok));
+  const nav = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] }), p = await nav.newPage({ viewport: { width: L, height: H } }); p.setDefaultTimeout(90000); await p.route('**/crazygames-sdk*', (r) => r.fulfill({ contentType: 'text/javascript', body: '' })); await p.goto(`http://localhost:${srv.address().port}/`); await p.waitForFunction(() => window.Atelier && Atelier.essai && Atelier.essai.V);
+  await p.evaluate(([t, F, code, ou]) => {
+    const A = Atelier, E = A.essai, M = A.medina; A.mesure = () => {}; E.ouvre(code); E.lance(); const s = E.sim, V = E.V, J = A.jeux.medina; while (s.s < ou && !s.fin) s.pas(1 / 90, J.ia(s)); s.evts.length = 0; s.pas = () => {}; V.plan = () => {}; V.fumee.jette = () => {}; V.scene.traverse((x) => { if (x.isSpotLight) x.intensity = 0; });
+    // On compose : la mobylette en plein saut, vue de face, le plateau plein, deux pains en l'air.
+    s.pains = 12; s.z = 1.0; s.vz = 1.5; s.ld = 2.2; s.d = 0.1; s.serie = 3; s.abri = 0; for (const o of s.T.objets) if (o.s > s.s - 3 && o.s < s.s + 8) o.s = -99;
+    const pain = (ds, d, z) => ({ t: 0.5, D: 1, s0: s.s + ds, s1: s.s + ds, d0: d, d1: d, z0: z - 1.25, z1: z, ok: false }), P = F === 'paysage' ? [pain(1.0, -1.9, 1.3), pain(-1.2, 1.7, 2.5)] : [pain(1.5, -1.15, 1.15), pain(0.2, 1.15, 2.4)]; s.vol = P;
+    const r = V.dessine; V.dessine = (...a) => { const [av, co, ht, vis] = { paysage: [4.9, -1.5, 2.15, 1.75], portrait: [6.6, -1.4, 2.5, 2.75], carre: [5.6, -1.5, 2.5, 2.75] }[F], c = M.lieu(s.T, s.s + av, s.d + co); V.cam.position.set(c.x, c.y + ht, c.z); const l = M.lieu(s.T, s.s, s.d + (F === 'paysage' ? -1.0 : 0)); V.cam.up.set(0, 1, 0); V.cam.fov = F === 'portrait' ? 58 : 52; V.cam.updateProjectionMatrix(); V.cam.lookAt(l.x, l.y + vis, l.z); V.cam.rotateZ(0.05); r(...a); };
+    for (const i of ['hud', 'cmd']) document.getElementById(i).style.display = 'none'; const h = document.createElement('div'); h.innerHTML = 'MEDINA<br>EXPRESS'; h.style.cssText = `position:fixed;${F === 'paysage' ? 'left:4.5%;bottom:6%' : 'left:0;right:0;text-align:center;top:3.5%'};font:800 ${t}px/.84 "Saira Condensed",sans-serif;color:#fff;letter-spacing:-.01em;text-shadow:0 .03em 0 #d9421f,0 .06em .22em rgba(40,14,8,.75)`; document.body.append(h);
+  }, [t, F, process.env.CODE || 'medina-27-1-1-1-1-0', +(process.env.OU || 118)]);
+  await p.waitForTimeout(F === 'paysage' ? 9000 : 5000); await p.screenshot({ path: `${O}/cover-${F}-${L}x${H}.png` }); await nav.close(); srv.close(); console.log(F);
+})().catch((e) => { console.log(e.message); process.exit(1); });

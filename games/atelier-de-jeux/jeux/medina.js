@@ -68,7 +68,7 @@
       s.t += dt0; if (s.t < 0) return;
       const lance = !!e.b.lance, crie = !!e.b.balak; let dt = dt0; s.lent = 1;
       // Première leçon : le temps ralentit au bon moment, jusqu'au premier geste (niveau facile seulement).
-      if (r.niveau === 0) { const c = T.commandes[0]; if (!s.appris.lance && c && !c.passe && s.ecart(c) > -0.5 && s.ecart(c) < tol * 0.8) s.lent = 0.07; else if (!s.appris.balak) { const o = T.objets.find((q) => q.g === 'gens' && !q.pousse); if (o && o.s - s.s < 11 && o.s > s.s) s.lent = 0.12; } dt *= s.lent; s.attente = (s.attente || 0) + (s.lent < 1 ? dt0 : 0); if (s.attente > 9) { s.appris.lance = s.appris.balak = 1; } }
+      if (r.niveau === 0) { const c = T.commandes[0]; if (!s.appris.lance && c && !c.passe && s.ecart(c) > -0.5 && s.ecart(c) < tol * 0.8) s.lent = 0.07; else if (!s.appris.balak) { const o = T.objets.find((q) => q.g === 'gens' && !q.pousse); if (o && o.s - s.s < 11 && o.s > s.s) s.lent = 0.12; } dt *= s.lent; s.conseil = s.lent === 0.07 ? 'lance' : s.lent < 1 ? 'balak' : ''; s.attente = (s.attente || 0) + (s.lent < 1 ? dt0 : 0); if (s.attente > 9) { s.appris.lance = s.appris.balak = 1; } }
       const av = borne((s.s - T.depart) / T.L, 0, 1), vmax = V0 * (1 + 0.28 * av), w = larg(T, s.s) - 0.55, k = lieu(T, s.s, 0).k;
       s.v += borne(vmax - s.v, -9 * dt, 5.5 * dt); s.sonne = Math.max(0, s.sonne - dt); s.abri = Math.max(0, s.abri - dt); s.repos = Math.max(0, s.repos - dt); s.balak = Math.max(0, s.balak - dt);
       const x = borne(e.x || 0, -1, 1) * (s.sonne > 0.5 ? 0.35 : 1); s.ld += (-x * (4.6 + s.v * 0.12) - s.ld) * Math.min(1, (s.z > 0 ? 3 : 11) * dt);
