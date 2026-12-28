@@ -7,6 +7,7 @@
   const etoiles = A.garde.lit('etoiles', {}), P = A.portail || {}; if (A.portail) document.body.classList.add('portail'); if (P.couleur) document.documentElement.style.setProperty('--r', P.couleur);
   const suivante = () => { const l = A.variantes[id], i = l.findIndex(([, c]) => c === A.code(id, graine, reg[id])); return i >= 0 ? l[i + 1] : null; };
   const ent = { x: 0, y: 0, b: {} }, touches = new Set(), doigts = {}, def = () => A.jeux[id];
+  let geste = null, depart = null, vuChoix = null;
   A.son.actif = A.garde.lit('son', true);
 
   // ---------- Parties ----------
@@ -18,7 +19,7 @@
   function taille() { if (!V) return; V.taille(); const d = Math.min(2, devicePixelRatio || 1); plan.width = V.W * d; plan.height = V.H * d; g.setTransform(d, 0, 0, d, 0, 0); }
   function montre(m) {
     if (m === 'jeu' && mode !== 'jeu' && P.debut) P.debut(); if (m !== 'jeu' && mode === 'jeu' && P.arret) P.arret();
-    mode = m; document.body.classList.toggle('menu', m === 'menu'); $('accueil').hidden = m !== 'menu'; $('hud').hidden = m === 'menu' || m === 'fin'; $('cmd').hidden = m !== 'jeu'; $('pause').hidden = m !== 'pause'; $('fin').hidden = m !== 'fin';
+    mode = m; depart = geste = null; if (m !== 'jeu') { vuChoix = null; $('choix').hidden = true; } document.body.classList.toggle('menu', m === 'menu'); $('accueil').hidden = m !== 'menu'; $('hud').hidden = m === 'menu' || m === 'fin'; $('cmd').hidden = m !== 'jeu'; $('pause').hidden = m !== 'pause'; $('fin').hidden = m !== 'fin';
     if (m !== 'jeu') { A.son.silence(); touches.clear(); for (const k in doigts) delete doigts[k]; } taille();
   }
   function lance(d = 0) { defi = d; A.son.reveil(); commandes(); monte(false); montre('jeu'); if (document.activeElement) document.activeElement.blur(); }
@@ -65,7 +66,7 @@
     ent.x = x; ent.y = y; ent.b = {}; for (const b of d.boutons(reg[id])) ent.b[b.id] = !!doigts[b.id] || b.touche.some((k) => touches.has(k)); for (const [k, e] of ordres) e.classList.toggle('on', sim.ordre === k); return ent;
   }
   const nomTouche = (e) => e.key.length === 1 ? e.key.toLowerCase() : e.key;
-  addEventListener('keydown', (e) => { if (e.target.matches && e.target.matches('input')) return; const k = nomTouche(e); if (k === 'Escape' || k === 'p') { if (!$('idees').hidden) $('fermer').click(); else if (mode === 'jeu') montre('pause'); else if (mode === 'pause') reprend(); return; } if (mode === 'jeu') { touches.add(k); if (/^Arrow| /.test(k)) e.preventDefault(); } });
+  addEventListener('keydown', (e) => { if (e.target.matches && e.target.matches('input')) return; const k = nomTouche(e); if (k === 'Escape' || k === 'p') { if (!$('idees').hidden) $('fermer').click(); else if (mode === 'jeu') montre('pause'); else if (mode === 'pause') reprend(); return; } if (mode === 'jeu') { if (sim.choix && /^[1-3]$/.test(k)) geste = { k: 'choix', i: +k - 1 }; touches.add(k); if (/^Arrow|^Tab$| /.test(k)) e.preventDefault(); } });
   addEventListener('keyup', (e) => touches.delete(nomTouche(e)));
   const reprend = () => { A.son.reveil(); montre('jeu'); avant = 0; }; $('bpause').onclick = () => montre('pause'); $('reprendre').onclick = reprend; $('recommencer').onclick = $('rejouer').onclick = () => lance(defi); $('suivant').onclick = () => { const s = suivante(); if (s && ouvre(s[1])) lance(); }; $('quitter').onclick = $('faccueil').onclick = accueil;
   const majSon = () => { $('son').textContent = A.son.actif ? 'Son' : 'Muet'; $('son').setAttribute('aria-pressed', A.son.actif); }; $('son').onclick = () => { A.son.regle(!A.son.actif); A.garde.ecrit('son', A.son.actif); majSon(); $('son').blur(); }; majSon();
@@ -75,10 +76,15 @@
   const pts = new Map(); $('vue').onpointerdown = (e) => { pts.set(e.pointerId, [e.clientX, e.clientY]); }; $('vue').onpointermove = (e) => { const p = pts.get(e.pointerId); if (!p || !V || !V.glisse) return; if (pts.size === 1) V.glisse(e.clientX - p[0], e.clientY - p[1]); else { const o = [...pts].find(([k]) => k !== e.pointerId)[1], a = Math.hypot(p[0] - o[0], p[1] - o[1]), b = Math.hypot(e.clientX - o[0], e.clientY - o[1]); V.zoom(a / Math.max(1, b)); } pts.set(e.pointerId, [e.clientX, e.clientY]); }; for (const k of ['pointerup', 'pointercancel', 'pointerleave']) $('vue').addEventListener(k, (e) => pts.delete(e.pointerId)); $('vue').addEventListener('wheel', (e) => { if (V && V.zoom) { e.preventDefault(); V.zoom(Math.exp(e.deltaY * 0.001)); } }, { passive: false });
 
   // ---------- Boucle : simulation à pas fixe, image à la cadence de l'écran ----------
-  function hud() { for (const k in touchesVues) touchesVues[k].classList.toggle('appel', sim.conseil === k); const l = sim.hud(), C = $('vals'); if (C.children.length !== l.length) C.replaceChildren(...l.map(() => el('div', {}, el('span'), document.createTextNode('')))); l.forEach(([n, v], i) => { const c = C.children[i]; if (c.firstChild.textContent !== n) c.firstChild.textContent = n; v = String(v); if (c.lastChild.data !== v) c.lastChild.data = v; }); }
+  // Un jeu peut lire un geste sur toute la vue (def.geste) et proposer un choix entre deux manches (sim.choix).
+  $('vue').addEventListener('pointerdown', (e) => { if (mode === 'jeu' && def().geste && !depart && sim.actif()) { depart = [e.pointerId, e.clientX, e.clientY]; try { $('vue').setPointerCapture(e.pointerId); } catch (x) { /* pointeur simulé */ } } });
+  $('vue').addEventListener('pointermove', (e) => { if (depart && e.pointerId === depart[0]) geste = def().geste(sim, 'tire', e.clientX - depart[1], e.clientY - depart[2], V.W, V.H); });
+  $('vue').addEventListener('pointerup', (e) => { if (depart && e.pointerId === depart[0]) { geste = mode === 'jeu' ? def().geste(sim, 'lache', e.clientX - depart[1], e.clientY - depart[2], V.W, V.H) : null; depart = null; } }); $('vue').addEventListener('pointercancel', () => { depart = null; geste = null; });
+  function choix() { const c = mode === 'jeu' && sim.choix; if (c === vuChoix) return; vuChoix = c; $('choix').hidden = !c; if (!c) return; $('ctitre').textContent = sim.titreChoix(); $('cartes').replaceChildren(...c.map((k, i) => { const f = sim.carte(k), pt = el('i'); pt.style.background = def().couleur[k]; const b = el('button', { type: 'button' }, pt, el('b', { textContent: f.nom }), el('span', { textContent: f.d })); b.onclick = () => { geste = { k: 'choix', i }; }; return b; })); }
+  function hud() { choix(); if (sim.libelles) { const l = sim.libelles(); for (const k in l) if (touchesVues[k] && touchesVues[k].firstChild.data !== l[k]) touchesVues[k].firstChild.data = l[k]; } for (const k in touchesVues) touchesVues[k].classList.toggle('appel', sim.conseil === k); const l = sim.hud(), C = $('vals'); if (C.children.length !== l.length) C.replaceChildren(...l.map(() => el('div', {}, el('span'), document.createTextNode('')))); l.forEach(([n, v], i) => { const c = C.children[i]; if (c.firstChild.textContent !== n) c.firstChild.textContent = n; v = String(v); if (c.lastChild.data !== v) c.lastChild.data = v; }); }
   function image(t) {
     requestAnimationFrame(image); const ms = avant ? t - avant : 16; avant = t; if (!V || !$('idees').hidden || document.hidden) return; const dt = Math.min(0.05, ms / 1000), p = def().pas, vit = mode === 'jeu' || mode === 'menu';
-    if (vit) { reste += dt; let n = 0; const e = mode === 'jeu' ? entrees() : null; while (reste >= p && n++ < 12) { sim.pas(p, e || def().ia(sim)); reste -= p; if (sim.fin) break; } if (n >= 12) reste = 0; }
+    if (vit) { reste += dt * (V.lenteur ? V.lenteur() : 1); let n = 0; const e = mode === 'jeu' ? entrees() : null; if (e) { e.g = geste; geste = null; } while (reste >= p && n++ < 12) { sim.pas(p, e || def().ia(sim)); if (e) e.g = null; reste -= p; if (sim.fin) break; } if (n >= 12) reste = 0; }
     if (mode !== 'pause') { V.maj(vit ? dt : 0, Math.min(1, reste / p)); g.clearRect(0, 0, V.W, V.H); if (mode === 'jeu') V.plan(g, V.W, V.H); A.mesure(ms, V); if (mode === 'jeu' && (bavard += dt) > 0.1) { bavard = 0; hud(); } }
     if (sim.fin) { if (mode === 'jeu') finit(); else if (mode === 'menu') monte(true); }
   }

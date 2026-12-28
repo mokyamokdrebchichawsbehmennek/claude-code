@@ -91,6 +91,22 @@
   };
   A.matiere = (o) => new T.MeshLambertMaterial({ vertexColors: true, ...o });
 
+  // ---------- Un maçon : il empile des faces colorées, puis rend un seul objet ----------
+  const teinte = new T.Color(), t2 = new T.Color();
+  A.macon = () => {
+    const P = [], N = [], C = [], m = {
+      face(a, b, c, d, col, bas) { // a b en bas, c d en haut, dans l'ordre inverse des aiguilles d'une montre
+        const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
+        teinte.set(col); t2.set(bas || col); for (const [p, k] of [[a, t2], [b, t2], [c, teinte], [a, t2], [c, teinte], [d, teinte]]) { P.push(p[0], p[1], p[2]); N.push(nx, ny, nz); C.push(k.r, k.g, k.b); }
+      },
+      forme(g, x, y, z, ry = 0, e = 1, col = null, k = 1) { // copie une forme préparée par A.fusion
+        const p = g.attributes.position.array, n = g.attributes.normal.array, c = g.attributes.color.array, ca = Math.cos(ry), sa = Math.sin(ry), ex = e.length ? e[0] : e, ey = e.length ? e[1] : e, ez = e.length ? e[2] : e; if (col) teinte.set(col); else teinte.setRGB(1, 1, 1);
+        for (let i = 0; i < p.length; i += 3) { const a = p[i] * ex, b = p[i + 2] * ez; P.push(x + a * ca + b * sa, y + p[i + 1] * ey, z - a * sa + b * ca); N.push(n[i] * ca + n[i + 2] * sa, n[i + 1], -n[i] * sa + n[i + 2] * ca); C.push(c[i] * teinte.r * k, c[i + 1] * teinte.g * k, c[i + 2] * teinte.b * k); }
+      },
+      fini(mat, o = {}) { if (!P.length) return null; const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); g.setAttribute('color', new T.Float32BufferAttribute(C, 3)); const x = new T.Mesh(g, mat); Object.assign(x, o); return x; },
+    }; return m;
+  };
+
   // Particules en réserve : rien n'est créé pendant la partie, les plus vieilles sont réutilisées.
   function fumees(scene, N) {
     const pos = new Float32Array(N * 3), tei = new Float32Array(N * 4), tai = new Float32Array(N), v = new Float32Array(N * 3), age = new Float32Array(N).fill(9), vie = new Float32Array(N).fill(1), t0 = new Float32Array(N), t1 = new Float32Array(N), al = new Float32Array(N);

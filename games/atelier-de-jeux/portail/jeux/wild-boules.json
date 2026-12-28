@@ -1,0 +1,22 @@
+{
+ "dossier": "wild-boules",
+ "titre": "Wild Boules",
+ "jeu": "boules",
+ "couleur": "#1f63d6",
+ "scripts": ["jeux/boules.js", "jeux/boules-vue.js"],
+ "phrase": "Closest to the jack wins. Bring a bomb.",
+ "description": "Pétanque goes wild. Drag back, let go, and land your boule closest to the orange jack, or shoot your rival's boule out of the way. After every round, pick a new boule for your bag: a bomb, a magnet, triplets, a giant, sticky honey. Nine matches on village squares, harbors and lavender fields, against three rivals.",
+ "commandes": "Drag back and release to throw. Or arrows: aim, Space: throw, S: roll or shoot, E: swap boule, 1-3: pick a boule. P: pause. Touch on mobile.",
+ "missions": [
+  ["First Throw", "boules-4-0-0-0-0-1-0"],
+  ["Harbor Morning", "boules-7-1-0-0-1-1-0"],
+  ["Purple Rows", "boules-3-2-1-0-1-0-0"],
+  ["Terrace Rival", "boules-11-0-1-1-0-1-0"],
+  ["Lighthouse Night", "boules-9-1-2-1-1-1-0"],
+  ["Rough Ground", "boules-16-2-0-1-2-1-0"],
+  ["Night Fair", "boules-22-0-2-1-1-0-1"],
+  ["Sea Legend", "boules-31-1-1-2-1-1-0"],
+  ["Grand Final", "boules-40-2-2-2-2-0-1"]
+ ],
+ "textes": {}
+}

@@ -14,27 +14,8 @@
     { brume: '#f2ae7c', haut: '#5a63a6', soleil: [-0.62, 0.42, 0.6], teinte: '#ffc089', force: 1.25, ambiance: 1.15, sol: '#b08a72', lueur: '#ffd9a0', pres: 50, air: { densite: 0.0016, brume: 0.75, soleil: 4.4, expo: 0.76, gamme: [1.25, 0.74, 0.88], allume: 0.8, ambiance: 0.2, fumee: 0.7 } },
     { brume: '#1b1c3c', haut: '#080a1c', soleil: [0.45, 0.75, -0.2], teinte: '#9db8f0', force: 0.5, ambiance: 1.0, sol: '#6a5a80', lueur: '#5f7090', pres: 30, nuit: true, air: { densite: 0.0026, force: 0.05, voile: 0.6, gamme: [1.0, 0.85, 1.6], soleil: 0.5, teinte: [0.6, 0.8, 1.4], disque: 0, etoiles: 0.6, expo: 1.35, seuil: 1.3, fumee: 0.2, ambiance: 0.17, allume: 1 } },
   ];
-  // Enduit à la chaux et pavés, calculés sur la surface : aucune image à charger.
-  if (A.image.DETAIL) Object.assign(A.image.DETAIL, {
-    chaux: { c: 'vec3 nm=normalize(vNorM);float mur=1.-step(.6,abs(nm.y));float t1=b3(vPosM*vec3(.55,.35,.55)),t2=b3(vPosM*vec3(2.6,1.3,2.6)),co=smoothstep(.55,.9,b3(vec3(vPosM.x*2.1+vPosM.z*1.7,vPosM.y*.16,3.)));diffuseColor.rgb*=(.74+.34*t1+.18*t2)*(1.-.26*co*mur);', r: '', n: 'float ec=1.-smoothstep(8.,45.,length(vPosM-cameraPosition));vec3 gp=vPosM*vec3(3.4,2.2,3.4);float g0=b3(gp);normal=normalize(normal-(viewMatrix*vec4(b3(gp+vec3(.4,0,0))-g0,b3(gp+vec3(0,.4,0))-g0,b3(gp+vec3(0,0,.4))-g0,0.)).xyz*.42*ec);' },
-    pave: { c: 'vec2 pq=vPosM.xz*vec2(2.1,3.1);pq.x+=step(1.,mod(pq.y,2.))*.5+(b3(vec3(vPosM.xz*.4,1.))-.5)*.5;vec2 pi=floor(pq),pf=abs(fract(pq)-.5);float lo=1.-smoothstep(10.,55.,length(vPosM-cameraPosition));float jo=smoothstep(.36,.49,max(pf.x,pf.y))*lo;float tp=h3(vec3(pi,2.));diffuseColor.rgb*=(.8+.34*tp*lo+.1*(1.-lo))*(1.-.5*jo)*(.8+.4*b3(vec3(vPosM.xz*.3,4.)));', r: 'roughnessFactor=mix(.62+.25*tp,.95,jo);', n: 'normal=normalize(normal+(viewMatrix*vec4((h3(vec3(pi,5.))-.5)*.2*lo,0.,(h3(vec3(pi,9.))-.5)*.2*lo,0.)).xyz);' },
-  });
 
-  // ---------- Un maçon : il empile des faces colorées, puis rend un seul objet ----------
-  const teinte = new T3.Color(), t2 = new T3.Color();
-  function macon() {
-    const P = [], N = [], C = [], m = {
-      face(a, b, c, d, col, bas) { // a b en bas, c d en haut, dans l'ordre inverse des aiguilles d'une montre
-        const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - a[0], vy = d[1] - a[1], vz = d[2] - a[2]; let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; const l = Math.hypot(nx, ny, nz) || 1; nx /= l; ny /= l; nz /= l;
-        teinte.set(col); t2.set(bas || col); for (const [p, k] of [[a, t2], [b, t2], [c, teinte], [a, t2], [c, teinte], [d, teinte]]) { P.push(p[0], p[1], p[2]); N.push(nx, ny, nz); C.push(k.r, k.g, k.b); }
-      },
-      forme(g, x, y, z, ry = 0, e = 1, col = null, k = 1) { // copie une forme préparée par A.fusion
-        const p = g.attributes.position.array, n = g.attributes.normal.array, c = g.attributes.color.array, ca = Math.cos(ry), sa = Math.sin(ry), ex = e.length ? e[0] : e, ey = e.length ? e[1] : e, ez = e.length ? e[2] : e; if (col) teinte.set(col); else teinte.setRGB(1, 1, 1);
-        for (let i = 0; i < p.length; i += 3) { const a = p[i] * ex, b = p[i + 2] * ez; P.push(x + a * ca + b * sa, y + p[i + 1] * ey, z - a * sa + b * ca); N.push(n[i] * ca + n[i + 2] * sa, n[i + 1], -n[i] * sa + n[i + 2] * ca); C.push(c[i] * teinte.r * k, c[i + 1] * teinte.g * k, c[i + 2] * teinte.b * k); }
-      },
-      fini(mat, o = {}) { if (!P.length) return null; const g = new T3.BufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new T3.Float32BufferAttribute(N, 3)); g.setAttribute('color', new T3.Float32BufferAttribute(C, 3)); const x = new T3.Mesh(g, mat); Object.assign(x, o); return x; },
-    }; return m;
-  }
+  const macon = A.macon, teinte = new T3.Color(), t2 = new T3.Color();
   const arc = (w, h, serre = 1.1, b = 0) => { const R = w / 2 * serre, y0 = h - R, a0 = -Math.acos(Math.min(1, 1 / serre)), l = [[-w / 2, b]]; for (let i = 0; i <= 14; i++) { const a = Math.PI - a0 - (Math.PI - 2 * a0) * i / 14; l.push([Math.cos(a) * R, y0 + Math.sin(a) * R]); } l.push([w / 2, b]); return l; };
   const plaque = (pts, e, trous) => { const s = new T3.Shape(); pts.forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y)); for (const t of trous || []) { const p = new T3.Path(); t.forEach(([x, y], i) => i ? p.lineTo(x, y) : p.moveTo(x, y)); s.holes.push(p); } return new T3.ExtrudeGeometry(s, { depth: e, bevelEnabled: false }); };
 

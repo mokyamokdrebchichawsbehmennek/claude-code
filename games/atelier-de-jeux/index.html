@@ -61,6 +61,8 @@ label{font-weight:600;font-size:14px;color:var(--g);display:block;margin-bottom:
 .ordres{justify-content:center;flex-wrap:wrap;width:100%;gap:8px}.ordres .k{height:54px;min-width:0;flex:0 1 auto;padding:0 14px}
 #man{width:132px;height:132px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid #fff;position:relative;touch-action:none}
 #man i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--b);border:2px solid var(--n)}
+#choix{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;background:rgba(23,24,26,.35)}#choix h2{color:#fff;font-size:40px;text-align:center;text-shadow:0 2px 10px rgba(0,0,0,.6)}#cartes{display:flex;gap:12px;width:min(760px,100%)}#cartes button{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 12px;border-radius:14px;white-space:normal;text-align:center}#cartes button:hover{border-color:var(--r)}#cartes i{width:62px;height:62px;border-radius:50%;box-shadow:inset -9px -11px 16px rgba(0,0,0,.35),inset 8px 9px 12px rgba(255,255,255,.65)}#cartes b{font:800 25px/1 var(--t)}#cartes span{font-weight:400;font-size:15px;line-height:1.35}
+@media(max-width:600px){#cartes{flex-direction:column}#cartes button{display:grid;grid-template-columns:52px 1fr;text-align:left;justify-items:start;padding:12px 14px;gap:2px 14px}#cartes i{width:50px;height:50px;grid-row:span 2}#choix h2{font-size:32px}}
 .voile{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(23,24,26,.45);overflow-y:auto}
 .carte{background:var(--b);border-radius:14px;padding:24px;width:min(430px,100%);display:grid;gap:16px}
 .carte h2{font-size:40px}
@@ -106,6 +108,7 @@ body.portail .atelier{display:none!important}
 <div id="hud" hidden><div id="vals"></div><button id="son">Son</button><button id="bpause">Pause</button></div>
 <div id="cmd" hidden></div>
 
+<div id="choix" hidden><h2 id="ctitre"></h2><div id="cartes"></div></div>
 <div class="voile" id="pause" hidden><div class="carte"><h2>Pause</h2><p id="aide2"></p><button class="go" id="reprendre">Reprendre</button><div class="rang"><button id="recommencer">Recommencer</button><button id="quitter">Accueil</button></div></div></div>
 <div class="voile" id="fin" hidden><div class="carte"><h2 id="ftitre"></h2><div class="et" id="fet"></div><div class="score" id="fscore"></div><p id="frecord"></p><dl id="flignes"></dl><button class="go" id="suivant" hidden>Suivant</button><button class="go" id="rejouer">Rejouer</button><div class="rang"><button id="partager" class="atelier">Copier le résultat</button><button id="faccueil">Accueil</button></div><p class="petit" id="finfo" role="status"></p></div></div>
 
