@@ -4129,7 +4129,7 @@
       "nom": "Taille de pierre",
       "img": "img/bibliotheque/retouches/rep-carriere.webp",
       "pv": 450,
-      "h": 80,
+      "h": 96,
       "r": 36,
       "prix": {"bois": 60},
       "temps": 16,

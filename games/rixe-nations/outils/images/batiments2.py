@@ -5,7 +5,7 @@ import json, re
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')
 T={'bat-a':(['mil-mine','mil-comptoir','mil-refuge','roy-refuge'],[(153,75),(202,93),(107,99),(88,153),(85,179),(594,161),(460,164)],704),
    'bat-b':(['rep-pompe','rep-refuge','syn-refuge','pas-refuge'],[(69,515),(293,526)],704),
-   'bat-c':(['roy-portail',None],[],384)}
+   'bat-c':(['roy-portail',None],[],384), 'carriere':([None,'rep-carriere'],[(562,110),(590,120),(479,136),(476,159)],384)}
 s=open(R+'/unites.json').read()
 for f in sys.argv[1:] or T:
     noms,trous,haut=T[f]; M=morceaux(detoure(D+'out/'+f+'.png',trous),6000); assert len(M)==len(noms),(f,len(M)); L=[]
