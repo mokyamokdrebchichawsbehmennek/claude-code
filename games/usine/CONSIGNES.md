@@ -1,9 +1,9 @@
-# L'usine à jeux : consignes de nuit
+# L'usine à jeux : consignes
 
-Une séance automatique par nuit fabrique, améliore et prépare de petits jeux web. Le propriétaire essaie, valide et dépose.
+Plusieurs séances automatiques par jour fabriquent, améliorent et préparent de petits jeux web. Le propriétaire essaie, valide et dépose.
 Le but n'est pas le nombre de jeux : les portails relisent chaque jeu à la main et refusent les copies et les jeux bâclés. **Un bon jeu vaut mieux que cinq moyens.**
 
-Tableau de bord : artefact « Usine à jeux ». Son adresse est dans la consigne de la séance. Base : `jeux/<id>`, `avis/<id>`, `mesures/<id>_<date>`, `nuits/<date>`.
+Tableau de bord : artefact « Usine à jeux ». Son adresse est dans la consigne de la séance. Base : `jeux/<id>`, `avis/<id>`, `mesures/<id>_<date>`, `nuits/<date>-<heure>`.
 
 ## Déroulé
 
@@ -14,14 +14,15 @@ Tableau de bord : artefact « Usine à jeux ». Son adresse est dans la consigne
    2. un avis `ameliorer` : corriger ce qui est décrit, puis repasser en `a_tester` ;
    3. un avis `valide` : préparer le dépôt et passer en `a_soumettre` ; un avis `arret` : `abandonne` ; un avis `depose` : `en_test` ;
    4. un jeu `en_test` dont les mesures sont faibles (moins de 3 minutes par partie, moins de 5 % de retour) : une amélioration ciblée sur la première minute ;
-   5. l'idée au plus petit `rang`, **seulement s'il y a moins de trois jeux `a_tester`**. Au-delà, le propriétaire ne suit plus : améliorer le plus faible des jeux en attente.
+   5. l'idée au plus petit `rang`, **seulement s'il y a moins de cinq jeux `a_tester`**. Au-delà, le propriétaire ne suit plus : améliorer le plus faible des jeux en attente, puis chercher des idées.
    Les étapes 3.3 sont rapides : enchaîner ensuite sur la suivante.
 4. **Fabriquer**, règles d'abord : `jeux/<id>.js` (voir `jeux/ciel.js`), textes directement en anglais, `portail/jeux/<jeu>.json`, neuf missions, un premier geste appris en jouant. Vérifier par une recherche que le titre n'est pas déjà celui d'un jeu connu.
 5. **Contrôler** : `node outils/controle.js <jeu>` doit afficher `ACCEPTÉ`. Ne jamais affaiblir un contrôle pour faire passer un jeu.
 6. **Regarder** les captures (accueil, jeu, fin ; ordinateur et téléphone) et répondre par écrit dans le journal : le but se comprend-il en cinq secondes ? la cible, la route, le héros se distinguent-ils ? est-ce différent de nos autres jeux ? A-t-on envie de rejouer ? Un non : corriger et recommencer, trois passes au moins.
 7. **Couvertures** : adapter `outils/couvertures.js` au jeu (1920 × 1080, 800 × 1200, 800 × 800, titre dessus, sans bordure).
 8. **Montrer** : créer ou mettre à jour l'artefact privé du jeu avec le dossier fabriqué, puis écrire `jeux/<id>`.
-9. **Enregistrer** : commit et push sur `claude/usine-jeux`, une ligne par décision dans `JOURNAL.md`, `nuits/<date>` avec `{le, texte}` : ce qui est fait, ce qui ne l'est pas, ce que le propriétaire doit faire.
+9. **Vidéo**, quand le jeu passe en `a_soumettre` : `node outils/video.js <jeu>` (15 à 20 s, sans son, vraie partie, sans accélération).
+10. **Enregistrer** : commit et push sur `claude/usine-jeux`, une ligne par décision dans `JOURNAL.md`, `nuits/<date>-<heure>` avec `{le: AAAA-MM-JJ, texte}` : ce qui est fait, ce qui ne l'est pas, ce que le propriétaire doit faire.
 
 ## Trouver des idées
 
@@ -39,9 +40,10 @@ Les meilleures idées croisent deux chemins. Noter chacune de 0 à 2 : se compre
 
 ## Dépenser les jetons utilement
 
-- Une fois le jeu accepté, continuer à l'améliorer (sensation, variété, équilibre, image) tant que chaque passe apporte un gain visible sur les captures ou mesurable dans les essais. Quand il n'y a plus de gain, commencer le jeu suivant si la règle des trois le permet. Ne pas tourner à vide.
+- Une fois le jeu accepté, continuer à l'améliorer (sensation, variété, équilibre, image) tant que chaque passe apporte un gain visible sur les captures ou mesurable dans les essais. Quand il n'y a plus de gain, commencer le jeu suivant si la règle des cinq le permet. Ne pas tourner à vide.
 - Entre deux étapes, lire `get_session` : si `rate_limit_info.status` n'est plus `allowed`, ou si `isUsingOverage` est vrai, enregistrer et s'arrêter tout de suite.
-- S'arrêter à 5 h, heure de Paris, pour laisser la journée au propriétaire et à ses autres tâches automatiques.
+- Le propriétaire autorise à utiliser tous les jetons de son forfait. Tant que du travail utile reste à faire, continuer d'une séance à l'autre ; ne jamais passer en dépassement payant.
+- Le premier avertissement de limite (`status` différent de `allowed`) est le signal d'arrêt.
 - Enregistrer au moins une fois par heure : une séance coupée ne doit rien perdre.
 
 ## Interdits
