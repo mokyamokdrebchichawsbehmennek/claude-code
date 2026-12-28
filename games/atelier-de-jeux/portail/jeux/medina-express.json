@@ -1,0 +1,21 @@
+{
+ "dossier": "medina-express",
+ "titre": "Medina Express",
+ "jeu": "medina",
+ "scripts": ["jeux/medina.js", "jeux/medina-vue.js"],
+ "phrase": "Hot bread, narrow streets, one shout: Balak!",
+ "description": "Race a moped full of hot bread through the winding streets of a Moroccan medina. Throw each loaf just before its door, shout Balak! to clear the crowd, dodge carts, donkeys and cats, refill at the ovens and jump off ramps for double points. Nine routes in three towns, from quiet mornings to lantern-lit nights.",
+ "commandes": "Arrows or A/D: steer. Space: throw bread. W or Up: shout Balak! P: pause. Touch buttons on mobile.",
+ "missions": [
+  ["First Batch", "medina-8-0-0-0-0-0"],
+  ["Blue Hill", "medina-5-1-0-0-1-0"],
+  ["Golden Hour", "medina-12-0-1-1-1-0"],
+  ["White Harbor", "medina-21-2-0-1-1-1"],
+  ["Lantern Night", "medina-9-0-2-1-1-1"],
+  ["Market Day", "medina-14-1-0-1-2-1"],
+  ["Sunset Rush", "medina-27-2-1-2-2-1"],
+  ["Midnight Blue", "medina-33-1-2-1-1-2"],
+  ["Feast Day", "medina-41-0-1-2-2-2"]
+ ],
+ "textes": {}
+}

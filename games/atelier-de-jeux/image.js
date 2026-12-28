@@ -46,6 +46,7 @@ vec3 roche=mix(vec3(.17,.145,.125),vec3(.36,.32,.28),strate*.65+n2*.35),herbe=mi
 if(climat>1.5){herbe=mix(vec3(.40,.17,.07),vec3(.50,.25,.11),n1);float bande=b3(vec3(vPosM.x*.004,al*.09,vPosM.z*.004));roche=mix(vec3(.22,.06,.03),vec3(.54,.22,.10),bande*.8+n2*.2);sable=herbe;}else if(climat>.5){herbe=mix(vec3(.05,.075,.04),vec3(.16,.16,.09),n1);sable=vec3(.2,.19,.17);}
 float bn=climat>1.5?9000.:climat>.5?70.:215.;vec3 cc=mix(herbe,roche,smoothstep(.17,.34,pe+(n1-.5)*.16+smoothstep(150.,260.,al)*.12));cc=mix(sable,cc,smoothstep(3.,11.,al+n1*6.-3.));float nei=smoothstep(bn,bn+60.,al+(n1-.5)*90.)*(1.-smoothstep(.3,.5,pe));cc=mix(cc,neige,nei);cc*=.8+.4*n2;diffuseColor.rgb=cc;`, r: 'roughnessFactor=mix(.95,.55,nei);', n: 'float ec=1.-smoothstep(200.,1500.,length(vPosM-cameraPosition));vec3 gp=vPosM*.11;float g0=b3(gp)+.5*b3(gp*2.7);normal=normalize(normal-(viewMatrix*vec4(b3(gp+vec3(.3,0,0))+.5*b3((gp+vec3(.3,0,0))*2.7)-g0,0.,b3(gp+vec3(0,0,.3))+.5*b3((gp+vec3(0,0,.3))*2.7)-g0,0.)).xyz*1.3*ec*(1.-.6*nei));' },
   };
+  I.DETAIL = DETAIL; // un jeu peut ajouter ses propres matières
   const simple = A.matiere;
   A.matiere = (o = {}) => {
     const { detail, metal, rugueux, ...reste } = o; if (!I.belle()) return simple(reste);

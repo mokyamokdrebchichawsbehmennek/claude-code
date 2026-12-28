@@ -14,7 +14,7 @@
   "Vue du jeu en trois dimensions": "3D game view",
   "<h1>Atelier de jeux</h1>": "<h1>{TITRE}</h1>",
   ">Jouer<": ">Play<",
-  "<button id=\"defi\">Défi du jour</button>": "<button id=\"defi\">Daily battle</button>",
+  "<button id=\"defi\">Défi du jour</button>": "<button id=\"defi\">Daily challenge</button>",
   "Variantes prêtes à jouer": "Missions",
   "<legend>Image</legend>": "<legend>Graphics</legend>",
   ">Cinéma<": ">Cinematic<",
