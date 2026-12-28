@@ -1,0 +1,4 @@
+#!/bin/sh
+# Rochers des cartes : trois formes en gris neutre, teintées ensuite par le jeu selon le style de la carte.
+cd "${TRAVAIL:-.}"
+"${SD_CLI:-sd-cli}" --diffusion-model models/klein-q8.gguf --vae models/vae.safetensors --llm models/qwen3-4b-q4.gguf -r r-batiment.png -p "Same art style, same black ink outlines, same soft hand-painted shading, same high three-quarter view as the reference. Three separate natural rock formations in a row, wide empty white gaps between them, neutral light grey stone with cracks and a little moss, no ground, no base, plain white background, no buildings, no people, no text. First: a big rounded boulder with two small stones. Second: a low wide cluster of several angular rocks. Third: a tall jagged rock outcrop." --cfg-scale 1.0 --sampling-method euler --steps 4 -W 1024 -H 352 -s 91 -t 4 --attn-type off,diffusion=flash -o out/rochers.png > out/rochers.log 2>&1; echo "rochers $(date +%T)" >> out/fait.txt

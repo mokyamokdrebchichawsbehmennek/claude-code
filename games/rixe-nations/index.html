@@ -9128,7 +9128,7 @@
     for (const o of m.obstacles) {
       const Q = rng(Math.round(o.x * 31 + o.y * 17) + seed);
       if (o.t === 'falaise') blocs.push(o);
-      else if (o.t === 'rocher') items.push({ y: o.y + o.r * 0.6, f: () => drawObstacleArt(g, o, S, Q) });
+      else if (o.t === 'rocher') items.push({ y: o.y + o.r * 0.6, f: () => drawRoc(g, o, S, Q) });
       else if (o.t === 'bosquet') {
         const n = Math.max(2, Math.round(o.r * o.r / 620));
         for (let i = 0; i < n; i++) {
@@ -9218,6 +9218,23 @@
     g.fillStyle = fill; g.fill();
     g.strokeStyle = INK; g.lineWidth = lw || 2.6; g.lineJoin = 'round'; g.stroke();
   }
+  // Rochers peints : trois formes en gris, teintées une fois pour toutes à la couleur de roche de la carte.
+  const ROCS = ['roc-1', 'roc-2', 'roc-3'], rocTeint = new Map();
+  function rocOf(k, S) {
+    const id = k + S.rocheHaut, im = decorImg[k];
+    if (!im || rocTeint.has(id)) return rocTeint.get(id);
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+    x.drawImage(im, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = S.rocheHaut; x.fillRect(0, 0, c.width, c.height);
+    x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0);
+    rocTeint.set(id, c); return c;
+  }
+  function drawRoc(g, o, S, R) {
+    const c = rocOf(ROCS[Math.floor(R() * 3)], S), flip = R() < 0.5;
+    if (!c) { drawObstacleArt(g, o, S, R); return; }
+    const { x, y, r } = o, w = r * 2.3, h = w * c.height / c.width, bas = y + r * 0.45;
+    g.fillStyle = 'rgba(18,14,20,.3)'; g.beginPath(); g.ellipse(x + r * 0.16, bas - r * 0.16, r * 1.12, r * 0.34, 0, 0, TAU); g.fill();
+    g.save(); g.translate(x, bas); if (flip) g.scale(-1, 1); g.drawImage(c, -w / 2, -h, w, h); g.restore();
+  }
   function drawObstacleArt(g, o, S, R) {
     const { x, y, r } = o, h = Math.max(o.h || r, 20);
     // Ombre portée vers le bas à droite (lumière en haut à gauche), collée au sol.
@@ -9251,7 +9268,7 @@
   }
   // Les textures arrivent après le premier affichage : la carte est alors repeinte.
   const terrainLoad = Promise.all(SOLS.map(async (k) => { solImg[k] = await loadImg('img/terrain/sols/' + k + '.webp'); })
-    .concat(ARBRES.concat(Object.keys(LIEUX_DECOR)).map(async (k) => { decorImg[k] = await loadImg('img/terrain/decor/' + k + '.webp'); }))).then(() => {
+    .concat(ARBRES.concat(Object.keys(LIEUX_DECOR), ROCS).map(async (k) => { decorImg[k] = await loadImg('img/terrain/decor/' + k + '.webp'); }))).then(() => {
     terrainReady = true;
     thumbCache.clear();
     if (paintsByCode(carte)) { terrainFor = null; loadMap(carte); }
