@@ -17,6 +17,7 @@ node outils/equilibre.js 0                  # victoires de chaque armée, par é
 node outils/navigateur.js                   # clavier, doigt, pause, fin, codes (Playwright)
 node outils/portail.js ace-epochs           # archive pour CrazyGames ; s'arrête si un texte n'est pas traduit
 node outils/controle.js ace-epochs          # contrôle qualité complet : ACCEPTÉ ou REFUSÉ
+node outils/video.js ace-epochs             # vidéo de présentation, vraie partie, 15 à 20 s (ESSAI=1 pour choisir les plans)
 node outils/couvertures.js <adresse> <sortie> paysage|portrait|carre   # Ace Epochs
 node outils/couvertures-medina.js <dossier fabriqué> <sortie> paysage|portrait|carre
 ```
@@ -36,6 +37,11 @@ node outils/couvertures-medina.js <dossier fabriqué> <sortie> paysage|portrait|
 | `lib/three.min.js` | Three.js r128, licence MIT (`lib/three-LICENSE.txt`) |
 
 Polices Saira et Saira Condensed (OFL), dans `polices/`.
+
+## Publicités du portail
+
+Tout est prêt et éteint. Mettre `"pubs": true` dans `portail/jeux/<jeu>.json` et refabriquer l'archive **le jour où CrazyGames accepte la version complète**, pas avant : pendant la phase de test, elles sont coupées.
+Une vidéo peut passer entre deux parties ; après une défaite, « Continue » propose une vidéo pour reprendre, au plus toutes les trois minutes. Un jeu l'obtient en définissant `sim.ranime()`.
 
 ## Ajouter un jeu
 

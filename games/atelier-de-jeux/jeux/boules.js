@@ -110,6 +110,8 @@
       if (s.phase === 'choix' && g && g.k === 'choix' && s.choix[g.i]) { prend(0, s.choix[g.i]); s.evts.push(['prend', s.choix[g.i]]); s.choix = null; mene(); }
     };
     function prend(c, g) { const l = s.sacs[c]; if (g === 'plus') return l.push('fer'); const i = l.indexOf('fer'); if (i >= 0) l[i] = g; else { l.shift(); l.push(g); } }
+    // Reprendre après une défaite : le rival recule de deux points et une nouvelle mène commence.
+    s.ranime = () => { s.fin = null; if (s.phase !== 'fin') return; s.points[1] = Math.min(s.points[1], but - 2); mene(); };
     s.titreChoix = () => { const k = s.gain, n = k.n; return (k.c < 0 ? 'No points' : (k.c ? 'Rival +' : 'You +') + n) + '. Pick a wild boule' + (s.rivalGagne ? ' (rival gets ' + TYPES[s.rivalGagne].nom + ')' : ''); };
     s.carte = (g) => g === 'plus' ? PLUS : TYPES[g];
     function finit() {

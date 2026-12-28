@@ -21,6 +21,7 @@
     }
     return G;
   }
+  const NOIRE = { couleur: '#2b2826', de: 3, a: 15, vie: 1.3, force: 0.75 }, GRISE = { couleur: '#6d6a68', de: 1.2, a: 8, vie: 1.1, force: 0.5 }, VAPEUR = { couleur: '#ffffff', de: 0.2, a: 0.42, vie: 0.6, force: 0.42, pas: 0.03 }, MISSILE = { couleur: '#f4f2ee', de: 0.9, a: 6, vie: 1.25, force: 0.75 }, AILE = [[4.2, 1], [5, 0.3], [5, -2.8]];
   const dirDe = (p, o) => { const c = Math.cos(p.p); o.x = Math.sin(p.a) * c; o.y = Math.sin(p.p); o.z = Math.cos(p.a) * c; return o; };
 
   function cree(r, graine) {
@@ -59,7 +60,7 @@
       return e;
     };
     const touche = (p, deg, par) => {
-      if (p.mort) return; p.pv -= deg; s.evts.push(['touche', p]);
+      if (p.mort || p === J && s.t < (s.abri || 0)) return; p.pv -= deg; s.evts.push(['touche', p]);
       if (p.pv <= 0) { p.mort = 0.001; s.evts.push(['abattu', p]); if (p.camp === 1) { if (par === J) { s.abattus++; J.pv = Math.min(100, J.pv + 12); } s.evts.push(['score', par === J]); } }
     };
     const bouge = (p, e, dt) => {
@@ -86,7 +87,7 @@
       }
       if (E.missiles) {
         p.mrep -= dt; const tire = p.joueur ? e.missile && p.miss > 0 && s.verrou >= 1 && p.mrep <= 0 : p.camp === 1 && s.r.niveau > 0 && p.mrep <= 0 && p.cible && !p.cible.mort && Math.abs(ecart(p, p.cible).ya) < 0.25 && s.missiles.filter((m) => m.cible === p.cible).length < 1;
-        if (tire) { const q = p.joueur ? s.verrouSur : p.cible; dirDe(p, u); s.missiles.push({ x: p.x, y: p.y - 2, z: p.z, dx: u.x, dy: u.y, dz: u.z, v: p.v + 40, t: 6, cible: q, par: p }); if (p.joueur) { p.miss--; p.mrep = 0.8; } else p.mrep = 11 + R() * 9; s.evts.push(['missile', p, q]); }
+        if (tire) { const q = p.joueur ? s.verrouSur : p.cible; dirDe(p, u); s.missiles.push({ n: s.nm = (s.nm || 0) + 1, x: p.x, y: p.y - 2, z: p.z, dx: u.x, dy: u.y, dz: u.z, v: p.v + 40, t: 6, cible: q, par: p }); if (p.joueur) { p.miss--; p.mrep = 0.8; } else p.mrep = 11 + R() * 9; s.evts.push(['missile', p, q]); }
       }
     };
     s.pas = (dt, e) => {
@@ -109,6 +110,8 @@
         s.fin = { gagne: g, titre: g ? 'Ciel dégagé' : 'Avion perdu', score: sc, texte: sc + ' points', etoiles: g ? 1 + (J.pv >= 50) + (s.abattus >= s.total / 2) : 0, lignes: [['Abattus', s.abattus + ' sur ' + s.total], ['Précision', pr + ' %'], ['État de l’avion', Math.max(0, Math.round(J.pv)) + ' %']] };
       }
     };
+    // Reprendre après une défaite : avion à 60 %, de l'altitude, trois secondes à l'abri.
+    s.ranime = () => { Object.assign(J, { mort: 0, pv: 60, p: 0, b: 0, vrille: 0, y: Math.max(340, s.sol(J.x, J.z) + 160) }); s.missiles = s.missiles.filter((m) => m.cible !== J); s.issue = 0; s.fin = null; s.abri = s.t + 3; };
     s.hud = () => { const l = [['Ennemis', vivants(1).length + s.reste], ['Avion', Math.max(0, Math.round(J.pv)) + ' %'], ['Altitude', Math.round(J.y) + ' m']]; if (E.missiles) l.push(['Missiles', J.miss]); return l; };
     return s;
   }
@@ -177,13 +180,15 @@
         }
         fum += dt; const pousse = fum > 0.035; if (pousse) fum = 0;
         s.avions.forEach((q, i) => {
-          const m = M[i] || (M[i] = avion(s.r.epoque, q.camp), S.add(M[i]), M[i]); if (q.mort > 90) { m.visible = false; return; }
+          const m = M[i] || (M[i] = avion(s.r.epoque, q.camp), S.add(M[i]), M[i]); m.visible = q.mort <= 90; if (!m.visible) return;
           m.position.set(q.x, q.y, q.z); m.rotation.set(-q.p, q.a, q.b + (q.vrille > 0 ? (0.75 - q.vrille) / 0.75 * Math.PI * 2 * q.vs : 0)); if (m.flammes) m.flammes.forEach((f) => { f.scale.y = (q.boost ? 1.7 : 0.8) + Math.random() * 0.25; });
-          if (pousse) { dirDe(q, u); if (q.mort) V.fumee.jette(q.x, q.y, q.z, { couleur: '#2b2826', de: 4, a: 17, vie: 2.2, force: 0.75, ecart: 1 }); else if (q.pv < q.max * 0.45) V.fumee.jette(q.x - u.x * 5, q.y, q.z - u.z * 5, { couleur: '#6d6a68', de: 1.5, a: 9, vie: 1.2, force: 0.45 }); if (!q.mort && Math.abs(q.b) > 0.85) for (const c of [-1, 1]) V.fumee.jette(q.x - Math.cos(q.a) * 5 * c * E.taille * Math.cos(q.b), q.y - Math.sin(q.b) * -5 * c * -E.taille, q.z + Math.sin(q.a) * 5 * c * E.taille * Math.cos(q.b), { couleur: '#ffffff', de: 0.7, a: 1.6, vie: 0.7, force: 0.35 }); }
+          // Fumée des avions touchés, filets de vapeur au bout des ailes dans les virages serrés.
+          if (q.mort || q.pv < q.max * 0.45) { V.rubans.suit('f' + i, q.x, q.y, q.z, q.mort ? NOIRE : GRISE); if (pousse && q.mort) { dirDe(q, u); V.fumee.jette(q.x - u.x * 2, q.y - u.y * 2, q.z - u.z * 2, { couleur: '#ff9a3c', de: 5 + Math.random() * 3, a: 1, vie: 0.16, force: 0.8, vx: u.x * q.v, vy: u.y * q.v, vz: u.z * q.v, ecart: 3 }); } }
+          if (!q.mort && Math.abs(q.b) > 0.6 && Math.hypot(q.x - J.x, q.z - J.z) < 500) { m.updateMatrix(); for (const c of [-1, 1]) { pc.set(c * AILE[s.r.epoque][0], 0, AILE[s.r.epoque][1]).applyMatrix4(m.matrix); V.rubans.suit('a' + i + c, pc.x, pc.y, pc.z, VAPEUR); } }
         });
         let k = 0; for (const b of s.balles) { if (k >= NB) break; o.position.set(b.x, b.y, b.z); o.scale.set(1, 1, 1); o.rotation.set(0, 0, 0); o.lookAt(b.x + b.vx, b.y + b.vy, b.z + b.vz); o.updateMatrix(); trace.setMatrixAt(k++, o.matrix); } trace.count = k; trace.instanceMatrix.needsUpdate = true;
-        k = 0; for (const b of s.missiles) { if (k >= 24) break; o.position.set(b.x, b.y, b.z); o.scale.setScalar(1.6); o.lookAt(b.x + b.dx, b.y + b.dy, b.z + b.dz); o.updateMatrix(); mis.setMatrixAt(k++, o.matrix); if (pousse) V.fumee.jette(b.x - b.dx * 4, b.y - b.dy * 4, b.z - b.dz * 4, { couleur: '#f2f2f2', de: 1.6, a: 7, vie: 1.5, force: 0.6 }); } mis.count = k; mis.instanceMatrix.needsUpdate = true;
-        V.fumee.maj(dt); for (let i = croix.length - 1; i >= 0; i--) if ((croix[i] -= dt) < 0) croix.splice(i, 1);
+        k = 0; for (const b of s.missiles) { if (k >= 24) break; o.position.set(b.x, b.y, b.z); o.scale.setScalar(1.6); o.lookAt(b.x + b.dx, b.y + b.dy, b.z + b.dz); o.updateMatrix(); mis.setMatrixAt(k++, o.matrix); V.rubans.suit('m' + b.n, b.x - b.dx * 2, b.y - b.dy * 2, b.z - b.dz * 2, MISSILE); } mis.count = k; mis.instanceMatrix.needsUpdate = true;
+        V.fumee.maj(dt); V.rubans.maj(dt); for (let i = croix.length - 1; i >= 0; i--) if ((croix[i] -= dt) < 0) croix.splice(i, 1);
         if (!init) { ca = J.a; cp = J.p; init = true; } ca += A.angle(J.a - ca) * Math.min(1, dt * 4); cp += (J.p - cp) * Math.min(1, dt * 4); roulis += (J.b * 0.42 - roulis) * Math.min(1, dt * 4); sec *= Math.exp(-5 * dt);
         const rec = (V.W < V.H ? 30 : 23) * E.taille + (J.v - E.v) * 0.12, tr = V.calme ? 0 : sec; pc.set(J.x - Math.sin(ca) * Math.cos(cp) * rec, J.y - Math.sin(cp) * rec + 5.5 * E.taille, J.z - Math.cos(ca) * Math.cos(cp) * rec); pc.y = Math.max(pc.y, s.sol(pc.x, pc.z) + 4);
         V.cam.position.copy(pc); V.cam.position.x += (Math.random() - 0.5) * tr; V.cam.position.y += (Math.random() - 0.5) * tr; V.cam.up.set(0, 1, 0); cib.set(J.x + Math.sin(ca) * Math.cos(cp) * 90, J.y + Math.sin(cp) * 90 + 3, J.z + Math.cos(ca) * Math.cos(cp) * 90); V.cam.lookAt(cib); if (!V.calme) V.cam.rotateZ(-roulis);

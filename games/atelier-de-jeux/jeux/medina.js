@@ -115,6 +115,8 @@
     }
     if (!seul) s.ref = Math.round(A.simule('medina', graine, r, 400).score * 0.85 / 50) * 50;
     s.hud = () => [['Score', s.score], s.servis < T.quota ? ['Goal', s.servis + '/' + T.quota] : ['Doors', s.servis + '/' + T.commandes.length], ['Bread', s.pains]];
+    // Reprendre après une défaite : un plateau garni ; en fin de tournée, on revient sur les dernières portes manquées.
+    s.ranime = () => { s.fin = null; s.pains = Math.max(s.pains, 8); s.abri = 2.5; s.sonne = 0; s.vol = []; if (s.s < T.arrivee) return; s.s = Math.max(T.depart, T.arrivee - 260); s.d = s.z = s.vz = 0; for (const c of T.commandes) if (c.s > s.s + 12 && c.prise !== 2) c.passe = c.prise = c.triste = 0; for (const o of T.objets) { o.s = o.s0; o.d = o.d0; o.touche = o.pousse = o.frole = 0; if (o.g === 'chat') { o.parti = 0; o.vd = -Math.sign(o.d0) * 3; } } for (const q of T.rampes) if (q.s > s.s) q.pris = 0; s.i0 = 0; };
     s.avance = () => borne((s.s - T.depart) / T.L, 0, 1);
     return s;
   }
