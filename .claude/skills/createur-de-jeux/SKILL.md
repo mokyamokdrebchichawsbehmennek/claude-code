@@ -42,6 +42,7 @@ Point de départ : `games/atelier-de-jeux/`. Lire son `README.md`, puis `moteur.
 
 **Image**
 - Une direction artistique écrite, une lumière, une palette. Ce qui bouge est dessiné par le code.
+- Une trace derrière un objet rapide est un ruban (`V.rubans.suit`), pas une suite de particules : à grande vitesse, elles forment un chapelet de boules.
 - Vérifier chaque image dans le jeu, à côté des autres. Pièges déjà vus : damier de transparence dessiné dans l'image, silhouettes à contre-jour, têtes ou membres en double sur les images générées.
 - Respecter « mouvements réduits » : pas de secousse, pas de roulis, pas de caméra qui tourne.
 - Noter chaque image, police ou son repris dans un fichier de crédits, avec sa licence.
@@ -53,6 +54,8 @@ Point de départ : `games/atelier-de-jeux/`. Lire son `README.md`, puis `moteur.
 
 **Portails (CrazyGames…)**
 - Langue anglaise, premier geste appris en jouant, moins de 20 Mo, aucun lien ni publicité extérieurs. `outils/portail.js` fabrique l'archive, `outils/couvertures.js` les images.
+- Publicités (règles de CrazyGames) : jamais pendant l'action ni sur un bouton de menu ; son coupé seulement quand la vidéo démarre ; le jeu repart toujours, vidéo ou non ; récompense seulement si la vidéo est finie ; « refuser » aussi visible que « accepter » ; pas d'offre à chaque défaite ; jamais deux propositions entre deux parties. `sim.ranime()` suffit à brancher un jeu, `outils/controle.js` vérifie le reste.
+- Un clic au plus avant de jouer, texte d'au moins 11 px, pas de bouton plein écran, pas de lien vers d'autres jeux, contenu adapté dès 12 ans.
 - Ne cocher une exigence que si elle est vraie : une partie complète par une autre personne et un essai sur un vrai téléphone ne se remplacent pas par un essai automatique.
 
 **Viralité**

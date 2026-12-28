@@ -84,5 +84,27 @@
    "nom: 'Vrille'": "nom: 'Roll'",
    "'Manette ou flèches pour piloter, vers le haut pour monter. Place le viseur sur le cercle jaune : c’est là que l’ennemi sera quand tes balles arriveront. Une vrille esquive balles et missiles. Clavier : Espace, E, A, Maj.'": "'Steer with the stick, WASD or arrow keys; up climbs. Aim at the yellow ring: that is where the enemy will be when your bullets land. Keys: Space fires, E missile, Q roll, Shift turbo, P pause.'"
   }
- }
+ },
+ "video": [
+  [
+   "ciel-85-2-1-1-1-0-0",
+   10.6,
+   4.6
+  ],
+  [
+   "ciel-22-1-0-1-1-0-0",
+   18.4,
+   4.4
+  ],
+  [
+   "ciel-64-0-0-0-1-0-2",
+   24.6,
+   4.2
+  ],
+  [
+   "ciel-22-2-0-1-1-0-1",
+   56.1,
+   4.3
+  ]
+ ]
 }

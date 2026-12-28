@@ -122,6 +122,34 @@
     };
   }
 
+  // Traînées continues : un ruban souple qui suit l'objet, s'élargit et s'efface. Pour les bouts d'aile, la fumée et les missiles.
+  function rubans(scene, cam, u) {
+    const M = 48, N = 26, P = new Float32Array(M * N * 4), pos = new Float32Array(M * N * 6), col = new Float32Array(M * N * 8), bord = new Float32Array(M * N * 2), I = [], actifs = new Map(), libres = Array.from({ length: M }, (_, i) => i), c = new T.Color();
+    for (let i = 0; i < bord.length; i++) bord[i] = i % 2 ? 1 : -1; for (let s = 0; s < M; s++) for (let i = 0; i < N - 1; i++) { const a = (s * N + i) * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('teinte', new T.BufferAttribute(col, 4)); g.setAttribute('bord', new T.BufferAttribute(bord, 1)); g.setIndex(I);
+    const m = new T.Mesh(g, new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { lin: u.lin, jour: u.jour }, vertexShader: 'attribute vec4 teinte;attribute float bord;varying vec4 c;varying float b;void main(){c=teinte;b=bord;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec4 c;varying float b;uniform float lin,jour;void main(){float a=c.a*(1.-b*b);vec3 k=c.rgb;if(lin>.5)k=pow(k,vec3(2.2))*1.1*jour;gl_FragColor=vec4(k,a);}' })); m.frustumCulled = false; m.renderOrder = 4; scene.add(m);
+    return {
+      // À appeler à chaque image tant que l'objet laisse une trace ; la fin s'efface seule.
+      suit(cle, x, y, z, o) {
+        let r = actifs.get(cle); if (!r) { if (!libres.length) return; r = { s: libres.pop(), n: 0, t: 0 }; actifs.set(cle, r); } r.o = o; r.vu = true; const q = r.s * N * 4;
+        if (!r.n || r.t >= (o.pas || 0.05)) { P.copyWithin(q + 4, q, q + (N - 1) * 4); if (!r.n) { P[q + 4] = x; P[q + 5] = y; P[q + 6] = z; P[q + 7] = 0; r.n = 2; } else r.n = Math.min(N, r.n + 1); r.t = 0; }
+        P[q] = x; P[q + 1] = y; P[q + 2] = z; P[q + 3] = 0;
+      },
+      maj(dt) {
+        const C = cam.position;
+        for (const [cle, r] of actifs) {
+          const o = r.o, q = r.s * N * 4, v = r.s * N * 6, w = r.s * N * 8; r.t += dt; for (let i = r.vu ? 1 : 0; i < r.n; i++) P[q + i * 4 + 3] += dt; while (r.n && P[q + (r.n - 1) * 4 + 3] > o.vie) r.n--; r.vu = false; c.set(o.couleur);
+          for (let i = 0; i < N; i++) {
+            const d = Math.max(0, r.n - 1), k = Math.min(i, d), a = q + k * 4, av = q + Math.max(0, k - 1) * 4, ap = q + Math.min(d, k + 1) * 4, tx = P[av] - P[ap], ty = P[av + 1] - P[ap + 1], tz = P[av + 2] - P[ap + 2], ex = C.x - P[a], ey = C.y - P[a + 1], ez = C.z - P[a + 2]; let nx = ty * ez - tz * ey, ny = tz * ex - tx * ez, nz = tx * ey - ty * ex; const l = Math.hypot(nx, ny, nz) || 1, f = Math.min(1, P[a + 3] / o.vie), e = i < r.n ? (o.de + (o.a - o.de) * f) / 2 / l : 0; nx *= e; ny *= e; nz *= e;
+            pos[v + i * 6] = P[a] - nx; pos[v + i * 6 + 1] = P[a + 1] - ny; pos[v + i * 6 + 2] = P[a + 2] - nz; pos[v + i * 6 + 3] = P[a] + nx; pos[v + i * 6 + 4] = P[a + 1] + ny; pos[v + i * 6 + 5] = P[a + 2] + nz; const al = i < r.n ? o.force * (1 - f) * (1 - f * 0.4) : 0; for (let b = 0; b < 8; b += 4) { const y = w + i * 8 + b; col[y] = c.r; col[y + 1] = c.g; col[y + 2] = c.b; col[y + 3] = al; }
+          }
+          if (r.n < 2) { col.fill(0, w, w + N * 8); actifs.delete(cle); libres.push(r.s); }
+        }
+        g.attributes.position.needsUpdate = g.attributes.teinte.needsUpdate = true;
+      },
+    };
+  }
+
   // Une « vue » par partie : scène, ciel dégradé, soleil, brume, particules.
   let rendu = null, qualite = 1, ombres = true;
   A.rendu = () => rendu;
@@ -146,7 +174,7 @@
       dessine(cx, cy, cz) { ciel.position.copy(cam.position); soleil.target.position.set(cx, cy, cz); soleil.position.set(cx, cy, cz).addScaledVector(dir, E * 3); rendu.render(scene, cam); },
       ombres(v) { soleil.castShadow = v; },
       jette() { scene.traverse((x) => { if (x.geometry) x.geometry.dispose(); if (x.material) for (const m of [].concat(x.material)) { if (m.map) m.map.dispose(); m.dispose(); } if (x.isInstancedMesh) x.dispose(); }); if (soleil.shadow.map) soleil.shadow.map.dispose(); } };
-    return V;
+    V.rubans = rubans(scene, cam, V.fumee.m.uniforms); return V;
   };
   // Qualité adaptative : si le téléphone peine, moins de pixels d'abord, puis plus d'ombres. Elle ne remonte pas, pour éviter le va-et-vient.
   let cumul = 0, nb = 0;
