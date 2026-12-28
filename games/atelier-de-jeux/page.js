@@ -4,7 +4,7 @@
   const scene = $('scene'), plan = $('plan'), g = plan.getContext('2d'), html5 = { memo: A.garde.lit('reglages', {}) };
   let id = A.garde.lit('jeu', 'rallye'), graine = 7, sim = null, V = null, mode = 'menu', reste = 0, avant = 0, defi = 0, bavard = 0; if (!A.jeux[id]) id = 'rallye';
   const reg = {}; for (const k of A.ordre) { const d = A.defauts(A.jeux[k]), m = html5.memo[k] || {}; for (const x of A.jeux[k].reglages) if (Number.isInteger(m[x.id]) && m[x.id] >= 0 && m[x.id] < x.choix.length) d[x.id] = m[x.id]; reg[k] = d; }
-  const etoiles = A.garde.lit('etoiles', {}), P = A.portail || {}; if (A.portail) document.body.classList.add('portail');
+  const etoiles = A.garde.lit('etoiles', {}), P = A.portail || {}; if (A.portail) document.body.classList.add('portail'); if (P.couleur) document.documentElement.style.setProperty('--r', P.couleur);
   const suivante = () => { const l = A.variantes[id], i = l.findIndex(([, c]) => c === A.code(id, graine, reg[id])); return i >= 0 ? l[i + 1] : null; };
   const ent = { x: 0, y: 0, b: {} }, touches = new Set(), doigts = {}, def = () => A.jeux[id];
   A.son.actif = A.garde.lit('son', true);
@@ -28,7 +28,7 @@
     const c0 = A.code(id, graine, reg[id]); if (f.etoiles > (etoiles[c0] || 0)) { etoiles[c0] = f.etoiles; A.garde.ecrit('etoiles', etoiles); } const sv = f.gagne && !defi && suivante(); $('suivant').hidden = !sv; if (sv) $('suivant').textContent = 'Suivant : ' + sv[0]; $('rejouer').classList.toggle('go', !sv); if (f.etoiles === 3 && P.joie) P.joie();
     $('ftitre').textContent = f.titre; $('fscore').textContent = f.texte; $('fet').innerHTML = [1, 2, 3].map((i) => `<svg viewBox="0 0 24 24" class="${i <= f.etoiles ? 'o' : ''}"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg>`).join(''); $('fet').setAttribute('aria-label', f.etoiles + ' étoiles sur 3');
     $('frecord').textContent = av == null ? 'Première partie sur ce tirage.' : mieux ? 'Ton record est battu.' : 'Ton record tient toujours.'; $('flignes').replaceChildren(...f.lignes.flatMap(([a, b]) => [el('dt', { textContent: a }), el('dd', { textContent: b })])); $('finfo').textContent = '';
-    f.gagne ? [523, 659, 784].forEach((n, i) => setTimeout(() => A.son.note(n, n, 0.3, 0.14), i * 130)) : A.son.note(300, 140, 0.7, 0.14); montre('fin'); $(sv ? 'suivant' : 'rejouer').focus({ preventScroll: true });
+    f.gagne ? [523, 659, 784].forEach((n, i) => setTimeout(() => A.son.note(n, n, 0.3, 0.14), i * 130)) : A.son.note(300, 140, 0.7, 0.14); montre('fin'); setTimeout(() => mode === 'fin' && $(sv ? 'suivant' : 'rejouer').focus({ preventScroll: true }), 800); // le joueur appuie peut-être encore sur Espace
   }
   async function copie(txt, ou) { try { await navigator.clipboard.writeText(txt); ou.textContent = 'Copié : ' + txt; } catch (e) { ou.textContent = 'À copier : ' + txt; } }
 
@@ -55,7 +55,7 @@
   let ordres = [];
   function commandes() {
     const d = def(), bs = d.boutons(reg[id]), C = $('cmd'); C.replaceChildren(); ordres = [];
-    const bouton = (b) => { const e = tenu(el('button', { type: 'button', className: 'k' + (b.gros ? ' gros' : ''), textContent: b.nom }), b.id, b.ordre); if (b.ordre) ordres.push([b.id, e]); return e; };
+    const bouton = (b) => { const e = tenu(el('button', { type: 'button', className: 'k' + (b.gros ? ' gros' : ''), textContent: b.nom }, ...(b.cle ? [el('small', { textContent: b.cle })] : [])), b.id, b.ordre); if (b.ordre) ordres.push([b.id, e]); return e; };
     if (d.manette === 'x') C.append(el('div', { className: 'zone dir' }, ...[['<', 'gauche', 'Tourner à gauche', 'M15 4l-8 8 8 8'], ['>', 'droite', 'Tourner à droite', 'M9 4l8 8-8 8']].map(([, k, n, p]) => { const b = tenu(el('button', { type: 'button', className: 'k', ariaLabel: n }), k); b.innerHTML = `<svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>`; return b; })));
     if (d.manette === 'xy') { const m = el('div', { id: 'man' }, el('i')); let c = null; const bouge = (e) => { const q = m.getBoundingClientRect(), R = q.width / 2; let x = (e.clientX - q.left - R) / (R * 0.75), y = -(e.clientY - q.top - R) / (R * 0.75); const n = Math.hypot(x, y); if (n > 1) { x /= n; y /= n; } doigts.mx = x; doigts.my = y; m.firstChild.style.transform = `translate(${x * R * 0.55}px,${-y * R * 0.55}px)`; }; m.onpointerdown = (e) => { e.preventDefault(); c = e.pointerId; try { m.setPointerCapture(c); } catch (x) { /* pointeur simulé */ } bouge(e); }; m.onpointermove = (e) => e.pointerId === c && bouge(e); m.onpointerup = m.onpointercancel = () => { c = null; delete doigts.mx; delete doigts.my; m.firstChild.style.transform = ''; }; C.append(m); }
     C.append(el('div', { className: d.manette ? 'zone act' : 'zone ordres' }, ...bs.map(bouton)));

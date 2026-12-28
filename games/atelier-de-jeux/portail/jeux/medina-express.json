@@ -2,6 +2,7 @@
  "dossier": "medina-express",
  "titre": "Medina Express",
  "jeu": "medina",
+ "couleur": "#c2480f",
  "scripts": ["jeux/medina.js", "jeux/medina-vue.js"],
  "phrase": "Hot bread, narrow streets, one shout: Balak!",
  "description": "Race a moped full of hot bread through the winding streets of a Moroccan medina. Throw each loaf just before its door, shout Balak! to clear the crowd, dodge carts, donkeys and cats, refill at the ovens and jump off ramps for double points. Nine routes in three towns, from quiet mornings to lantern-lit nights.",

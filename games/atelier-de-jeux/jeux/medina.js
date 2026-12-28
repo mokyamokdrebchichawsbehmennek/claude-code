@@ -18,7 +18,7 @@
     }
     const kl = new Float32Array(n), x = new Float32Array(n), z = new Float32Array(n), cap = new Float32Array(n), y = new Float32Array(n), w = new Float32Array(n);
     for (let a = 0; a < n; a++) { let s = 0; for (let q = -3; q <= 3; q++) s += k[borne(a + q, 0, n - 1)]; kl[a] = s / 7; }
-    h = 0; for (let a = 0; a < n; a++) { cap[a] = h; if (a) { x[a] = x[a - 1] + Math.sin(h) * DS; z[a] = z[a - 1] + Math.cos(h) * DS; } h += kl[a] * DS; y[a] = Math.min(1, a / 15) * (B(a / 34, 2) * 4.2 + B(a / 12, 8) * 0.5); w[a] = 3.55 + B(a / 9, 4) * 0.55; }
+    h = 0; for (let a = 0; a < n; a++) { cap[a] = h; if (a) { x[a] = x[a - 1] + Math.sin(h) * DS; z[a] = z[a - 1] + Math.cos(h) * DS; } h += kl[a] * DS; y[a] = Math.min(1, a / 15) * (B(a / 34, 2) * [4.2, 7.5, 3][r.ville] + B(a / 12, 8) * 0.5); w[a] = 3.55 + B(a / 9, 4) * 0.55; }
     const T = { n, L, k: kl, x, z, cap, y, w, depart: 16, arrivee: 16 + L, commandes: [], objets: [], rampes: [], fours: [], graine };
     // Les fours : une petite place où l'on refait le plein de pain.
     const nf = Math.round(L / 145), pas = L / nf; for (let f = 1; f < nf; f++) { const s = 16 + f * pas + R.entre(-12, 12), c = R() < 0.5 ? -1 : 1; T.fours.push({ s, c, pris: false }); for (let a = 0; a < n; a++) w[a] += 1.7 * Math.exp(-(((a * DS - s) / 9) ** 2)); }
@@ -114,7 +114,7 @@
         lignes: [['Doors served', s.servis + ' of ' + T.commandes.length + ' (goal ' + T.quota + ')'], ['Perfect throws', s.parfaits], ['Best streak', s.record], ['Mid-air deliveries', s.airs], ['3 stars at', s.ref || s.score]] };
     }
     if (!seul) s.ref = Math.round(A.simule('medina', graine, r, 400).score * 0.85 / 50) * 50;
-    s.hud = () => [['Score', s.score], ['Doors', s.servis + '/' + T.quota], ['Bread', s.pains]];
+    s.hud = () => [['Score', s.score], s.servis < T.quota ? ['Goal', s.servis + '/' + T.quota] : ['Doors', s.servis + '/' + T.commandes.length], ['Bread', s.pains]];
     s.avance = () => borne((s.s - T.depart) / T.L, 0, 1);
     return s;
   }
@@ -140,8 +140,8 @@
   }
   A.medina = { lieu, larg, GENRES, PLEIN };
   A.jeu({ id: 'medina', nom: 'Medina Express', phrase: 'Hot bread, narrow streets, one shout: Balak!', pas: 1 / 90, manette: 'x',
-    reglages: [{ id: 'ville', nom: 'Town', choix: ['Red', 'Blue', 'White'] }, { id: 'heure', nom: 'Time', choix: ['Morning', 'Sunset', 'Night'] }, { id: 'longueur', nom: 'Route', choix: ['Short', 'Medium', 'Long'] }, { id: 'foule', nom: 'Streets', choix: ['Calm', 'Busy', 'Packed'] }, { id: 'niveau', nom: 'Difficulty', choix: ['Easy', 'Normal', 'Hard'] }],
-    boutons: () => [{ id: 'balak', nom: 'Balak!', touche: ['ArrowUp', 'w', 'b', 'Shift'] }, { id: 'lance', nom: 'Throw', gros: true, touche: [' ', 'Enter', 'ArrowDown', 's'] }],
+    reglages: [{ id: 'ville', nom: 'Town', choix: ['Red', 'Blue', 'White'] }, { id: 'heure', nom: 'Time', choix: ['Morning', 'Sunset', 'Night'] }, { id: 'longueur', nom: 'Distance', choix: ['Short', 'Medium', 'Long'] }, { id: 'foule', nom: 'Streets', choix: ['Calm', 'Busy', 'Packed'] }, { id: 'niveau', nom: 'Difficulty', choix: ['Easy', 'Normal', 'Hard'] }],
+    boutons: () => [{ id: 'balak', nom: 'Balak!', cle: 'W', touche: ['ArrowUp', 'w', 'b', 'Shift'] }, { id: 'lance', nom: 'Throw', cle: 'Space', gros: true, touche: [' ', 'Enter', 'ArrowDown', 's'] }],
     aide: 'Steer with the arrows, A and D or the buttons. Throw (Space) when the closing ring meets the door ring. Shout Balak! (W or Up) and people step aside; stalls, carts and donkeys do not. Ride past an oven to refill. P pauses.',
     cree, ia, vue: (s, c) => A.vueMedina(s, c) });
 })(typeof window !== 'undefined' ? window.Atelier : globalThis.Atelier);

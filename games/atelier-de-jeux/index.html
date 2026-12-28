@@ -52,6 +52,7 @@ label{font-weight:600;font-size:14px;color:var(--g);display:block;margin-bottom:
 #cmd>*{pointer-events:auto}
 .zone{display:flex;gap:10px}
 .k{min-width:74px;height:74px;border-radius:14px;background:rgba(255,255,255,.82);border:2px solid var(--n);font:800 18px/1 var(--t);touch-action:none;padding:0 10px}
+.k small{display:block;font:600 12px/1.2 Saira,sans-serif;opacity:.75;margin-top:3px}@media(pointer:coarse){.k small{display:none}}
 .k.on{background:var(--n);color:#fff}
 .k.gros{background:var(--r);color:#fff;border-color:#fff}.k.gros.on{background:#8e130c}
 .dir .k{width:84px;height:84px}
@@ -77,7 +78,7 @@ dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:6px 16px}dt{color:va
 .opts .fait::after{content:" " attr(data-et)}
 body.portail .atelier{display:none!important}
 .src{padding-top:24px;font-size:15px}.src a{color:var(--r)}
-@media(max-width:820px){#accueil{inset:36vh 0 0;width:auto;padding:18px 16px calc(var(--bs) + 18px);gap:14px}body.menu #vue{left:0;bottom:64vh}#accueil h1{font-size:34px}.idee{grid-template-columns:minmax(0,1fr)}.k{min-width:66px;height:66px;font-size:17px}.act{max-width:168px}}
+@media(max-width:820px){#accueil{inset:36vh 0 0;width:auto;padding:18px 16px calc(var(--bs) + 18px);gap:14px}body.menu #vue{left:0;bottom:64vh}#accueil h1{font-size:34px}.idee{grid-template-columns:minmax(0,1fr)}.k{min-width:66px;height:66px;font-size:17px}.act{max-width:168px}#hud{gap:6px;padding:0 8px}#hud button{padding:0 9px;font-size:14px}#vals{gap:4px}#vals div{padding:4px 7px 5px;font-size:21px}#vals span{font-size:12px}}
 @media(max-height:480px) and (min-width:600px){#accueil{inset:0 auto 0 0;width:52vw}body.menu #vue{left:52vw;bottom:0}.k{height:58px;min-width:58px}.dir .k{width:70px;height:62px}#man{width:112px;height:112px}.act{max-width:none}}
 </style>
 </head>
