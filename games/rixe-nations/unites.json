@@ -4057,7 +4057,7 @@
     "mil-mine": {
       "faction": "militaires",
       "nom": "Mine",
-      "img": "img/bibliotheque/planche-technique/mine.webp",
+      "img": "img/bibliotheque/retouches/mil-mine.webp",
       "pv": 500,
       "h": 82,
       "r": 36,
@@ -4155,7 +4155,7 @@
     "rep-pompe": {
       "faction": "reptiliens",
       "nom": "Puits sacré",
-      "img": "img/bibliotheque/planche-technique/puits-sacre.webp",
+      "img": "img/bibliotheque/retouches/rep-pompe.webp",
       "pv": 420,
       "h": 88,
       "r": 34,
@@ -4197,7 +4197,7 @@
     "roy-portail": {
       "faction": "royaume",
       "nom": "Portail runique",
-      "img": "img/bibliotheque/batiments/portail-runique.webp",
+      "img": "img/bibliotheque/retouches/roy-portail.webp",
       "pv": 900,
       "h": 90,
       "r": 36,
@@ -4223,7 +4223,7 @@
     "mil-comptoir": {
       "faction": "militaires",
       "nom": "Comptoir commercial",
-      "img": "img/bibliotheque/planche-technique/comptoir-commercial.webp",
+      "img": "img/bibliotheque/retouches/mil-comptoir.webp",
       "pv": 500,
       "h": 80,
       "r": 34,
@@ -4979,7 +4979,7 @@
     "mil-refuge": {
       "faction": "militaires",
       "nom": "Abri anti-bombes",
-      "img": "img/bibliotheque/planche-technique/bunker-endommage.webp",
+      "img": "img/bibliotheque/retouches/mil-refuge.webp",
       "pv": 900,
       "h": 80,
       "r": 34,
@@ -4993,7 +4993,7 @@
     "rep-refuge": {
       "faction": "reptiliens",
       "nom": "Terrier de la couvée",
-      "img": "img/bibliotheque/planche-technique/entrepot-reptilien.webp",
+      "img": "img/bibliotheque/retouches/rep-refuge.webp",
       "pv": 900,
       "h": 80,
       "r": 34,
@@ -5007,7 +5007,7 @@
     "roy-refuge": {
       "faction": "royaume",
       "nom": "Donjon-refuge",
-      "img": "img/bibliotheque/batiments/qg-humain.webp",
+      "img": "img/bibliotheque/retouches/roy-refuge.webp",
       "pv": 900,
       "h": 80,
       "r": 34,
@@ -5049,7 +5049,7 @@
     "syn-refuge": {
       "faction": "syndicat",
       "nom": "Caisson-refuge",
-      "img": "img/bibliotheque/planche-technique/maison-royale-b.webp",
+      "img": "img/bibliotheque/retouches/syn-refuge.webp",
       "pv": 900,
       "h": 80,
       "r": 34,
@@ -5063,7 +5063,7 @@
     "pas-refuge": {
       "faction": "passepartout",
       "nom": "Ruines-refuge",
-      "img": "img/bibliotheque/ordre-de-la-rouille/architecte-de-ruines.webp",
+      "img": "img/bibliotheque/retouches/pas-refuge.webp",
       "pv": 900,
       "h": 80,
       "r": 34,
