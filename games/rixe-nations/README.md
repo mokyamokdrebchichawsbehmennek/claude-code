@@ -17,6 +17,13 @@ Jeu de stratégie en temps réel jouable dans le navigateur (téléphone et ordi
 
 ## Derniers changements
 
+### Images redessinées
+
+- 25 bâtiments, 5 figurines, 3 gisements, 3 rochers, 5 tas de ressources, 5 icônes, 24 habitants et animaux : `outils/images/LISEZMOI.md`.
+- Restes de damier gris et blanc effacés sur 45 figurines, choisis à l'œil (`outils/images/nettoie.py`).
+- Le sol rocheux ne vire plus au violet : une texture dont la couleur est trop éloignée de la teinte voulue garde seulement son grain (`solTile`).
+- Les combats donnent les mêmes résultats qu'avant : les figurines gardent la taille de leur image.
+
 ### Coups reçus redessinés
 
 - Les impacts (lame, griffes, choc, balle) sont dessinés au trait par `drawImpact`, sans image : l'ancienne image du coup d'épée contenait un

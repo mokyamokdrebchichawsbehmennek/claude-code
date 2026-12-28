@@ -19,7 +19,7 @@ titan robots/gardien-lourd
 archer aquatiques/archer-poisson
 saurien reptiliens/guerrier-saurien
 commandant humains/commandant-stratege
-ville batiments/qg-contemporain
+ville retouches/mil-qg
 crabe aquatiques/gardien-crabe
 requin syndicat-des-profondeurs/requin-scie-cyber
 flammes ordre-de-la-rouille/lance-flammes-de-recup
