@@ -5091,30 +5091,30 @@
       "ressource": "pierre",
       "r": 44,
       "stock": 2000,
-      "sprites": ["img/bibliotheque/planche-technique/rochers.webp"],
+      "sprites": ["img/gisements/pierre.webp"],
       "n": 3,
       "resume": "Bâtir une carrière à côté pour extraire la pierre.",
-      "hauteur": 34
+      "hauteur": 36
     },
     "metal": {
       "nom": "Filon de métal",
       "ressource": "metal",
       "r": 40,
       "stock": 1800,
-      "sprites": ["img/bibliotheque/planche-technique/filon-de-metal.webp"],
+      "sprites": ["img/gisements/metal.webp"],
       "n": 2,
       "resume": "Bâtir une mine à côté pour extraire le métal.",
-      "hauteur": 34
+      "hauteur": 38
     },
     "eau": {
       "nom": "Source",
       "ressource": "eau",
       "r": 34,
       "stock": null,
-      "sprites": ["img/bibliotheque/planche-technique/source.webp"],
+      "sprites": ["img/gisements/eau.webp"],
       "n": 1,
       "resume": "Bâtir une station de pompage à côté. Une source ne tarit pas.",
-      "hauteur": 30
+      "hauteur": 42
     }
   },
   "ECONOMIE": {
