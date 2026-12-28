@@ -1,11 +1,11 @@
 {
   "_lisezmoi": "Données de Rixe Nations (Militaires contre Reptiliens). Format décrit dans docs/design/UNITES-MILITAIRES-REPTILIENS.md et docs/design/ECONOMIE-SECOURS-TERRITOIRES.md.",
   "RESSOURCES": {
-    "vivres": {"nom": "Vivres", "court": "V", "couleur": "#9bd770", "icone": "vivres", "depot": "img/depots/vivres.svg"},
-    "bois": {"nom": "Bois", "court": "B", "couleur": "#d8a866", "icone": "bois", "depot": "img/depots/bois.svg"},
-    "pierre": {"nom": "Pierre", "court": "P", "couleur": "#c8c2b4", "icone": "pierre", "depot": "img/depots/pierre.svg"},
-    "metal": {"nom": "Métal", "court": "Mé", "couleur": "#9fb7c9", "icone": "metal", "depot": "img/depots/metal.svg"},
-    "eau": {"nom": "Eau", "court": "E", "couleur": "#5fb6e8", "icone": "eau", "depot": "img/depots/eau.svg"}
+    "vivres": {"nom": "Vivres", "court": "V", "couleur": "#9bd770", "icone": "vivres", "depot": "img/depots/vivres.webp"},
+    "bois": {"nom": "Bois", "court": "B", "couleur": "#d8a866", "icone": "bois", "depot": "img/depots/bois.webp"},
+    "pierre": {"nom": "Pierre", "court": "P", "couleur": "#c8c2b4", "icone": "pierre", "depot": "img/depots/pierre.webp"},
+    "metal": {"nom": "Métal", "court": "Mé", "couleur": "#9fb7c9", "icone": "metal", "depot": "img/depots/metal.webp"},
+    "eau": {"nom": "Eau", "court": "E", "couleur": "#5fb6e8", "icone": "eau", "depot": "img/depots/eau.webp"}
   },
   "DEGATS_CONTRE": {
     "balle": {"leger": 1, "moyen": 0.85, "lourd": 0.5, "vehicule": 0.4, "ecailles": 0.65, "batiment": 0.25},
