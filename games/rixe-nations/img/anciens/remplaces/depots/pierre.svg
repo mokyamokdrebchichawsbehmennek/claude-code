@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 80" width="100" height="80">
+<ellipse cx="50" cy="72" rx="42" ry="8" fill="#000" fill-opacity="0.25"/>
+<path d="M14 52 h24 l4 -4 h-24 z" fill="#d8d3c6" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M14 52 h24 v16 h-24 z" fill="#bab4a4" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M38 52 l4 -4 v16 l-4 4 z" fill="#8f897b" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40 52 h24 l4 -4 h-24 z" fill="#d8d3c6" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40 52 h24 v16 h-24 z" fill="#bab4a4" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M64 52 l4 -4 v16 l-4 4 z" fill="#8f897b" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66 52 h22 l4 -4 h-22 z" fill="#d8d3c6" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M66 52 h22 v16 h-22 z" fill="#bab4a4" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M88 52 l4 -4 v16 l-4 4 z" fill="#8f897b" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M26 34 h24 l4 -4 h-24 z" fill="#d8d3c6" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M26 34 h24 v16 h-24 z" fill="#bab4a4" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M50 34 l4 -4 v16 l-4 4 z" fill="#8f897b" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 34 h24 l4 -4 h-24 z" fill="#d8d3c6" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M52 34 h24 v16 h-24 z" fill="#bab4a4" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M76 34 l4 -4 v16 l-4 4 z" fill="#8f897b" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40 16 h22 l4 -4 h-22 z" fill="#d8d3c6" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M40 16 h22 v16 h-22 z" fill="#bab4a4" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M62 16 l4 -4 v16 l-4 4 z" fill="#8f897b" stroke="#1b1410" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
