@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Usine à jeux</title>
+<meta name="claude:search" content="Tableau de bord d'une fabrique automatique de petits jeux web. On y voit chaque jeu, son étape, son lien d'essai et ce qu'il reste à faire ; on y donne son avis et on y note les statistiques de CrazyGames. Suivi de production, liste de jeux, journal des nuits.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Saira:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141517);--ink:light-dark(#17181a,#f1f1ef);--mute:light-dark(#5a5e63,#a9adb2);--line:light-dark(#17181a,#4a4d52);--soft:light-dark(#efefed,#212327);--r:#d9241a;--rt:light-dark(#c31d14,#ff6f64);--t:"Saira Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:var(--t);font-weight:800;line-height:1.05;margin:0;text-wrap:balance}p{margin:0}
+.b{padding:clamp(24px,4vw,48px) max(5vw,16px)}.b>*{max-width:1160px;margin-inline:auto}
+header.b{background:var(--r);color:#fff}h1{font-size:clamp(40px,7vw,64px)}header p{margin-top:8px;max-width:60ch}
+.ch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:26px;border-top:3px solid #fff}
+.ch div{padding:10px 8px 0 0;font-size:14px;position:relative}.ch div::before{content:"";position:absolute;top:-9px;left:0;width:15px;height:15px;border-radius:50%;background:#fff}.ch .n{display:block;font-size:36px}
+h2{font-size:32px;margin-bottom:16px}
+.j{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:12px 32px;padding:22px 0;border-top:2px solid var(--line)}
+.j h3{font-size:30px}.et{display:inline-block;background:var(--ink);color:var(--bg);border-radius:5px;padding:2px 9px;font-weight:600;font-size:14px;margin:8px 0}.et.moi{background:var(--r);color:#fff}
+.m{color:var(--mute);font-size:15px}a{color:var(--rt)}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:8px;min-height:44px;padding:6px 12px;width:100%}
+button{font-weight:600;cursor:pointer;width:auto}button.go{background:var(--r);border-color:var(--r);color:#fff}:focus-visible{outline:3px solid #1f6fd0;outline-offset:2px}
+.f{display:grid;gap:10px;margin-top:14px}.f label{display:flex;gap:10px;align-items:center;min-height:44px}.f input[type=checkbox]{width:24px;min-height:24px;height:24px;accent-color:var(--r);flex:none}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.g label{display:block;font-size:14px;color:var(--mute)}.r{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+details{margin-top:12px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.bar{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;font-size:14px;margin-top:6px}.bar i{display:block;height:20px;background:var(--r);border-radius:3px;min-width:3px}
+.idee{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}.idee .n{font-size:28px;color:var(--rt)}
+.soft{background:var(--soft)}.nuit{padding:14px 0;border-top:1px solid var(--line);white-space:pre-line}
+@media(max-width:700px){.j{grid-template-columns:minmax(0,1fr)}.g{grid-template-columns:repeat(2,minmax(0,1fr))}.ch{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px;border:0}.ch div{border-top:3px solid #fff}}
+</style>
+</head>
+<body>
+<header class="b"><div><h1>Usine à jeux</h1><p id="resume">Chargement…</p><div class="ch" id="chaine"></div></div></header>
+<main>
+<section class="b" id="smoi"><h2>À toi de jouer</h2><div id="moi"></div></section>
+<section class="b soft" id="slab"><h2>Dans l’usine et en ligne</h2><div id="lab"></div></section>
+<section class="b"><h2>Prochaines idées</h2><div id="idees"></div><form class="f" id="fidee"><label for="nidee" style="display:block">Ajouter une idée<input id="nidee" maxlength="200" placeholder="Un jeu où…"></label><div class="r"><button>Ajouter à la file</button><span class="m" id="iinfo" role="status"></span></div></form></section>
+<section class="b soft"><h2>Journal des nuits</h2><div id="nuits"></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),E=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c.filter(x=>x!=null));return e},ET={idee:'Idée',en_cours:'En fabrication',a_tester:'À essayer',a_soumettre:'À déposer',en_test:'En test sur le portail',publie:'Monétisé',abandonne:'Arrêté'};
+let db=null,jeux={},avis={},mesures=[],nuits=[],charge={};
+const jour=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},lien=u=>/^https:\/\//.test(u||'')?u:null,num=x=>{const v=parseFloat(String(x).replace(',','.'));return isFinite(v)&&v>=0?v:null};
+async function garde(ch,d,info,ok){info.textContent='Enregistrement…';try{await db.doc(ch).set(d);info.textContent=ok}catch(e){info.textContent='Pas enregistré. Réessaie dans un instant.'}}
+const ouverts={},fiches={};
+function fiche(id){
+  const j=jeux[id],a=avis[id]||{},moi=j.etat==='a_tester'||j.etat==='a_soumettre',l=lien(j.lien),info=E('span',{className:'m',role:'status'});
+  const g=E('div',{},E('h3',{textContent:j.titre||id}),E('span',{className:'et'+(moi?' moi':''),textContent:ET[j.etat]||j.etat}),E('p',{textContent:j.phrase||''}),l?E('p',{},E('a',{href:l,target:'_blank',rel:'noopener',textContent:'Jouer à la version de test'})):null);
+  const d=E('div',{},E('p',{textContent:j.prochaine||''}));
+  if(j.etat==='a_tester'){
+    const cs=[['fluide','C’est fluide sur mon téléphone'],['clair','J’ai compris quoi faire sans aide'],['autre','Quelqu’un d’autre a joué une partie entière']].map(([k,t])=>{const c=E('input',{type:'checkbox',id:id+'-'+k,checked:!!a[k]});return[k,c,E('label',{},c,t)]}),n=E('textarea',{id:id+'-note',rows:3,value:a.note||'',placeholder:'Ce qui t’a plu, gêné, ou manqué'});
+    const sv=dec=>garde('avis/'+id,{...Object.fromEntries(cs.map(([k,c])=>[k,c.checked])),note:n.value.trim(),decision:dec,le:jour()},info,dec==='valide'?'Validé. L’usine prépare le dépôt cette nuit.':dec==='arret'?'Noté : le jeu sera arrêté.':'Noté. L’usine s’en occupe cette nuit.');
+    d.append(E('div',{className:'f'},...cs.map(x=>x[2]),E('label',{style:'display:block',htmlFor:n.id},'Ton avis',n),E('div',{className:'r'},E('button',{className:'go',textContent:'Valider',onclick:()=>{if(!cs.every(x=>x[1].checked)){info.textContent='Pour valider, les trois cases doivent être vraies.';return}sv('valide')}}),E('button',{textContent:'À améliorer',onclick:()=>sv('ameliorer')}),E('button',{textContent:'Arrêter',onclick:()=>sv('arret')})),info));
+    if(a.decision)info.textContent='Dernier avis : '+({valide:'validé',ameliorer:'à améliorer',arret:'à arrêter'}[a.decision]||'')+' le '+(a.le||'');
+  }
+  if(j.etat==='a_soumettre'){d.append(E('div',{className:'f r'},E('button',{className:'go',textContent:'Je l’ai déposé sur CrazyGames',onclick:()=>garde('avis/'+id,{...a,decision:'depose',le:jour()},info,'Noté. Tu pourras suivre ses chiffres ici.')}),info));}
+  for(const[k,t]of[['description','Description à copier'],['commandes','Commandes à copier']])if(j[k]&&j.etat!=='idee'){const s=E('details',{open:!!ouverts[id+k]},E('summary',{textContent:t}),E('p',{textContent:j[k]}),E('button',{textContent:'Copier',onclick:e=>navigator.clipboard.writeText(j[k]).then(()=>{e.target.textContent='Copié'}).catch(()=>{e.target.textContent='Sélectionne le texte à la main'})}));s.ontoggle=()=>{ouverts[id+k]=s.open};d.append(s)}
+  if(j.etat==='en_test'||j.etat==='publie'||a.decision==='depose'){
+    const M=mesures.filter(m=>m.jeu===id).sort((x,y)=>x.le<y.le?-1:1),mx=Math.max(1,...M.map(m=>m.parties||0));
+    if(M.length){d.append(E('p',{className:'m',textContent:'Parties par relevé',style:'margin-top:14px'}),...M.slice(-8).map(m=>{const i=E('i');i.style.width=(m.parties||0)/mx*62+'%';return E('div',{className:'bar'},E('span',{textContent:m.le.slice(5).split('-').reverse().join('/')}),E('div',{className:'r'},i,E('span',{textContent:(m.parties||0).toLocaleString('fr-FR')})))}));const z=M[M.length-1];d.append(E('p',{style:'margin-top:8px',textContent:'Dernier relevé : '+[z.minutes!=null?z.minutes+' min par partie':'',z.retour!=null?z.retour+' % reviennent le lendemain':'',z.revenu!=null?z.revenu+' € gagnés':''].filter(Boolean).join(', ')}))}
+    const F=[['parties','Parties'],['minutes','Minutes par partie'],['retour','Retour le lendemain, %'],['revenu','Revenu total, €']].map(([k,t])=>[k,E('input',{id:id+'-m-'+k,inputMode:'decimal'}),t]);
+    const s=E('details',{open:!!ouverts[id+'m']},E('summary',{textContent:'Ajouter un relevé'}),E('div',{className:'g'},...F.map(([,i,t])=>E('label',{},t,i))),E('div',{className:'f r'},E('button',{textContent:'Enregistrer le relevé',onclick:()=>{const v=Object.fromEntries(F.map(([k,i])=>[k,num(i.value)]));if(v.parties==null){info.textContent='Indique au moins le nombre de parties.';return}garde('mesures/'+id+'_'+jour(),{jeu:id,le:jour(),...v},info,'Relevé enregistré.')}}),info));s.ontoggle=()=>{ouverts[id+'m']=s.open};d.append(s);
+  }
+  return E('article',{className:'j'},g,d);
+}
+function range(zone,ids,vide){
+  const z=$(zone);[...z.children].forEach(c=>{if(!ids.includes(c.dataset.id))c.remove()});if(!ids.length){z.replaceChildren(E('p',{className:'m',textContent:vide}));return}
+  ids.forEach((id,i)=>{const s=JSON.stringify([jeux[id],avis[id],mesures.filter(m=>m.jeu===id)]);let c=[...z.children].find(x=>x.dataset.id===id);if(!c||(c.dataset.s!==s&&!c.contains(document.activeElement))||(c.dataset.s!==s&&document.activeElement.tagName==='BUTTON')){const n=fiche(id);n.dataset.id=id;n.dataset.s=s;const ol=c&&c.querySelector('[role=status]')?.textContent;if(c)c.replaceWith(n);else z.append(n);if(ol){const q=n.querySelector('[role=status]');if(q)q.textContent=ol}c=n}if(z.children[i]!==c)z.insertBefore(c,z.children[i]||null)});
+}
+function dessine(){
+  if(!charge.jeux)return;const L=Object.keys(jeux),de=e=>L.filter(i=>jeux[i].etat===e),tri=(a,b)=>(jeux[a].rang||99)-(jeux[b].rang||99);
+  $('chaine').replaceChildren(...['idee','en_cours','a_tester','a_soumettre','en_test','publie'].map(e=>E('div',{},E('span',{className:'n',textContent:de(e).length}),ET[e])));
+  const moi=[...de('a_tester'),...de('a_soumettre')],lab=[...de('en_cours'),...de('en_test'),...de('publie'),...de('abandonne')];$('resume').textContent=moi.length?(moi.length>1?moi.length+' jeux t’attendent':'Un jeu t’attend')+'. Chaque nuit, l’usine lit tes avis, améliore les jeux et en commence de nouveaux.':'Rien ne t’attend. L’usine travaille cette nuit.';
+  range('moi',moi,'Aucun jeu à essayer pour le moment.');range('lab',lab,'Aucun autre jeu pour le moment.');
+  $('idees').replaceChildren(...de('idee').sort(tri).map((i,n)=>E('div',{className:'idee'},E('span',{className:'n',textContent:n+1}),E('div',{},E('strong',{textContent:jeux[i].titre}),E('p',{className:'m',textContent:jeux[i].phrase||''})))));
+  $('nuits').replaceChildren(...(nuits.length?nuits.sort((a,b)=>a.le<b.le?1:-1).slice(0,14).map(n=>E('div',{className:'nuit'},E('strong',{textContent:n.le.split('-').reverse().join('/')}),E('p',{textContent:n.texte}))):[E('p',{className:'m',textContent:'La première nuit n’a pas encore eu lieu.'})]));
+}
+$('fidee').onsubmit=async e=>{e.preventDefault();const t=$('nidee').value.trim();if(!t||!db)return;const id='idee-'+Date.now().toString(36);await garde('jeux/'+id,{titre:t.slice(0,60),phrase:t,etat:'idee',rang:0,de:'toi',maj:jour()},$('iinfo'),'Ajoutée en tête de file.');$('nidee').value=''};
+(async()=>{db=await(self.claude&&claude.use?claude.use('db'):null);if(!db){$('resume').textContent='Connecte-toi à Claude pour voir l’usine.';return}
+const t=setTimeout(()=>{if(!charge.jeux)$('resume').textContent='Les données tardent à arriver. Recharge la page si rien ne vient.'},10000),ec=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs);charge[c]=1;if(c==='jeux')clearTimeout(t);dessine()},()=>{if(c==='jeux')$('resume').textContent='Impossible de lire les données. Recharge la page.'});
+ec('jeux',d=>{jeux=Object.fromEntries(d.map(x=>[x.id,x.data()]))});ec('avis',d=>{avis=Object.fromEntries(d.map(x=>[x.id,x.data()]))});ec('mesures',d=>{mesures=d.map(x=>x.data())});ec('nuits',d=>{nuits=d.map(x=>x.data())})})();
+}
+</script>
+</body>
+</html>

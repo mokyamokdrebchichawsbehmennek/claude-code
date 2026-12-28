@@ -1,0 +1,88 @@
+{
+ "dossier": "ace-epochs",
+ "titre": "Ace Epochs",
+ "jeu": "ciel",
+ "scripts": [
+  "jeux/ciel.js"
+ ],
+ "phrase": "Dogfights in 1917, 1944 and the jet age. Clear the skies.",
+ "description": "Dogfight through three eras of aviation. Fly biplanes in 1917, fighters in 1944 and supersonic jets. Lead your wingmen, dodge missiles with a barrel roll and clear nine missions over islands, frozen fjords and red canyons.",
+ "commandes": "WASD or arrows: steer. Space: fire. E: missile. Q: roll. Shift: turbo. P: pause. Touch controls on mobile.",
+ "missions": [
+  [
+   "First Flight",
+   "ciel-8-1-0-0-1-0-0"
+  ],
+  [
+   "Canvas and Wire",
+   "ciel-6-0-0-0-1-0-2"
+  ],
+  [
+   "Golden Hour",
+   "ciel-21-2-1-0-1-0-0"
+  ],
+  [
+   "Frozen Fjords",
+   "ciel-14-1-0-1-1-0-1"
+  ],
+  [
+   "Red Canyon",
+   "ciel-9-2-0-1-1-1-2"
+  ],
+  [
+   "Island Battle",
+   "ciel-18-1-1-2-2-1-0"
+  ],
+  [
+   "Storm Front",
+   "ciel-11-2-2-1-1-1-1"
+  ],
+  [
+   "Lone Ace",
+   "ciel-27-0-1-0-0-1-0"
+  ],
+  [
+   "Last Stand",
+   "ciel-31-2-2-2-2-2-2"
+  ]
+ ],
+ "textes": {
+  "jeux/ciel.js": {
+   "'Matin'": "'Morning'",
+   "'Couchant'": "'Sunset'",
+   "'Orage'": "'Storm'",
+   "'Archipel'": "'Islands'",
+   "'Facile'": "'Easy'",
+   "'Normal'": "'Normal'",
+   "nom: 'As'": "nom: 'Ace'",
+   "'Ciel dégagé'": "'Skies clear!'",
+   "'Avion perdu'": "'Shot down'",
+   "' points'": "' points'",
+   "'Abattus'": "'Your kills'",
+   "' sur '": "' of '",
+   "'Précision'": "'Accuracy'",
+   "'État de l’avion'": "'Plane health'",
+   "'Ennemis', vivants": "'Enemies', vivants",
+   "['Avion', Math": "['Plane', Math",
+   "'Avion abattu'": "'Enemy down!'",
+   "' ennemis en vue'": "' enemies ahead'",
+   "'Vague ' + x + ' : ' + y + ' ennemis'": "'Wave ' + x + ': ' + y + ' enemies'",
+   "'Missile ! Fais une vrille'": "'Missile! Roll!'",
+   "'Fais demi-tour, le combat est derrière toi'": "'Turn back, the fight is behind you'",
+   "'Manette ou flèches : incline ton avion'": "'Stick or arrow keys: bank your plane'",
+   "'Amène le viseur blanc sur le cercle jaune, maintiens Feu'": "'Put the white sight on the yellow ring, hold Fire'",
+   "'Appuie sur Vrille pour esquiver les tirs'": "'Tap Roll to dodge bullets'",
+   "nom: 'Combat aérien', phrase: 'Trois époques, des vagues d’ennemis, tes ailiers.'": "nom: 'Ace Epochs', phrase: 'Dogfights in 1917, 1944 and the jet age. Clear the skies.'",
+   "nom: 'Époque'": "nom: 'Era'",
+   "nom: 'Ciel'": "nom: 'Sky'",
+   "nom: 'Ennemis'": "nom: 'Enemies'",
+   "nom: 'Ailiers'": "nom: 'Wingmen'",
+   "'Seul'": "'Solo'",
+   "nom: 'Niveau'": "nom: 'Difficulty'",
+   "nom: 'Lieu'": "nom: 'Place'",
+   "nom: 'Feu'": "nom: 'Fire'",
+   "nom: 'Vrille'": "nom: 'Roll'",
+   "'Manette ou flèches pour piloter, vers le haut pour monter. Place le viseur sur le cercle jaune : c’est là que l’ennemi sera quand tes balles arriveront. Une vrille esquive balles et missiles. Clavier : Espace, E, A, Maj.'": "'Steer with the stick, WASD or arrow keys; up climbs. Aim at the yellow ring: that is where the enemy will be when your bullets land. Keys: Space fires, E missile, Q roll, Shift turbo, P pause.'"
+  }
+ }
+}

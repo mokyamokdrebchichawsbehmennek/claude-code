@@ -15,7 +15,8 @@ python3 -m http.server 8799                 # puis ouvrir http://localhost:8799/
 node outils/essais.js                       # parties entières sans image, quatre à la fois
 node outils/equilibre.js 0                  # victoires de chaque armée, par époque (0, 1, 2)
 node outils/navigateur.js                   # clavier, doigt, pause, fin, codes (Playwright)
-node outils/portail.js sortie               # ace-epochs.zip pour CrazyGames ; s'arrête si un texte n'est pas traduit
+node outils/portail.js ace-epochs           # archive pour CrazyGames ; s'arrête si un texte n'est pas traduit
+node outils/controle.js ace-epochs          # contrôle qualité complet : ACCEPTÉ ou REFUSÉ
 node outils/couvertures.js <adresse> <sortie> paysage|portrait|carre
 ```
 
@@ -38,6 +39,11 @@ Polices Saira et Saira Condensed (OFL), dans `polices/`.
 Copier la forme de `jeux/ciel.js` : `Atelier.jeu({ id, nom, phrase, pas, manette, reglages, boutons, aide, cree, ia, vue })`. L'ajouter dans `index.html` et `outils/essais.js`.
 La méthode complète est dans `.claude/skills/createur-de-jeux/SKILL.md`.
 Changer l'ordre des réglages ou de leurs choix casse les codes déjà partagés : ajouter à la fin.
+
+## Styles et ville
+
+« Style », à l'accueil, redessine l'image : 3D cinéma, pixel art, croquis, aquarelle, bande dessinée, papier découpé, pâte à modeler, briques, rétro 8 bits, facettes. Le rallye a une ville : immeubles répétés, briques et rouille, reflets de la route, néons, faisceaux.
+La fabrication automatique des jeux est décrite dans `games/usine/CONSIGNES.md`.
 
 ## À savoir
 

@@ -49,6 +49,8 @@ Point de départ : `games/atelier-de-jeux/`. Lire son `README.md`, puis `moteur.
 - Demander un effet par son nom technique, jamais « plus beau » : bruit d'érosion (montagnes), matières physiques, vagues calculées, diffusion atmosphérique, nuages en volume, flou de mouvement et étalonnage. Tout est prêt dans `image.js` ; un jeu l'obtient par `A.scene(canvas, { ..., air: {...}, nuages: {...}, flou })`.
 - Après un changement d'image, vérifier que l'on distingue toujours la route, les cibles et les textes. Figer la partie avant la capture : sans joueur, la voiture sort de la route.
 
+- Ville, route mouillée, enseignes : voir `cite()` dans `jeux/rallye.js`, les matières `facade` et `mouille`, l'option `miroir: true` (sol plat à y = 0) et `air.allume`. Styles dessinés : `A.image.style`, de 0 à 9 ; un style peut devenir l'identité d'un jeu.
+
 **Portails (CrazyGames…)**
 - Langue anglaise, premier geste appris en jouant, moins de 20 Mo, aucun lien ni publicité extérieurs. `outils/portail.js` fabrique l'archive, `outils/couvertures.js` les images.
 - Ne cocher une exigence que si elle est vraie : une partie complète par une autre personne et un essai sur un vrai téléphone ne se remplacent pas par un essai automatique.

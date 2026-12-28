@@ -117,7 +117,7 @@
 
   function vue(s, canvas) {
     const { r, E, N } = s, K = r.terrain === 2 ? { brume: '#dfe0d2', haut: '#5b93c4', herbe: ['#8d9a52', '#a3a35d'] } : { brume: '#d6e4e6', haut: '#4f97d3', herbe: ['#6f9447', '#87a552'] };
-    const V = A.scene(canvas, { ...K, soleil: [0.45, 0.62, -0.6], loin: 900, pres: 190, sol: '#6b7a45', ombre: 120, particules: 1100, air: { densite: 0.0008, expo: 0.72, chaud: 0.7, soleil: 2.8 } }), S = V.scene, R = A.hasard(4), B = A.bruit(8), o = new THREE.Object3D(), c = new THREE.Color();
+    const V = A.scene(canvas, { ...K, soleil: [0.45, 0.62, -0.6], loin: 900, pres: 190, sol: '#6b7a45', ombre: 120, finesse: 0.5, particules: 1100, air: { densite: 0.0008, expo: 0.72, chaud: 0.7, soleil: 2.8 } }), S = V.scene, R = A.hasard(4), B = A.bruit(8), o = new THREE.Object3D(), c = new THREE.Color();
     const geo = new THREE.PlaneGeometry(900, 900, 90, 90); geo.rotateX(-Math.PI / 2); const p = geo.attributes.position, C = [], ca = new THREE.Color(K.herbe[0]), cb = new THREE.Color(K.herbe[1]);
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), l = Math.max(0, Math.hypot(x, z) - 215); p.setY(i, s.sol(x, z) + Math.min(46, l * 0.16) * (0.75 + B(x / 80, z / 80) * 0.5)); c.copy(ca).lerp(cb, B(x / 38, z / 38) * 0.5 + 0.5); if (Math.abs(x - 40 * B(z / 90, 2)) < 6) c.lerp(new THREE.Color('#b79a68'), 0.6); C.push(c.r, c.g, c.b); }
     geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); geo.computeVertexNormals(); const terre = new THREE.Mesh(geo, A.matiere(V.belle ? { detail: 'grain', rugueux: 0.95 } : { flatShading: true })); terre.receiveShadow = true; S.add(terre);

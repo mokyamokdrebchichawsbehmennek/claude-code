@@ -13,7 +13,7 @@ Atelier.idees = [
 ];
 // Variantes prêtes à jouer : [nom, code]. Un code suffit, aucune ligne de jeu en plus.
 Atelier.variantes = {
-  rallye: [['Forêt d’automne', 'rallye-7-0-0-0-0-0'], ['Blizzard de nuit', 'rallye-3-1-2-0-1-0'], ['Dunes au couchant', 'rallye-4-2-1-1-0-0'], ['Col de montagne', 'rallye-12-3-0-1-1-0'], ['Grand raid', 'rallye-21-2-0-2-1-0'], ['Bitume de minuit', 'rallye-33-3-2-0-1-0']],
+  rallye: [['Ville de néons', 'rallye-15-4-2-0-1-0'], ['Forêt d’automne', 'rallye-7-0-0-0-0-0'], ['Blizzard de nuit', 'rallye-3-1-2-0-1-0'], ['Dunes au couchant', 'rallye-4-2-1-1-0-0'], ['Col de montagne', 'rallye-12-3-0-1-1-0'], ['Grand raid', 'rallye-21-2-0-2-1-0'], ['Bitume de minuit', 'rallye-33-3-2-0-1-0']],
   ciel: [['Jets au couchant', 'ciel-5-2-1-1-1-1-0'], ['Bataille des îles', 'ciel-8-1-0-2-2-0-0'], ['As de 1917', 'ciel-6-0-0-1-0-0-0'], ['Fjords gelés', 'ciel-14-1-0-1-1-0-1'], ['Canyon rouge', 'ciel-9-2-1-1-1-0-2'], ['Tempête', 'ciel-11-2-2-2-2-1-1']],
   bataille: [['Mur de boucliers', 'bataille-7-0-1-0-2-0-1'], ['Grande charge', 'bataille-5-1-3-2-2-0-1'], ['Tenir la colline', 'bataille-9-1-0-0-1-1-2'], ['Duel de chars', 'bataille-9-2-3-0-1-0-1'], ['Pluie de flèches', 'bataille-3-0-2-1-2-2-1'], ['Deux mille hommes', 'bataille-2-1-0-0-3-0-1']],
 };

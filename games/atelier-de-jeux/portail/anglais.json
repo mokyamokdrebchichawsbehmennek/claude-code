@@ -1,19 +1,29 @@
 {
-"jeux/ciel.js": {
-"'Matin'": "'Morning'", "'Couchant'": "'Sunset'", "'Orage'": "'Storm'", "'Archipel'": "'Islands'", "'Facile'": "'Easy'", "'Normal'": "'Normal'", "nom: 'As'": "nom: 'Ace'",
-"'Ciel dégagé'": "'Skies clear!'", "'Avion perdu'": "'Shot down'", "' points'": "' points'", "'Abattus'": "'Your kills'", "' sur '": "' of '", "'Précision'": "'Accuracy'", "'État de l’avion'": "'Plane health'",
-"'Ennemis', vivants": "'Enemies', vivants", "['Avion', Math": "['Plane', Math", "'Avion abattu'": "'Enemy down!'", "' ennemis en vue'": "' enemies ahead'", "'Vague ' + x + ' : ' + y + ' ennemis'": "'Wave ' + x + ': ' + y + ' enemies'",
-"'Missile ! Fais une vrille'": "'Missile! Roll!'", "'Fais demi-tour, le combat est derrière toi'": "'Turn back, the fight is behind you'",
-"'Manette ou flèches : incline ton avion'": "'Stick or arrow keys: bank your plane'", "'Amène le viseur blanc sur le cercle jaune, maintiens Feu'": "'Put the white sight on the yellow ring, hold Fire'", "'Appuie sur Vrille pour esquiver les tirs'": "'Tap Roll to dodge bullets'",
-"nom: 'Combat aérien', phrase: 'Trois époques, des vagues d’ennemis, tes ailiers.'": "nom: 'Ace Epochs', phrase: 'Dogfights in 1917, 1944 and the jet age. Clear the skies.'",
-"nom: 'Époque'": "nom: 'Era'", "nom: 'Ciel'": "nom: 'Sky'", "nom: 'Ennemis'": "nom: 'Enemies'", "nom: 'Ailiers'": "nom: 'Wingmen'", "'Seul'": "'Solo'", "nom: 'Niveau'": "nom: 'Difficulty'", "nom: 'Lieu'": "nom: 'Place'",
-"nom: 'Feu'": "nom: 'Fire'", "nom: 'Vrille'": "nom: 'Roll'",
-"'Manette ou flèches pour piloter, vers le haut pour monter. Place le viseur sur le cercle jaune : c’est là que l’ennemi sera quand tes balles arriveront. Une vrille esquive balles et missiles. Clavier : Espace, E, A, Maj.'": "'Steer with the stick, WASD or arrow keys; up climbs. Aim at the yellow ring: that is where the enemy will be when your bullets land. Keys: Space fires, E missile, Q roll, Shift turbo, P pause.'"
-},
-"page.js": {
-"'Cet appareil n’affiche pas la 3D (WebGL). Essaie un autre navigateur.'": "'This device cannot show 3D (WebGL). Try another browser.'", "' étoiles sur 3'": "' of 3 stars'", "'Première partie sur ce tirage.'": "'First run on this mission.'", "'Ton record est battu.'": "'New personal best!'", "'Ton record tient toujours.'": "'Your best score still stands.'", "'Suivant : '": "'Next: '", "'Son' : 'Muet'": "'Sound' : 'Muted'"
-},
-"index.html": {
-"lang=\"fr\"": "lang=\"en\"", "<title>Atelier de jeux</title>": "<title>Ace Epochs</title>", "Vue du jeu en trois dimensions": "3D game view", "<h1>Atelier de jeux</h1>": "<h1>Ace Epochs</h1>", ">Jouer<": ">Play<", "<button id=\"defi\">Défi du jour</button>": "<button id=\"defi\">Daily battle</button>", "Variantes prêtes à jouer": "Missions", "<legend>Image</legend>": "<legend>Graphics</legend>", ">Cinéma<": ">Cinematic<", ">Légère<": ">Light<", ">Son<": ">Sound<", ">Reprendre<": ">Resume<", ">Recommencer<": ">Restart<", ">Accueil<": ">Menu<", ">Rejouer<": ">Play again<", ">Suivant<": ">Next<"
-}
+ "page.js": {
+  "'Cet appareil n’affiche pas la 3D (WebGL). Essaie un autre navigateur.'": "'This device cannot show 3D (WebGL). Try another browser.'",
+  "' étoiles sur 3'": "' of 3 stars'",
+  "'Première partie sur ce tirage.'": "'First run on this mission.'",
+  "'Ton record est battu.'": "'New personal best!'",
+  "'Ton record tient toujours.'": "'Your best score still stands.'",
+  "'Suivant : '": "'Next: '",
+  "'Son' : 'Muet'": "'Sound' : 'Muted'"
+ },
+ "index.html": {
+  "lang=\"fr\"": "lang=\"en\"",
+  "<title>Atelier de jeux</title>": "<title>{TITRE}</title>",
+  "Vue du jeu en trois dimensions": "3D game view",
+  "<h1>Atelier de jeux</h1>": "<h1>{TITRE}</h1>",
+  ">Jouer<": ">Play<",
+  "<button id=\"defi\">Défi du jour</button>": "<button id=\"defi\">Daily battle</button>",
+  "Variantes prêtes à jouer": "Missions",
+  "<legend>Image</legend>": "<legend>Graphics</legend>",
+  ">Cinéma<": ">Cinematic<",
+  ">Légère<": ">Light<",
+  ">Son<": ">Sound<",
+  ">Reprendre<": ">Resume<",
+  ">Recommencer<": ">Restart<",
+  ">Accueil<": ">Menu<",
+  ">Rejouer<": ">Play again<",
+  ">Suivant<": ">Next<"
+ }
 }
