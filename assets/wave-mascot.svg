@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-60 -20 690 690" role="img" aria-labelledby="t">
+<title id="t">Wave mascot: a smiling ocean wave waving hello</title>
+<defs>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39c6d6"/><stop offset="1" stop-color="#1273b8"/></linearGradient>
+<path id="b" d="M130 540C82 420 88 120 330 104C462 96 540 178 520 262C510 304 462 306 452 270C462 226 414 194 380 214C340 238 362 312 420 356C486 404 512 470 508 540Q506 562 480 562H160Q138 562 130 540Z"/>
+<clipPath id="c"><use href="#b"/></clipPath>
+<g id="f"><circle cx="146" cy="258" r="25"/><circle cx="166" cy="212" r="33"/><circle cx="204" cy="164" r="40"/><circle cx="262" cy="128" r="44"/><circle cx="328" cy="110" r="46"/><circle cx="396" cy="118" r="43"/><circle cx="455" cy="149" r="39"/><circle cx="496" cy="196" r="33"/><circle cx="507" cy="242" r="27"/><circle cx="486" cy="278" r="21"/></g>
+</defs>
+<style>
+.bob{animation:bob 2.4s ease-in-out infinite}
+.arm{transform:rotate(-14deg);transform-origin:138px 400px;animation:hi 2.4s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
+.drop{animation:drop 2.4s ease-in-out infinite}
+.sh{transform-origin:320px 598px;animation:sh 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+@keyframes hi{0%,60%,100%{transform:rotate(-14deg)}15%,45%{transform:rotate(-34deg)}30%{transform:rotate(-6deg)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes drop{50%{transform:translateY(-14px)}}
+@keyframes sh{50%{transform:scaleX(.9)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<ellipse class="sh" cx="320" cy="598" rx="190" ry="14" fill="#0b3d66" opacity=".18"/>
+<g fill="none" stroke="#0b3d6e" stroke-width="28" stroke-linecap="round"><path d="M255 555V588H234M385 555V588H406"/></g>
+<g class="bob">
+ <g class="arm"><g fill="none" stroke="#0b3d6e" stroke-linecap="round"><path d="M142 402C98 392 74 356 68 304" stroke-width="48"/><path d="M66 290L38 262M66 286L62 244M68 288L90 252M70 300L100 288" stroke-width="35"/><circle cx="67" cy="294" r="25" stroke-width="16"/></g><path d="M142 402C98 392 74 356 68 304" fill="none" stroke="#1f93c6" stroke-width="32" stroke-linecap="round"/>
+  <g stroke="#fff" stroke-width="19" stroke-linecap="round"><path d="M66 290L38 262M66 286L62 244M68 288L90 252M70 300L100 288"/></g><circle cx="67" cy="294" r="25" fill="#fff"/></g>
+ <g fill="none" stroke="#0b3d6e" stroke-linecap="round"><path d="M488 440C536 446 556 474 540 506" stroke-width="48"/><circle cx="537" cy="512" r="23" stroke-width="16"/></g><path d="M488 440C536 446 556 474 540 506" fill="none" stroke="#1a82bd" stroke-width="32" stroke-linecap="round"/><circle cx="537" cy="512" r="23" fill="#fff"/>
+ <g fill="#0b3d6e" stroke="#0b3d6e" stroke-width="16" stroke-linejoin="round"><use href="#b"/><use href="#f"/></g>
+ <use href="#b" fill="url(#sea)"/>
+ <g clip-path="url(#c)" fill="none" stroke-linecap="round">
+  <path d="M350 178C296 212 306 310 372 368C430 418 452 480 450 580" stroke="#8be6e6" stroke-width="16" opacity=".65"/>
+  <path d="M100 520Q150 484 200 520T300 520T400 520T520 520V600H100Z" fill="#0d5fa0" opacity=".5"/>
+ </g>
+ <use href="#f" fill="#fff"/>
+ <g fill="#0b2a45"><g class="eye"><ellipse cx="200" cy="340" rx="19" ry="25"/><circle cx="207" cy="330" r="7" fill="#fff"/></g><g class="eye"><ellipse cx="304" cy="340" rx="19" ry="25"/><circle cx="311" cy="330" r="7" fill="#fff"/></g></g>
+ <g fill="#ff8f86" opacity=".85"><ellipse cx="170" cy="386" rx="20" ry="12"/><ellipse cx="336" cy="386" rx="20" ry="12"/></g>
+ <path d="M216 380H288Q286 428 252 428T216 380Z" fill="#0b2a45" stroke="#0b2a45" stroke-width="7" stroke-linejoin="round"/><path d="M231 416Q252 396 273 416Q252 434 231 416Z" fill="#ff8f86"/>
+</g>
+<g class="drop" fill="#39c6d6"><path d="M560 128q20 28 0 40q-20-12 0-40Z"/><path d="M520 74q14 20 0 29q-14-9 0-29Z"/><circle cx="580" cy="218" r="8"/></g>
+</svg>
