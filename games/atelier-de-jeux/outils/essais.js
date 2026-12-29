@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Essais sans image : node outils/essais.js [medina|boules0|boules1|boules2|rallye|ciel|bataille0|bataille1|bataille2|bataille|recettes]   (sans argument : tout, quatre à la fois)
+// Essais sans image : node outils/essais.js [armees|medina|boules0|boules1|boules2|rallye|ciel|bataille0|bataille1|bataille2|bataille|recettes]   (sans argument : tout, quatre à la fois)
 // Chaque essai rejoue des parties entières avec le pilote automatique et vérifie qu'elles finissent, qu'elles se répètent et qu'elles sont justes.
 'use strict';
 const { spawn } = require('child_process'), path = require('path'), quoi = process.argv[2];
 if (!quoi) {
-  const L = ['bataille0', 'bataille1', 'bataille2', 'ciel', 'rallye', 'recettes', 'bataille', 'medina', 'boules0', 'boules1', 'boules2']; let mal = 0;
+  const L = ['bataille0', 'bataille1', 'bataille2', 'ciel', 'rallye', 'recettes', 'bataille', 'medina', 'boules0', 'boules1', 'boules2', 'armees']; let mal = 0;
   const suite = () => new Promise((ok) => { const n = L.shift(); if (!n) return ok(); let s = ''; const p = spawn(process.execPath, [__filename, n]); for (const f of [p.stdout, p.stderr]) f.on('data', (d) => { s += d; }); p.on('close', (c) => { mal |= c ? 1 : 0; console.log(`== ${n} ${c ? 'ÉCHEC' : 'ok'}\n${s}`); ok(suite()); }); });
   Promise.all(Array.from({ length: Math.min(4, require('os').cpus().length) }, suite)).then(() => process.exit(mal));
 } else {
@@ -46,6 +46,15 @@ if (!quoi) {
     for (let g = 1; g <= n; g++) { const s = A.simule('boules', g, { ...A.defauts(def), rival, sol: g % 3, depart: g % 2 }, 900); verifie(s.fin && Math.max(...s.points) >= 7, 'partie ' + g + ' sans vainqueur'); w += !!(s.fin && s.fin.gagne); m += s.mene; for (const b of s.M.b) verifie(b.mort || Math.abs(b.x) <= 2.11 && b.z <= 12.3 && Number.isFinite(b.x + b.y + b.z), 'boule hors du terrain, partie ' + g); }
     console.log('rival', rival, 'victoires du pilote automatique', w + '/' + n, 'mènes', (m / n).toFixed(1)); verifie(rival === 2 ? w >= 3 && w <= 13 : w >= n * 0.7, 'rival mal réglé');
     const r = { ...A.defauts(def), rival, depart: 1 }; verifie(signe(A.simule('boules', 3, r)) === signe(A.simule('boules', 3, r)), 'même graine, même partie');
+  }
+  if (quoi === 'armees') {
+    require(D + '/jeux/armees-pairs.js'); require(D + '/jeux/armees.js'); const { T, IDS, melee, pas, egal } = A.armees, def = A.jeux.armees, duel = (g, a, na, b, nb) => { const m = melee(A.hasard(g), a, na, b, nb); while (m.fini < 0 && m.t < 40) { pas(m, 1 / 60); m.evts.length = 0; } return m; };
+    // Miroir : la même armée des deux côtés gagne une fois sur deux.
+    let w = 0, n = 0; const parType = IDS.map((a) => { let q = 0; for (let g = 1; g <= 16; g++) { const na = Math.max(3, Math.round(T[a].n * 0.7)), m = duel(g * 131, a, na, a, na); q += m.fini; n++; } w += q; return a + ' ' + q; }); console.log('miroir, victoires des bleus sur 16 :', parType.join(', '), '· total', w + '/' + n); verifie(w > n * 0.4 && w < n * 0.6, 'un camp est favorisé');
+    // Écart mesuré : 40 % de plus suffit presque toujours, et tous les combats finissent.
+    let fort = 0, k = 0, long = 0; IDS.forEach((a, i) => IDS.forEach((b, j) => { if (a === b) return; const na = T[a].n, nb = Math.round(egal(a, na, b) * 1.4); if (nb > 130 || nb < 3) return; const m = duel(i * 17 + j, a, na, b, nb); verifie(m.fini >= 0, 'combat sans fin ' + a + b); fort += m.fini; k++; long = Math.max(long, m.t); })); console.log('le plus fort de 40 % gagne', fort + '/' + k, 'combat le plus long', long.toFixed(1) + ' s'); verifie(fort > k * 0.88, 'table d’équilibre périmée : relancer outils/equilibre-armees.js');
+    let juste = 0, vus = 0; for (let ecart = 0; ecart < 3; ecart++) { let g = 0, js = 0; for (let i = 1; i <= 12; i++) { const s = A.simule('armees', i, { ...A.defauts(def), ecart, troupe: i % 3, duels: 1 }, 600, (s) => { if (s.phase === 'devine' && s.temps < 0.02) { vus++; juste += (s.public > 50 ? 0 : 1) === s.sait(); } }); verifie(s.fin, 'saison sans fin'); g += !!(s.fin && s.fin.gagne); js += s.juste; } console.log('écart', ecart, 'saisons gagnées', g + '/12', 'bons pronostics', (js / 12).toFixed(1) + '/8'); } console.log('le public voit juste', Math.round(100 * juste / vus) + ' %'); verifie(juste > vus * 0.45 && juste < vus * 0.8, 'le public doit se tromper souvent, pas toujours');
+    const r = A.defauts(def); verifie(signe(A.simule('armees', 3, r)) === signe(A.simule('armees', 3, r)), 'même graine, même saison');
   }
   if (quoi === 'recettes') {
     for (const id of A.ordre) for (const r of variantes(A.jeux[id])) { const c = A.code(id, 77, r), l = A.lire('https://exemple.test/#' + c); verifie(l && A.code(l.id, l.graine, l.r) === c, 'code ' + c); }

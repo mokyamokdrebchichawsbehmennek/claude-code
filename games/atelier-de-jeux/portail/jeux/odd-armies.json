@@ -1,0 +1,22 @@
+{
+ "dossier": "odd-armies",
+ "titre": "Odd Armies",
+ "jeu": "armees",
+ "couleur": "#6d3fd1",
+ "scripts": ["jeux/armees-pairs.js", "jeux/armees.js", "jeux/armees-vue.js"],
+ "phrase": "80 chickens or one T-Rex? Call it.",
+ "description": "Two ridiculous armies meet on a tiny island. Who wins: 80 chickens or a T-Rex, 14 knights or 18 grandmas? Make the call, keep your streak, and use your one drop per fight: an anvil, a cake, a pile of bananas or a giant fan. Nine seasons, ten kinds of fighters, and a crowd that is often wrong.",
+ "commandes": "Tap or click an army to pick it, or A for red and D for blue. During the fight, tap the island or press Space to use your drop. P: pause.",
+ "missions": [
+  ["Barnyard Brawl", "armees-3-0-0-0-0-0"],
+  ["Beach Day", "armees-7-1-0-0-0-1"],
+  ["Snow Cup", "armees-12-2-0-1-0-2"],
+  ["Sunset League", "armees-5-0-1-1-1-0"],
+  ["Castle Night", "armees-9-1-2-1-1-1"],
+  ["Winter Lights", "armees-15-2-2-1-1-2"],
+  ["Golden Sands", "armees-21-1-1-1-2-2"],
+  ["Coin Flip Club", "armees-27-0-2-1-2-2"],
+  ["The Long Season", "armees-33-2-1-2-2-2"]
+ ],
+ "textes": {}
+}

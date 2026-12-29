@@ -32,6 +32,7 @@ node outils/couvertures-medina.js <dossier fabriqué> <sortie> paysage|portrait|
 | `portail/` | Version CrazyGames en anglais, « Ace Epochs » : missions, traductions, liaison avec leur SDK |
 | `jeux/medina.js`, `jeux/medina-vue.js` | Medina Express (anglais) : règles, puis image. Seulement en version portail, pas dans l'accueil de l'Atelier |
 | `jeux/boules.js`, `jeux/boules-vue.js` | Wild Boules (anglais) : pétanque et boules spéciales. Seulement en version portail |
+| `jeux/armees.js`, `jeux/armees-pairs.js`, `jeux/armees-vue.js` | Odd Armies (anglais) : pronostics de mêlées. La table d'équilibre est écrite par `outils/equilibre-armees.js` : la relancer après tout changement de force |
 | `page.js` | Accueil, commandes, boucle, fin de partie |
 | `idees.js` | Dix idées de jeux et leurs sources |
 | `lib/three.min.js` | Three.js r128, licence MIT (`lib/three-LICENSE.txt`) |
