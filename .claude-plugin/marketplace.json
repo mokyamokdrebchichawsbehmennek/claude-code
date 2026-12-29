@@ -145,6 +145,13 @@
       },
       "source": "./plugins/security-guidance",
       "category": "security"
+    },
+    {
+      "name": "social-scheduler",
+      "description": "Buffer-style social media connector: draft, queue, schedule and publish posts to X, LinkedIn, Bluesky and Mastodon",
+      "version": "1.0.0",
+      "source": "./plugins/social-scheduler",
+      "category": "productivity"
     }
   ]
 }

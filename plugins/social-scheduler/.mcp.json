@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "social-scheduler": {
+      "command": "python3",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/server.py"],
+      "env": {
+        "SOCIAL_SCHEDULER_DB": "${SOCIAL_SCHEDULER_DB:-}",
+        "X_API_KEY": "${X_API_KEY:-}",
+        "X_API_SECRET": "${X_API_SECRET:-}",
+        "X_ACCESS_TOKEN": "${X_ACCESS_TOKEN:-}",
+        "X_ACCESS_TOKEN_SECRET": "${X_ACCESS_TOKEN_SECRET:-}",
+        "LINKEDIN_ACCESS_TOKEN": "${LINKEDIN_ACCESS_TOKEN:-}",
+        "LINKEDIN_AUTHOR_URN": "${LINKEDIN_AUTHOR_URN:-}",
+        "LINKEDIN_VERSION": "${LINKEDIN_VERSION:-}",
+        "BLUESKY_HANDLE": "${BLUESKY_HANDLE:-}",
+        "BLUESKY_APP_PASSWORD": "${BLUESKY_APP_PASSWORD:-}",
+        "BLUESKY_SERVICE": "${BLUESKY_SERVICE:-}",
+        "MASTODON_URL": "${MASTODON_URL:-}",
+        "MASTODON_ACCESS_TOKEN": "${MASTODON_ACCESS_TOKEN:-}",
+        "MASTODON_MAX_CHARS": "${MASTODON_MAX_CHARS:-}"
+      }
+    }
+  }
+}

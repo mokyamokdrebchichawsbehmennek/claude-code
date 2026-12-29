@@ -1,0 +1,5 @@
+{
+  "name": "social-scheduler",
+  "version": "1.0.0",
+  "description": "Buffer-style social media connector: draft, queue, schedule and publish posts to X, LinkedIn, Bluesky and Mastodon"
+}
